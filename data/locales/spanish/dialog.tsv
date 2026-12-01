@@ -11,11 +11,11 @@ SIGN_BIRDTREEDECIPHERED	The Scythian			En un sendero junto al antiguo camino, ha
 				"Los pictogramas hablaban de un lugar secreto cercano ""...donde se podía alterar el humor de la luna""."					
 				¿Será la Gruta Lunar...? #grutalunar #queseso #esunmisterio			205	003.jpg	60D3C
 SIGN_WOLF	The Scythian			A la vera del antiguo camino, nos topamos con una piedra tallada con un par de glifos en forma de espada y escudo. #guiñoguiño			16	004.jpg	T0C4X
-SIGN_ANTECHAMBERLEFT	The Scythian			En un pasadizo subterráneo descubrimos una estatua ominosa, pero no le dimos mayor importancia. #historias			29	005.jpg	V0B53
+SIGN_ANTECHAMBERLEFT	The Scythian			En un pasadizo subterráneo descubrimos una estatua ominosa, pero no le dimos mayor importancia. #lore			29	005.jpg	V0B53
 INFO_CROSSMOUNTAINLEFT	The Scythian			En la pendiente rocosa de Mingi Taw, una tumba solitaria marcaba el final de un sendero de grava.					
 INFO_CROSSMOUNTAINRIGHT	The Scythian			En la pendiente rocosa de Mingi Taw, una tumba solitaria marcaba el final de un sendero de grava.					
 INFO_RIDGESKULLPOLE	The Scythian			En la cresta escarpada rumbo a la cima de Mingi Taw, se erguía un lúgubre poste decorado con un cráneo astado.					
-INFO_CROSSRIDGE	The Scythian			En la cresta escarpada hacia la cima de Mingi Taw, una tumba solitaria era un lúgubre recordatorio de cuánta gente murió aquí arriba.					
+INFO_CROSSRIDGE	The Scythian			En la cresta escarpada hacia la cima de Mingi Taw, una tumba solitaria era un lúgubre recordatorio de cuántos habían muerto allí arriba.					
 INFO_MEGATOMESTUCK	The Scythian		adventureUI/megatomeItem	Encontramos el Megatomo aferrado entre dos manos de hueso, y sentimos nuestra espada estremecerse en la vaina. #megatomo			33	006.jpg	30D6C
 DOOR_SIDEBMEADOW	The Scythian			Una pequeña puerta sin manija, hecha de un material desconocido. Un letrero dice: 'Solo personal autorizado'.					
 DOOR_UPSLOPEWOODS1	The Scythian			El antiguo camino hacia Mingi Taw estaba bloqueado por una puerta cerrada con llave.					
@@ -47,7 +47,7 @@ QUESTCOMPLETE_MEGATOME			adventureUI/megatomeItem	¡Conseguimos el Megatomo y so
 GIRL_AVATAR			AdventureUI/dudeDaughterIdle1						
 ARCHETYPE_AVATAR			AdventureUI/dudeArchetypeIdle1						
 ARCHETYPE_TUTORIAL	The Archetype	AdventureUI/tweetIconInfo							
-	The Archetype			Damas y caballeros, ¿qué tal presionar a estos dos pequeños espíritus silvanos para calibrar el sistema de sonido estéreo?					
+	The Archetype			Damas y caballeros, ¿qué tal presionar estos dos pequeños espíritus silvanos para calibrar el sistema de sonido estéreo?					
 	The Archetype			Desde nuestro experimento anterior en 2011, las redes sociales han demostrado ser catastróficas para la sociedad.					
 				En esta ocasión promovemos el aislamiento y una reflexión llena de arrepentimiento.					
 				Agradecemos sinceramente que hayas decidido participar en este tratamiento experimental para la aflicción aguda del alma.					
@@ -96,7 +96,7 @@ INFO_MEADOWGATETRIGONACTIVE	The Scythian			Sobre el portón de hierro distinguim
 INFO_MEADOWGATETRIGON	The Scythian			Sobre el portón de hierro distinguimos un artilugio.					
 INFO_LOCKEDDOORSTONEWALL	The Scythian			En el muro de piedra, una puerta cerrada bloqueaba el antiguo camino a Mingi Taw, y su llave parecía perdida en los sueños.					
 INFO_LOOMINGBIRDSCULPTURES	The Scythian			Notamos una escultura de un pájaro enojado que se cernía sobre el prado. #sutilreferencia					
-INFO_MEADOWSUNSTICK	The Scythian			Avistamos un bastón de forma extraña vigilando el prado.					
+INFO_MEADOWSUNSTICK	The Scythian			Avistamos un bastón de forma extraña que dominaba el prado.					
 INFO_CABINWELL	The Scythian			Avistamos un pozo bien construido con un amplio tejado de madera.					
 INFO_UNWELLWELL	The Scythian			El pozo soltó un sollozo. #pozo #sollozo					
 INFO_WELLNESS	The Scythian			Bien está lo que bien acaba. #pozo #sollozo #bienestar					
@@ -142,7 +142,7 @@ GRAVE_TRIGONGROVEGHOST	The Scythian			En el Claro Trigónico, más allá de la c
 			adventureUI/megatomeItem	Al ver nuestra vestimenta escita y el Megatomo, preguntó si entendíamos los símbolos esotéricos de su interior.					
 				En un susurro pronunció el nombre del espectro inmortal que habíamos despertado en la oscuridad bajo Mingi Taw: la Masa Gogolítica.			166	023.jpg	O2B39
 				Conocíamos ese nombre aterrador de las viejas historias y sentimos cómo se nos helaba la sangre.					
-				"""Hasta ahora, tenía la sensación de que la Masa Gogolítica te veía como simple turista."""					
+				"""Hasta ahora, tenía la sensación de que la Masa Gogolítica te veía como alguien que andaba de turista."""					
 			triangle/Triangle	"""Ahora que dominas la Canción de Espadancia y domaste el Trigón Dorado, descubrirás que algo te acecha a cada paso."""					
 				No sabíamos si el fantasma intentaba animarnos, asustarnos o qué.					
 				Le contamos que pretendíamos detonar el Megatomo en la cima de Mingi Taw y liberar a la Masa Gogolítica de su inmortalidad.					
@@ -172,7 +172,7 @@ GRAVE_CHASMGHOST	The Scythian			Al filo del Precipicio Peligroso, ante la tumba 
 			triangle/Triangle	"""Localizamos y domamos el Trigón Dorado con bastante facilidad, pero después de eso nos quedamos totalmente estancados."""					
 				"""Buscábamos el Trigón de la Luna Radiante, así que nos sentamos a mirar el cielo, esperando que cambiara el humor de la luna."""					
 				"""¡Era aburridísimo! No iba a quedarme esperando días y días hasta que la Luna Radiante resplandeciera."""					
-				"""Dejé a esos pobres diablos dando vueltas sin rumbo mientras le buscaba la vuelta a este truco de la lógica lunar."""					
+				"""Dejé a esos pobres diablos dando vueltas sin rumbo mientras desentrañaba este truco de la lógica lunar."""					
 				El viejo fantasma resplandeciente contó cómo había hecho trampa al salir de S:S&SEP y ajustar la fecha y hora de su dispositivo.					
 				Describió lo engorroso que fue el proceso, ¡pero nos dijo que eso le permitió alterar las fases de la luna!					
 				"""El caso es que he tenido los nervios de punta desde que hice trampa... y por eso me morí de vergüenza."""					
@@ -238,7 +238,7 @@ ARCHETYPE_MUSHROOMHINT	The Archetype			Incluso se ha postulado que los hongos ad
 ARCHETYPE_TRIGONGROVE	The Archetype			¿Lo sientes? ¿Empiezas a comprender? ¿Cobran ahora un nuevo significado los símbolos esotéricos del Megatomo?					
 				Este haz conecta el mundo de los vivos con el de los muertos. Tal vez en tu viaje te topes con algún fantasma con quien hablar.					
 				Me acaban de informar que activaste el primer haz celestial en el Claro Trigónico.					
-GIRL_CABINSHEEP	The Scythian			Le preguntamos a Samae sobre las ovejas inútiles que holgazaneaban por la choza y nos comentó que se habían asustado hace un rato.					
+GIRL_CABINSHEEP	The Scythian			Le preguntamos a Samae por las ovejas inútiles que holgazaneaban alrededor de la choza y nos dijo que se habían asustado hace un rato.					
 			gourd/gourd	Le contamos que habíamos enviado cinco espíritus silvanos al cielo y nos dijo que quizá se acercaba un tiempo de milagros.					
 				Pensamos que tal vez deberíamos ir a investigar el prado donde solían holgazanear las ovejas.					
 LOGFELLA_CABINSHEEP	The Scythian			Tronquero sentía que era tiempo de milagros y se preguntaba si estaba por ocurrir algo increíble.			79	036.jpg	V3G62
@@ -309,14 +309,14 @@ ARCHETYPE_GHOULINTRO	The Archetype
 				Presiona 'Jugar' solo si tienes el valor de presenciar el atroz tormento del martirio.					
 END	The Scythian			En la cima de Mingi Taw detonamos el Megatomo y lo eyectamos al Infinito Arremolinado.					
 END_CHEAT	The Scythian			En la cima de Mingi Taw subimos el Megatomo a la eterna seguridad del Infinito Arremolinado. #trampa					
-END_CHEAT_NOBOOR	The Scythian			En la cima de Mingi Taw subimos el Megatomo a la eterna seguridad del Infinito Arremolinado. #trampa #sincanoso					
+END_CHEAT_NOBOOR	The Scythian			En la cima de Mingi Taw subimos el Megatomo a la eterna seguridad del Infinito Arremolinado. #trampa #sinpatan					
 END_CHEAT_PSYCHO	The Scythian			En la cima de Mingi Taw subimos el Megatomo a la eterna seguridad del Infinito Arremolinado. #trampa #psicopata					
 END_CHEAT_LOVE	The Scythian			En la cima de Mingi Taw subimos el Megatomo a la eterna seguridad del Infinito Arremolinado. #trampa #amor			202	048.jpg	D4A81
 END_MOONGROTTO_PSYCHO	The Scythian			En la cima de Mingi Taw subimos el Megatomo a la eterna seguridad del Infinito Arremolinado. #grutalunar #psicopata			180	049.jpg	74D9P
 END_MOONGROTTO_LOVE	The Scythian			En la cima de Mingi Taw subimos el Megatomo a la eterna seguridad del Infinito Arremolinado. #grutalunar #amor			176	050.jpg	Y5F0P
-END_HONEST_PSYCHO	The Scythian			En la cima de Mingi Taw subimos el Megatomo a la eterna seguridad del Infinito Arremolinado. #honesto #psicopata			179	051.jpg	M5C1H
-END_HONEST_LOVE	The Scythian			En la cima de Mingi Taw subimos el Megatomo a la eterna seguridad del Infinito Arremolinado. #honesto #amor			177	052.jpg	55E2B
-END_HONEST_NOBOOR	The Scythian			En la cima de Mingi Taw subimos el Megatomo a la eterna seguridad del Infinito Arremolinado. #honesto #sincanoso			178	053.jpg	75G3V
+END_HONEST_PSYCHO	The Scythian			En la cima de Mingi Taw subimos el Megatomo a la eterna seguridad del Infinito Arremolinado. #honestidad #psicopata			179	051.jpg	M5C1H
+END_HONEST_LOVE	The Scythian			En la cima de Mingi Taw subimos el Megatomo a la eterna seguridad del Infinito Arremolinado. #honestidad #amor			177	052.jpg	55E2B
+END_HONEST_NOBOOR	The Scythian			En la cima de Mingi Taw subimos el Megatomo a la eterna seguridad del Infinito Arremolinado. #honestidad #sinpatan			178	053.jpg	75G3V
 GIRL_GHOULTHOUGHTS	Girl			¿Sabrá la Escita que es posible detener a la Masa Gogolítica tocando su cráneo con espadancia? Probablemente no.					
 				Espero que la Escita sepa que debe mantener presionado sobre el camino para apretar el paso... si no, estará frita.					
 				¿Dónde estoy? ¿Qué pasó? Lo último que recuerdo es que caminaba en sueños por el bosque cuando vi una inquietante luz rosada.					
@@ -335,7 +335,7 @@ AMPHITHEATRE_LEFT	The Scythian	AdventureUI/tweetIconInfo		Estos dos chiflados af
 AMPHITHEATRE_RIGHT	The Scythian	AdventureUI/tweetIconInfo		Estos dos bromistas afirmaban estar entre los creadores de este mundo tan raro.			159	055.jpg	A5G55
 GOURD_MOUNTAINMEADOW	The Scythian	AdventureUI/tweetIconGourd	gourd/gourd	Despertamos a un espíritu silvano en la fértil tierra de un prado donde pastaban cuatro pares de ovejas inútiles.			52	056.jpg	15B63
 GOURD_CABIN	The Scythian	AdventureUI/tweetIconGourd	gourd/gourd	Entonamos la Canción de Espadancia y despertamos a un espíritu silvano de las frescas aguas de un estanque profundo. ¡Qué raro!			50	057.jpg	G5F78
-GOURD_UPSLOPEWOODSONE	The Scythian	AdventureUI/tweetIconGourd	gourd/gourd	Despertamos a un espíritu silvano en una curiosa casita de pájaros, rodeado de tres aves cantoras empapadas.					
+GOURD_UPSLOPEWOODSONE	The Scythian	AdventureUI/tweetIconGourd	gourd/gourd	Despertamos a un espíritu silvano en una curiosa casita de pájaros rodeada de tres aves cantoras empapadas.					
 GOURD_UPSLOPEWOODSTWO	The Scythian	AdventureUI/tweetIconGourd	gourd/gourd	Despertamos a un espíritu silvano junto a un sólido puente de troncos, donde cuatro pares de árboles se alzan sobre un impetuoso río.					
 GOURD_UPSLOPEWOODSFOUR	The Scythian	AdventureUI/tweetIconGourd	gourd/gourd	Despertamos a un espíritu silvano entre dos odiosos arcoíris al borde del Precipicio Peligroso.					
 GOURD_WATERFALLS	The Scythian	AdventureUI/tweetIconGourd	gourd/gourd	Mientras la Luna Sombría reina, despertamos a un espíritu silvano rodeado por cinco cascadas.					
@@ -403,7 +403,7 @@ JIM_POSTSONG	The Scythian			Jim Guthrie nos enseñó que no se pueden negar los 
 			Archetype/trifecta	Nos habló de un concierto de rock que tenía programado al otro lado del lago dentro de dos semanas.					
 JIM_LOGFELLATHOUGHTS	Logfella			La canción suena tan familiar... ¿Dónde la habré escuchado antes? #1000songs					
 				De repente, tengo una cancioncita rarísima pero genial en la cabeza. #andwegotolder					
-LOGFELLA_JIMTHOUGHTS	Logfella			He tenido esta cancioncita en la cabeza durante años... solo unas pocas notas que se repiten una y otra vez. Me pregunto por qué será.					
+LOGFELLA_JIMTHOUGHTS	Logfella			Llevo una eternidad con esta cancioncita en la cabeza... solo unas pocas notas que se repiten una y otra vez. Me pregunto por qué será.					
 ARCHETYPE_OTHERSIDEOFLAKE	The Archetype			Volver a cruzar sin riesgo el umbral de la liminalidad es sencillo: busca los lugares familiares y el calor del hogar.					
 				Si logras estabilizar tu lucidez, podrás cocrear con ella... en lugar de combatirla, resistirla y maldecirla.					
 				Cuando hay lucidez en un sueño, notas quién has imaginado ser... pero si te identificas con el sueño, caerás bajo el embrujo.					
@@ -421,7 +421,7 @@ LOGFELLA_YELLOWTRIGONCOLLECTED	The Scythian			Aturdidos y sin un recuerdo claro,
 			triangle/Triangle	Recordamos el milagro del prado y nuestro encuentro con el Trigón Dorado...					
 			triangle/Triangle	... ¿Qué nuevos poderes se nos habrían concedido?					
 			triangle/Triangle	Tronquero quedó impresionado por lo increíble y extraño que sonaba el combate contra el Trigón Dorado.			81	071.jpg	R7C14
-			triangle/Triangle	Se preguntaba por la conexión del Trigón con los lúgubres misterios más allá del portón de hierro del prado.					
+			triangle/Triangle	Se preguntaba si el Trigón Dorado tendría algo que ver con los lúgubres misterios más allá del portón de hierro del prado.					
 				Pero a Tronquero no le gustaban los lúgubres misterios, así que prefirió irse a casa y cortar leña. #leñando					
 LOGFELLA_BEFOREYELLOWBEAM	The Scythian			Tronquero estaba muy contento de que la tormenta se hubiera disipado y con muchas ganas de volver a cortar leña.					
 				Nos preguntó si teníamos idea sobre el portón de hierro que bloqueaba la cueva cavernosa del prado... ¿Qué podría haber detrás?					
@@ -452,7 +452,7 @@ GIRL_AFTERYELLOWBEAM	The Scythian			Samae estaba sentada en una roca cerca de do
 LOGFELLA_AFTERYELLOWBEAM	The Scythian			Tronquero había regresado a cortar leña, y era evidente que lo disfrutaba muchísimo.					
 			triangle/Triangle	Había visto el haz celestial que se alzaba tras el prado, así que le preguntamos por los secretos del Claro Trigónico.					
 				Nos relató una historia que su gente contaba a sus hijos para darles miedo.					
-			Archetype/trifecta	Nos habló de un grupo de escitas que, hace muchas lunas, llegaron a estas olvidadas montañas en busca de la Tríada Trigónica.					
+			Archetype/trifecta	Nos habló de un grupo de escitas que, hace muchas lunas, llegó a estas olvidadas montañas en busca de la Tríada Trigónica.					
 			gourd/gourd	Esa partida aprendió a encontrar los espíritus silvanos y enviarlos al cielo... y luego buscó dónde obrar un milagro.					
 			Archetype/trifecta	Querían activar los tres haces celestiales en el Claro Trigónico, pero no sabían dónde ni cuándo aparecerían los Trigones.					
 				Vagaron sin rumbo durante largo tiempo por el antiguo camino hacia Mingi Taw... hasta que, exhaustos, se detuvieron.					
@@ -463,7 +463,7 @@ ARCHETYPE_MOONGROTTO	The Archetype			Veo que lograste alterar el humor de la lun
 MIRACLE2_ISLAND	The Scythian			Mientras la Luna Radiante resplandece, obramos un extrañísimo milagro lunar en una isla imposible en medio de un apacible lago.			136	073.jpg	W7A3K
 MIRACLE2_PINKTRIGONCOLLECTED	The Scythian			Conseguimos el Trigón de la Luna Radiante. Por la gloria y por pura terquedad. #trigondomado			155	068.jpg	56F8U
 MIRACLE2_BRIGHTMOONTRIGONCOLLECTED	The Scythian			Sentimos la tentación de abandonar todo este asunto del funesto cometido, pero había algo tan atractivo en el martirio.					
-				Bueno, probablemente no importará mucho al final. Después de todo, entrar al Infinito Arremolinado no requiere un examen físico.					
+				Bueno, probablemente no importará mucho al final. Después de todo, entrar al Infinito Arremolinado no requiere un examen médico.					
 				Era evidente que tantos paseos oníricos y tanta doma de Trigones empezaban a pasar factura.					
 				Cuando amainaron la luz y el sonido, aparecimos en la orilla de un lago con un dolor de cabeza terrible y la nariz ensangrentada.					
 GIRL_BRIGHTMOONTRIGONCOLLECTED	The Scythian		Archetype/trifecta	Hablamos con Samae del encuentro onírico con el Trigón de la Luna Radiante y de reconstruir la Tríada Trigónica.					
@@ -474,7 +474,7 @@ LOGFELLA_BRIGHTMOONTRIGONCOLLECTED	The Scythian			El leñador notaba que tantos 
 				Nos recordó que podíamos sentarnos junto al fuego de la choza y descansar de vez en cuando para recobrar fuerzas.					
 ARCHETYPE_BRIGHTMOONTRIGONCOLLECTED	The Archetype			Nuestra investigación muestra una alta correlación entre el progreso de un participante en S:S&SEP y su aptitud para ser genial.			45	074.jpg	87A43
 				Veo que lograste localizar y recuperar el Trigón de la Luna Radiante. Es una noticia realmente formidable.					
-MIRACLE3_HUGETREE	The Scythian			Mientras la Luna Sombría reina, obramos un milagro de relámpago fragmentador en medio de un parlamento de árboles.					
+MIRACLE3_HUGETREE	The Scythian			Mientras la Luna Sombría reina, obramos un milagro de rayos astilladores en medio de un parlamento de árboles.					
 MIRACLE3_DARKMOONTRIGONCOLLECTED	The Scythian			Además... cargar con el Megatomo a todas partes es un fastidio: es un libro realmente pesado en más de un sentido.					
 				Nos sentíamos algo molidos... probablemente tenía algo que ver con todos esos rayos láser cósmicos.					
 				Cuando amainaron la luz y el sonido, aparecimos empapados por la fría lluvia en medio de un parlamento de árboles.					
@@ -493,7 +493,7 @@ GIRL_FOUNDBOORKEY	The Scythian		AdventureUI/keyItem	Samae vio la llave que habí
 ARCHETYPE_GROTTOPARADOX	The Archetype								
 				Una vez que el humor de la luna ha sido alterado en la Gruta Lunar, la					
 ARCHETYPE_KILLBOOR	The Archetype			Ahora, me imagino que te preguntarás para qué sirve esa llave. Si te soy sincero, no tengo ni idea.			119	075.jpg	87C5S
-				No es que insinúe que tengas tendencias sociópatas... je, je... Seguro que tenías tus razones, ¿o me equivoco? #elpatancanoso					
+				No es que insinúe que tengas tendencias sociópatas violentas... je, je... Seguro que tenías tus razones, ¿o me equivoco? #elpatancanoso					
 				Incluimos al Patán Canoso en S:S&SEP para tentar a los participantes a identificarse como sociópatas violentos.					
 				Me acaban de informar que asesinaron al Patán Canoso... ¿Sabes algo al respecto? #masacre					
 ARCHETYPE_SPAREBOOR	The Archetype			Ahora, me imagino que te preguntarás para qué sirve esa llave. Si te soy sincero, no tengo ni idea.			119	075.jpg	87C5S
@@ -526,7 +526,7 @@ LOGFELLA_CRESCENTWAX	The Scythian			El leñador habló de sus paseos oníricos p
 GIRL_CRESCENTWAX	The Scythian			Samae estaba emocionada. ¡Hoy comenzaba un nuevo mes lunar! Ansiaba pasar largos días sentada sobre rocas.					
 ARCHETYPE_CRESCENTWAX	The Archetype			Apareció un fino gajo de luna creciente, marcando el inicio de un nuevo ciclo lunar de veintiocho días.			118	045.jpg	Y4E5Q
 LOGFELLA_HALFWAX	The Scythian			El leñador admitió que sí, de hecho, había cortado una buena cantidad de leña en su vida.					
-				Habló de inviernos gélidos y nevadas profundas aquí, en las majestuosas montañas del Cáucaso, que se alzaban sobre las estepas de Escitia.					
+				Habló de inviernos gélidos y nevadas profundas aquí, en las majestuosas montañas del Cáucaso, que se alzan sobre las estepas de Escitia.					
 				Esperaba tener suficiente comida y leña para sobrevivir a los largos y fríos meses venideros.					
 GIRL_HALFWAX	The Scythian			"""Anoche soñé que caminaba por el bosque y moría de antojo de un pastelito, pero no había ni uno solo."""			108	078.jpg	07D87
 ARCHETYPE_HALFWAX	The Archetype			Algunos folcloristas lunáticos afirman que no existe una relación causal entre la locura y el humor de la luna.					
@@ -635,7 +635,7 @@ ARCHETYPE_CREDITS	The Archetype
 			Logos/DolbyDigital	Se requiere una solución de audio para PC que contenga Dolby® Digital Live para audio Dolby Digital.					
 			Logos/DigitalSurround	DTS® y DTS Digital Surround® son marcas comerciales registradas de DTS, Inc.					
 				Código programado en C++ y scripts en Lua con tolua++. Mapas y elementos del mundo con herramientas propias de Capy.					
-				Cálculo de fases lunares y algoritmos astronómicos: voidware.com/moon_phase.htm					
+				Cálculo de fases lunares y algorritmos astronómicos: voidware.com/moon_phase.htm					
 				Entre las API utilizadas en la creación de S:S&SEP están tinyxml, libpng/zlib, SDL, cmake y minizip.					
 				Una versión absurdamente temprana se envió al Independent Games Festival el 1 de noviembre de 2009.					
 				S:S&SEP se anunció el 1 de diciembre de 2009.					
@@ -684,7 +684,7 @@ ARCHETYPE_CREDITS	The Archetype
 				* * * SE ACABÓ * * *					
 				Ahora somos amigos cósmicos para siempre... ¿sí?			87	084.jpg	L8A48
 ARCHETYPE_TUTORIAL_NOTWITTER	The Archetype	AdventureUI/tweetIconInfo							
-	The Archetype			Damas y caballeros, ¿qué tal presionar a estos dos pequeños espíritus silvanos para calibrar el sistema de sonido estéreo?					
+	The Archetype			Damas y caballeros, ¿qué tal presionar estos dos pequeños espíritus silvanos para calibrar el sistema de sonido estéreo?					
 	The Archetype			Desde nuestro experimento anterior en 2011, las redes sociales han demostrado ser catastróficas para la sociedad.					
 				En esta ocasión promovemos el aislamiento y una reflexión llena de arrepentimiento.					
 				Verás que esta primera sesión de S:S&SEP es bastante sencilla y suele durar entre 15 y 30 minutos.					

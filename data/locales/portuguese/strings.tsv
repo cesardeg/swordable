@@ -103,7 +103,7 @@ MOON_TIME_2	há um tempinho
 MOON_TIME_3	há um tempo	
 MOON_TIME_4	em dias de outrora	
 MOON_TIME_5	há muitas luas	
-MOON_TIME_6	há muitas eras	
+MOON_TIME_6	há muito, muito tempo	
 COSMIC_FRIENDS	AGORA SOMOS AMIGOS CÓSMICOS PARA SEMPRE... TÁ?	
 The Scythian	A Citiana	
 Girl	Samae	
@@ -172,8 +172,8 @@ FAMICOM_NINSWITCH	FAMICOM
 SOUTHPAW_NINSWITCH	MODO CANHOTO	
 NORTHPAW_NINSWITCH	MODO DESTRO	
 JOYCON_STRAP_MSG_NINSWITCH	Ao usar os controles Joy-Con desacoplados, siga as instruções, coloque as alças e segure-os firmemente.	
-PHOTOSENSITIVIY_MSG_NINSWITCH	Uma porcentagem muito pequena de indivíduos pode sofrer ataques epilépticos quando expostos a certas imagens visuais, incluindo padrões de luz ou luzes piscantes. A exposição a certos padrões ou fundos em uma tela de computador, ou durante um videogame, pode induzir um ataque epiléptico nesses indivíduos. Certas condições podem induzir sintomas epilépticos não detectados anteriormente, mesmo em pessoas sem histórico de convulsões ou epilepsia.	
-PHOTOSENSITIVIY_MSG_NINSWITCH2	Se você ou alguém da sua família tem uma condição epiléptica, consulte seu médico antes de jogar. Se você sentir algum dos seguintes sintomas enquanto joga um videogame: tontura, visão alterada, espasmos oculares ou musculares, perda de consciência, desorientação, qualquer movimento involuntário ou convulsões, interrompa o uso IMEDIATAMENTE e consulte seu médico antes de retomar o jogo.	
+PHOTOSENSITIVIY_MSG_NINSWITCH	Uma porcentagem muito pequena de indivíduos pode sofrer ataques epilépticos quando exposta a certas imagens, incluindo padrões de luz ou luzes piscantes. A exposição a certos padrões ou fundos em uma tela de computador, ou ao jogar videogame, pode induzir um ataque epiléptico nesses indivíduos. Certos quadros clínicos podem induzir sintomas epilépticos não detectados anteriormente, mesmo em pessoas sem histórico de convulsões ou epilepsia.	
+PHOTOSENSITIVIY_MSG_NINSWITCH2	Se você ou alguém da sua família tiver epilepsia, consulte seu médico antes de jogar. Se você sentir algum dos seguintes sintomas enquanto joga videogame: tontura, visão alterada, espasmos oculares ou musculares, perda de consciência, desorientação, qualquer movimento involuntário ou convulsões, interrompa o uso IMEDIATAMENTE e consulte seu médico antes de retomar o jogo.	
 POINTCLICK_CURSORSENS_NINSWITCH	SENSIBILIDADE: APONTAR E CLICAR	
 FAM_CURSOR_NOT_USED	Sensibilidade do cursor FAMICOM	
 POINTCLICK_PROMPT_NINSWITCH	O modo Apontar e Clicar permite que você jogue com um único Joy-Con como ponteiro. Este modo é mais bem aproveitado quando jogado em uma televisão. Tem certeza de que deseja ativar o modo Apontar e Clicar?	

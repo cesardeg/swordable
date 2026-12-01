@@ -137,7 +137,7 @@ This document serves as the **authoritative Portuguese (`pt-BR`) reference** for
 | **sonorous spume** | sussurrantes espumas | ✅ Sprite indicators |
 | **skyward beam** | feixe celestial | ✅ Trigon activation (`"feixe"`, not `"raio"`) |
 | **miracle** | milagre | ✅ Special events |
-| **to enact / work a miracle** | operar um milagre | ✅ Always `"operar"` (or `"farão um milagre"` in rhyme); NEVER `"obrar"` due to scatological ambiguity |
+| **to enact / work a miracle** | operar um milagre | ✅ Always `"operar"` (including `"operarão um milagre"` in rhyme); NEVER `"obrar"` due to scatological ambiguity |
 
 ### Combat & Actions
 
@@ -150,7 +150,7 @@ This document serves as the **authoritative Portuguese (`pt-BR`) reference** for
 | shield button | botão do escudo | ✅ With article |
 | hold shield to heal (`HOLD_SHIELD_TO_HEAL`) | SEGURE PARA SE CURAR | ✅ Deliberate omission of `"shield"` to prevent horizontal collision with the sword sprite (*see [§12](#portuguese-technical-implementations--lqa-reference)*) |
 | swing sword | rebata com a espada / golpeie com a espada | ✅ |
-| dodge/evade | esquivar | ✅ |
+| dodge/evade | esquivar-se | ✅ Pronominal in formal register (`se esquivar` / `esquive-se`) |
 
 ### Game States
 
@@ -327,7 +327,7 @@ This document serves as the **authoritative Portuguese (`pt-BR`) reference** for
 - ❌ NEVER use the English anteposition calque: `"titânica árvore oca"` / `"titânica árvore"`.
 
 ### 9. **Eliminating Scatological Calques (`operar milagres`)**
-- ✅ ALWAYS use **"operar milagres"** (or `"farão um milagre"` in the rhyming couplet).
+- ✅ ALWAYS use **"operar milagres"** (including `"operarão um milagre"` in the rhyming couplet).
 - ❌ NEVER use `"obrar milagres"`: in modern spoken Portuguese (`pt-BR` and `pt-PT`), *obrar* strongly connotes defecation (*evacuar/fazer cocô*), turning holy miracles into unintended comedy.
 
 ### 10. **Demonym Disambiguation (`A Citiana` vs. `citas`)**
@@ -336,7 +336,7 @@ This document serves as the **authoritative Portuguese (`pt-BR`) reference** for
 
 ### 11. **Narrative Imperfect vs. Punctual Sensation Verbs**
 - ✅ Use the imperfect (*pretérito imperfeito*: `tínhamos a sensação`) when establishing continuous scene backdrops and ongoing impressions (e.g., `D094`: `we had a feeling` → `tínhamos a sensação`).
-- ✅ When the English source marks a sudden, punctual onset (`D347` / `D352`: `We got that/the peculiar feeling`), use expressive punctual phrasing (`Sentimos a/essa estranha sensação`).
+- ✅ When the English source marks a sudden, punctual onset (`D347` / `D352`: `We got that/the peculiar feeling`), use expressive inchoative phrasing (`Invadiu-nos aquela/a estranha sensação`) rather than the pleonasm `Sentimos a sensação`.
 
 ### 12. **Gender-Neutral Player Treatment in Portuguese**
 While **A Citiana** is consistently feminine in narrative prose, **The Player** addressed by The Archetype avoids gender-marked adjectives or participles via five techniques (*see [Global Guide](../readme.md#translation-philosophy--universal-style-guidelines)*):
@@ -363,7 +363,7 @@ To avoid repetition of the verb `"avistar"`, use a flexible set of synonyms base
 |:---|:---|:---|
 | **General Sighting (Default)** | `avistamos`, `vimos` | The base verb for a neutral observation or the first in a series. |
 | **Discovery / Surprise** | `descobrimos`, `encontramos` | For finding something new, hidden, or important (e.g., a secret statue). |
-| **Chance Encounter** | `nos deparamos com` | For stumbling upon an object or character unexpectedly. |
+| **Chance Encounter** | `deparamo-nos com` | For stumbling upon an object or character unexpectedly. |
 | **Focused Observation** | `observamos`, `notamos`, `reparamos em` | For looking at something more closely or noticing a subtle detail. |
 | **Distant / Difficult Sighting** | `distinguimos` | For seeing something far away, in the dark, or in a crowd. |
 
@@ -576,6 +576,7 @@ Unlike [§12](#portuguese-technical-implementations--lqa-reference), the entries
 - **v1.3–v1.7** (2026) — Cross-lingual harmonization, in-game HUD collision LQA pass (`HOLD_SHIELD_TO_HEAL`, `QUIT`, `SETTINGS`, `SENSITIVITY`), `SPANISH_SPECIAL` Portuguese glyph registration (Row 167), multi-platform 236-row `strings.tsv` superset, `ARCHETYPE_TREEHINT` cross-platform bridge, cultural guide, and separation of technical constraints from editorial deviations.
 - **v1.9** (2026) — Comprehensive MQM/LQA audit pass for `pt-BR`: standardized Nintendo Switch thumbstick terminology to Nintendo Brasil `alavanca/alavancas` (`S131`, `S136`, `S171`, `S181`, `S188`, `S205`, `S215`), shortened `CNTRL_TOUCH` → `TOCAR`, `SLAY` → `MATAR?`, and `PRESS_A_NINSWITCH` → `QUANDO QUISER`, restored `NESTES` (`S069`) and diagnostic `S232`, fixed all 6 major PT-BR patterns (`D138` tense harmony, `D184` restored `espíritos silvanos` with rhyme, `D191` past-tense narrative consistency, `D267` restored combat speed cue, `D517/520/524/539` possessives `suas`, and all 12 sentence-initial + 3 colon-initial + 3 post-comma oblique clitics per Pan-Lusophone rule), elevated Archetype register while preserving strict gender neutrality for the player (`D258`, `D275`, `D288`, `D299`, `D379`, `D462`, `D495–D496`, `D499–D500`), restored Rumsfeld pun `substantivos incógnitos` (`D372`), unified `lembrar-se de` regência, punctuation, ellipses, credits, trimmed widest narration/dialogue boxes while preserving all documented quotation marks untouched, and standardized `the whirling infinite` (`D157–D558` + `D444`) → `o Infinito Remoinhado`, `deepwater pond` → `lagoa profunda`, `nestbox` → `casa de passarinho`, `move it move it` (`D041`/`D321`) → `dar no pé`, and sheep/fatigue idioms (`à toa`, `meio moídos`).
 - **v2.0** (2026) — Split the monolithic `data/locales/readme.md` into dedicated per-language documentation (`portuguese/readme.md` and `spanish/readme.md`) paired with the global technical and cultural reference in [`../readme.md`](../readme.md).
+- **v2.1** (2026) — Coordinated `pt-BR` & `es-419` grammar, euphony, and naturalness polish: fixed `D338` participle agreement (`cercada`), `S175–S176` clinical/idiomatic phrasing (`ao jogar videogame`, `quadros clínicos`, `tiver epilepsia`), `D469`/`D481` preposition parallelism, `D259–D266` pronominal `esquivar-se`, `D145`/`D496` gender-neutral phrasing (`alguém que só estava fazendo turismo`, `tendências sociopatas violentas`), `D018`/`D529` tense sequence, `D077`/`D267`/`D347`/`D352`/`D564` euphony and repetition (`Invadiu-nos aquela/a estranha sensação`, `ela desapareceria`), `D156`/`D170` (`festas de inverno`), `D466` (`exame médico`), `D181`/`D185` rhyme tightening with canonical `operarão um milagre`, and `D239`/`D487` anaphoric demonstratives.
 
 ---
 
