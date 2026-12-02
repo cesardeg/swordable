@@ -73,7 +73,7 @@ def copy_files(destination_dir, locale, platform):
 
 def get_language_name(locale_code):
     """Maps locale code to full language name."""
-    mapping = {"es": "spanish", "fr": "french", "it": "italian", "pt": "portuguese", "ru": "russian"}
+    mapping = {"es": "spanish", "pt": "portuguese", "ru": "russian"}
     if locale_code not in mapping:
         print(f"Error: Invalid locale '{locale_code}'. Valid locales are: {', '.join(mapping.keys())}")
         sys.exit(1)

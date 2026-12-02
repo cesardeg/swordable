@@ -7,11 +7,9 @@ function validate_locale {
 
   case "$locale" in
     "es") name="spanish";;
-    "fr") name="french";;
-    "it") name="italian";;
     "pt") name="portuguese";;
     "ru") name="russian";;
-    *) echo "Invalid locale. Valid locales are: es, fr, it, pt, ru"; exit 1;;
+    *) echo "Invalid locale. Valid locales are: es, pt, ru"; exit 1;;
   esac
 
   echo "$name"

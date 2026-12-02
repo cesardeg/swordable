@@ -40,16 +40,12 @@ locale = sys.argv[2] if len(sys.argv) >= 3 else "es"
 language_dir = ""
 if locale == "es":
     language_dir = "spanish"
-elif locale == "fr":
-    language_dir = "french"
-elif locale == "it":
-    language_dir = "italian"
 elif locale == "pt":
     language_dir = "portuguese"
 elif locale == "ru":
     language_dir = "russian"
 else:
-    print("Invalid locale. Valid locales are: es, fr, it, pt, ru")
+    print("Invalid locale. Valid locales are: es, pt, ru")
     exit(1)
 
 # Local file paths for fonts and locales

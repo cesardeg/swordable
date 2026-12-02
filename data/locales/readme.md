@@ -17,10 +17,9 @@ Language-specific glossaries, grammar rules, dialect standards, and localized LQ
 
 ### Directory Overview
 
-- **`english-vo/`** — Clean Nintendo Switch English source tables (`dialog.en.tsv`, `strings.en.tsv`, 229 rows).
+- **`english/`** — Clean Nintendo Switch English source tables (`dialog.tsv`, `strings.tsv`, 229 rows).
 - **`all-vo/`** — Capybara Games multi-language master spreadsheets (`dialog.tsv`, `strings.tsv`) including internal `FIGS Notes` and `Craig's Notes` / developer comments.
 - **`spanish/` & `portuguese/`** — Actively maintained community localizations with full 236-row multi-platform `strings.tsv` compatibility and dedicated style guides.
-- **`french/`, `italian/`, `japanese-vo/`, `russian/`** — Additional locale tables in the repository.
 - **`../fonts/`** — Custom bitmap font modifications required for uppercase/lowercase accented glyphs and Cyrillic support (*see [`data/fonts/readme.md`](../fonts/readme.md)*).
 
 ### Target Audience
