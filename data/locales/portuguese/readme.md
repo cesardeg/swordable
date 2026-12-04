@@ -231,7 +231,7 @@ This document serves as the **authoritative Portuguese (`pt-BR`) reference** for
 | Side A / Side B | Lado A / Lado B | ✅ |
 | press play | pressione 'Jogar' | ✅ |
 | equip | equipe | ✅ |
-| scroll down | role | ✅ Concise imperative for Megatome tutorial |
+| scroll down | role a tela | ✅ Concise imperative for Megatome tutorial |
 | unsheathe / rotate | DESEMBAINHAR? / GIRAR? | ✅ |
 | BELIEVE | ACREDITE | ✅ UI Action prompt |
 | QUIT? (`QUIT` / `EXIT`) | SAIR? / SAIR | ✅ Constrained to 5 chars on `QUIT` slide-out tab (*see [§12](#portuguese-technical-implementations--lqa-reference)*) |
@@ -399,7 +399,7 @@ The Portuguese localization is written in **Brazilian Portuguese (`pt-BR`)**, wh
 - **Console & UI Terminology (First-Party `pt-BR` Standards):**
   - Uses **`ALAVANCA` / `ALAVANCAS`** for Nintendo Switch thumbsticks (`SENSIBILIDADE: CURSOR COM ALAVANCA`, `INVERTER ALAVANCAS`, `SENSIBILIDADE DA ALAVANCA`), **`PRESSIONE` / `MANTENHA PRESSIONADO`** for physical buttons, **`TOCAR`** for touchscreen tap gestures (`CNTRL_TOUCH`), **`REDEFINIR`** for settings reset (`RESET`), **`MATAR?`** for `SLAY?`, and **`CONTROLE`** for gamepad.
 - **Lexicon & Orthography:**
-  - Follows PT-BR orthography (AO-1990) and circumflex/acute accentuation (`Trígono`, `psicocosmologia mitopoética`, `fenômenos`, `superépica`, `cocriar`, `20º`, `100%`) and standard Brazilian gaming/everyday vocabulary (`videogame`, `show de rock`, `controle`, `tela`, `cachoeira`, `cogumelo`, `legal`, `galera`).
+  - Follows PT-BR orthography (AO-1990) and circumflex/acute accentuation (`Trígono`, `psicocosmologia mitopoética`, `fenômenos`, `superépico`, `cocriar`, `20º`, `100%`) and standard Brazilian gaming/everyday vocabulary (`videogame`, `show de rock`, `controle`, `tela`, `cachoeira`, `cogumelo`, `legal`, `galera`).
 - **Cross-Variant Semantic Safety (No *Portunholismos* or Unintended Innuendo):**
   - **No scatological or anatomical double meanings:** Uses **`operar milagres`** (never `obrar milagres`, which connotes defecation in Portuguese); **`estrela do rock em tempo integral`** (never `pau pra toda obra`, avoiding vulgar connotations of *pau* across the Lusophony); and **`Que desânimo!`** / **`é um fardo`** (instead of scrotal slang `Que saco!` / `é um saco`).
   - **No Spanish calques (*portunholismos*):** Uses idiomatic Portuguese expressions such as `estados de espírito` (not `estados de ânimo`), `sem parar` (not `uma e outra vez`), `Contra todas as expectativas` (not `Contra ventos e marés`), `nos deixou meio irritados` (not `atravessados`), and `em breve ela desapareceria` (not `se iria`).
@@ -470,7 +470,7 @@ Unlike [§12](#portuguese-technical-implementations--lqa-reference), the entries
 
 ### 3. `ARCHETYPE_GOLDMASTERINTRO` (`dialog.tsv` Line 283) — Creative Cultural License & Register Shift
 - **Source (`en`):** `Confused? Excellent. Keep calm & carry on.`
-- **Portuguese (`pt-BR`):** `Confusão? Palma, palma, não priemos cânico!`
+- **Portuguese (`pt-BR`):** `Confusão? Excelente. Palma, palma, não priemos cânico!`
 - **Rationale:** Although The Archetype is normally formal and academic, this line is an **explicitly acknowledged creative license and register break**: just as the English script pivots from arcane psychocosmology into a ubiquitous British cultural meme (*"Keep calm & carry on"*), the Portuguese localization substitutes Roberto Gómez Bolaños's (*Chapolin Colorado*) beloved Brazilian dub catchphrase for immediate fourth-wall comedic impact.
 
 ---
@@ -519,10 +519,10 @@ Unlike [§12](#portuguese-technical-implementations--lqa-reference), the entries
 |---|---|---|---|
 | `D101–D102` (`INFO_UNWELLWELL`, `INFO_WELLNESS`) | `The well seemed unwell.` / `All's well that ends well.` | Shakespeare (c. 1604) | `O poço soltou um soluço. #poco #soluco` / `Bem está o que bem acaba.` |
 | `D234` (`ARCHETYPE_MUSHROOMHINT`) | `It has even been asserted that divinatory mushrooms...` | Terence McKenna (*Stoned Ape*) | `Até já se afirmou que os cogumelos adivinhatórios podem ter desempenhado um papel importante no desenvolvimento da psique humana.` |
-| `D283` (`ARCHETYPE_GOLDMASTERINTRO`) | `Confused? Excellent. Keep calm & carry on.` | British poster → *Chapolin Colorado* | `Confusão? Palma, palma, não priemos cânico!` |
+| `D283` (`ARCHETYPE_GOLDMASTERINTRO`) | `Confused? Excellent. Keep calm & carry on.` | British poster → *Chapolin Colorado* | `Confusão? Excelente. Palma, palma, não priemos cânico!` |
 | `D372–D373`, `D383` (`GCLUE_*`) | `...known unknowns & the unknown unknowns.` / `unknown nouns` | Donald Rumsfeld (2002) | `Há dois tipos de incógnitas: as incógnitas conhecidas e as incógnitas desconhecidas.` / `... os substantivos incógnitos...` |
 | `D599` (`ARCHETYPE_CREDITS`) | `...leadership & strategery...` | *SNL* / Will Ferrell (2000) | `... liderança e estrategeria...` |
-| `D674` (`ARCHETYPE_CREDITS`) | `...Robert E. Howard's sword and sorcery stories...` | Robert E. Howard | `... as histórias de espada e feitiçaria de Robert E. Howard.` |
+| `D674` (`ARCHETYPE_CREDITS`) | `...Robert E. Howard's sword and sorcery stories...` | Robert E. Howard | `... das histórias de espada e feitiçaria de Robert E. Howard.` |
 | `D678` (`ARCHETYPE_CREDITS`) | `...Carl G. Jung & his fascinating ""Red Book""...` | Carl G. Jung (*Liber Novus*) | `... Carl G. Jung e seu fascinante 'Livro Vermelho'...` |
 
 ---
@@ -579,6 +579,7 @@ Unlike [§12](#portuguese-technical-implementations--lqa-reference), the entries
 - **v2.1** (2026) — Coordinated `pt-BR` & `es-419` grammar, euphony, and naturalness polish: fixed `D338` participle agreement (`cercada`), `S175–S176` clinical/idiomatic phrasing (`ao jogar videogame`, `quadros clínicos`, `tiver epilepsia`), `D469`/`D481` preposition parallelism, `D259–D266` pronominal `esquivar-se`, `D145`/`D496` gender-neutral phrasing (`alguém que só estava fazendo turismo`, `tendências sociopáticas violentas`), `D018`/`D529` tense sequence, `D077`/`D267`/`D347`/`D352`/`D564` euphony and repetition (`Invadiu-nos aquela/a estranha sensação`, `ela desapareceria`), `D466` (`exame médico`), `D181`/`D185` rhyme tightening with canonical `operarão um milagre`, and `D239`/`D487` anaphoric demonstratives.
 - **v2.2** (2026) — Final LQA & editorial polish pass: fixed sentence-initial clitic in `D077` (`Perguntava-se`), restored canonical `operarão um milagre` and smooth imperative order in `D185`, corrected regência in `D006`/`D038` (`apontada para o céu`) and `D109` (`semelhança com um rosto`), removed lexical repetition in `D222` (`relato superépico`), aligned Samae's register in `D321` (`se não fizer isso`), refined `D496` (`tendências sociopáticas violentas`, `Certamente tinha`), fixed tense aspect in `D562` (`permaneceu... degenerando-se`), restored credit details and normative `em que` in `D649`/`D663`/`D666–D667`, unified `S141`/`S161`/`S212`, and synchronized documentation references.
 - **v2.3** (2026) — Coordinated naturalness pass: elevated `D234` (`Até já se afirmou... podem ter desempenhado`), warmed Samae's voice in `D320` (`Acho que não.`), idiomatized `D393` (`Contra todas as expectativas.`), disambiguated `D497` (`para instigar os participantes`), aligned `D557` with source (`Conhecia a Massa Gogolítica`), and removed pleonasm in `D637` (`Código escrito`).
+- **v2.4** (2026) — Coordinated syntax, UX & rhetorical polish pass: restructured `S176` photosensitivity warning to eliminate colon-inside-conditional syntax, fixed normative regência and subject clarity in `D069` (`tudo de que você precisa`), aligned `D290` transitive `começar a Sessão III` and `D666` normative `em que um pequeno guerreiro`, clarified `D067` (`Role a tela`), paired commas in `D039` (`E, mesmo assim,`), used epigraphic colon before `todos` in `D005`, refined `D223`/`D530`, restored `Excelente.` in `D283`, preserved the `S:S&SEP` opening anaphora and verb variety in `D674`/`D682`, and synced `readme.md` citations (`superépico`, `das histórias`).
 
 ---
 

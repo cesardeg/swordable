@@ -2,7 +2,7 @@ id	user	icon	portrait	English	Japanese	Final Notes	pic	Filenames	Codes
 GIRL_TONGUES	Girl			Lejos de las estepas de Escitia, asoladas por la guerra, conocimos a una chica de cabello oscuro en un prado soleado. #holamundo			72	001.jpg	Z0E1Q
 				Los montañeses del Cáucaso la llamaban Samae, y parecía muy simpática. #obvio					
 SIGN_TADPOL	The Scythian			"""El hogar está donde arde el fuego."" #threegutrecordsx100pre"					
-SIGN_WALL	The Scythian			"""Escitia, Cimeria, Asiria y Persia, todos son reinos de los hombres. Mingi Taw es el Reino de la Nube."""					
+SIGN_WALL	The Scythian			"""Escitia, Cimeria, Asiria y Persia: todos son reinos de los hombres. Mingi Taw es el Reino de la Nube."""					
 SIGN_CHASM	The Scythian			Al borde del Precipicio Peligroso se erguía una piedra tallada con el glifo de una espada alzada al cielo bajo los colores del arcoíris.					
 				Los escitas aborrecemos los arcoíris. #odiososarcoiris			21	002.jpg	40C27
 SIGN_BIRDTREE	The Scythian			En un sendero junto al antiguo camino, hallamos una piedra tallada con una serie de glifos indescifrables.					
@@ -32,7 +32,7 @@ LOGFELLA_INTRO_CHASM	The Scythian	AdventureUI/tweetIconBabelBook		Habíamos salv
 			adventureUI/megatomeItem	Decidimos ir por él y luego salir de allí con vida.					
 LOGFELLA_BEFOREWALL	The Scythian		AdventureUI/keyItem	El leñador nos confirmó al 100 % que tenía la única llave de la puerta del muro de piedra.					
 			AdventureUI/keyItem	Era una llave muy bonita.					
-				Estábamos más que listos para mantener presionado sobre el camino ¡y a mover, mover el bote!					
+				Estábamos más que listos para mantener presionado sobre el camino, ¡y a mover, mover el bote!					
 LOGFELLA_POSTTONGUE	The Scythian		adventureUI/megatomeItem	Tronquero se quedaría aquí, esperando a que volviéramos con el Megatomo.					
 LOGFELLA_HINT_SITTINGDOWN	The Scythian	AdventureUI/tweetIconBabelBook		Tronquero había decidido pasar el rato en un refugio de piedra cerca del Precipicio Peligroso.					
 				Parecía saberlo todo sobre el odioso arcoíris y el glifo cercano que representaba una espada alzada al cielo.					
@@ -220,7 +220,7 @@ GIRL_FOUNDKEY	The Scythian			En un sendero junto al camino encontramos a Samae, 
 			adventureUI/megatomeItem	... y luego, angustiada, nos sugirió consultar el Megatomo si llegábamos a sentirnos perdidos o desorientados.					
 LOGFELLA_FOUNDKEYTHOUGHTS	Logfella			Por mí, genial que la Escita se quede con la llave si con eso disipa la tormenta.					
 				Debí de quedarme dormido en algún momento del relato superépico de la Escita. No soy mucho de historias.					
-				Le pregunté sin rodeos a la Escita sobre su funesto cometido... y me salió con todo un cuento sobre las estepas y el dedo de Dios.					
+				Le pregunté sin rodeos a la Escita por su funesto cometido... y me salió con todo un cuento sobre las estepas y el dedo de Dios.					
 GIRL_FOUNDKEYTHOUGHTS	Girl			Enviar uno o dos espíritus silvanos más al cielo disipará la incesante tormenta... ¡y entonces será tiempo de milagros! #milagros			129	034.jpg	33A44
 GIRL_SUPERMOTHERTREE	Girl			Al caminar en sueños, hay una calma emocionante cuando la luna brilla más... y cuando está oscura, los bosques se vuelven salvajes.					
 				En el sueño siempre son los mismos lugares y rincones... salvo cuando todo cambia por el humor de la luna.					
@@ -280,7 +280,7 @@ ARCHETYPE_GOLDMASTERINTRO	The Archetype	AdventureUI/tweetIconBabelBook
 			adventureUI/megatomeItem	1. El toque de un espadancista abrirá el Megatomo, revelando pensamientos ocultos de seres vivos y otro material esotérico.					
 			gourd/gourd	2. Extraños espíritus silvanos, espadantiales de espadancia, duermen en estanques, bosques y prados. Busca sus susurrantes espumas.					
 			triangle/Triangle	3. El espadancista que pueda localizar, invocar y domar la geometría cósmica del Trigón Dorado poseerá la habilidad de obrar milagros.					
-				¿Confusión? Calma, calma, ¡que no panda el cúnico!			210	043.jpg	A4C31
+				¿Confusión? Excelente. Calma, calma, ¡que no panda el cúnico!			210	043.jpg	A4C31
 ARCHETYPE_GOLDMASTEROUTRO	The Archetype		triangle/Triangle	¡Bravo! Localizaste y domaste la geometría cósmica del Trigón Dorado.			86	044.jpg	24E4H
 				Milagrosamente, la siniestra tormenta se disipó y el glorioso sol regresó al reino, lo cual es realmente increíble.					
 				Tus heroicas hazañas reflejan bien tu percepción, intuición y perseverancia. ¡Lo has hecho muy bien hasta ahora!					
@@ -547,11 +547,11 @@ LOGFELLA_ALMOSTWANE	The Scythian			El leñador no era mucho de historias y admit
 GIRL_ALMOSTWANE	The Scythian			Samae se preguntaba por qué tantos hongos crecían justo antes y después de la Luna Radiante... ¿A qué se debería?					
 ARCHETYPE_ALMOSTWANE	The Archetype			La luna está un poco menos brillante que ayer, y el ciclo lunar empieza a llegar a su fin.					
 LOGFELLA_HALFWANE	The Scythian			El leñador no era mucho de historias y admitió que solían darle sueño, pero, pese a todo, sabía bastante del tema.					
-				Explicó que en Escitia y Persia, Mingi Taw era conocido como la Montaña Eterna.					
+				Explicó que, en Escitia y Persia, Mingi Taw era conocido como la Montaña Eterna.					
 				Relató cómo, eras atrás, una raza olvidada había excavado un templo en la roca viva bajo Mingi Taw.					
 				Mencionó los pasadizos subterráneos y las vastas cavernas esculpidas en las entrañas de la montaña.					
 				Según él, dichas cavernas se labraron eras atrás para proteger el Megatomo.					
-GIRL_HALFWANE	The Scythian			Samae dijo haber caminado más allá del muro de piedra y haber sentido la terrible presencia de la Masa Gogolítica.			30	080.jpg	V8B04
+GIRL_HALFWANE	The Scythian			Samae dijo haber caminado más allá del muro de piedra y sentido la terrible presencia de la Masa Gogolítica.			30	080.jpg	V8B04
 ARCHETYPE_HALFWANE	The Archetype			El ciclo lunar está llegando a su fin y falta menos de una semana para la Luna Sombría.					
 LOGFELLA_CRESCENTWANE	The Scythian			El leñador no era mucho de historias y admitió que solían darle sueño, pero, pese a todo, sabía bastante del tema.					
 				Conocía a la Masa Gogolítica, el espectro inmortal que acechaba en la oscuridad bajo Mingi Taw.					
@@ -671,7 +671,7 @@ ARCHETYPE_CREDITS	The Archetype
 				S:S&SEP es una nueva mirada al videojuego de aventuras de la vieja escuela con énfasis en el estilo audiovisual.					
 				S:S&SEP se inspira en el trabajo de los creadores pioneros de videojuegos Shigeru Miyamoto, Jordan Mechner, Eric Chahi y Fumito Ueda.					
 				S:S&SEP es un sueño febril de Famicom.			38	082.jpg	28B24
-				S:S&SEP se inspira en la psicocosmología mitopoética de las historias de espada y hechicería de Robert E. Howard.					
+				S:S&SEP se concibió a partir de la psicocosmología mitopoética de las historias de espada y hechicería de Robert E. Howard.					
 				S:S&SEP es un 'Link' al pasado.			167	083.jpg	18E3V
 				S:S&SEP es un primer esfuerzo y, sí, es un poco experimental.					
 				El concepto estético de S:S&SEP es 'la aventura arquetípica de videojuego'.					
@@ -679,7 +679,7 @@ ARCHETYPE_CREDITS	The Archetype
 				S:S&SEP es una cosita ingeniosa que realmente no entiendo, pero que creo que todos deberían jugar.					
 				S:S&SEP es un rudimentario haiku de videojuego sobre la vida, el amor y la muerte.					
 				S:S&SEP es un corte selecto de mitos y sueños.					
-				Creamos S:S&SEP pensando en un público amplio y culto.					
+				S:S&SEP se creó pensando en un público amplio y culto.					
 				S:S&SEP iba a llamarse 'Poopsock' originalmente. Esto es totalmente cierto.					
 				* * * SE ACABÓ * * *					
 				Ahora somos amigos cósmicos para siempre... ¿sí?			87	084.jpg	L8A48

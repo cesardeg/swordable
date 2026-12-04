@@ -2,7 +2,7 @@ id	user	icon	portrait	English	Japanese	Final Notes	pic	Filenames	Codes
 GIRL_TONGUES	Girl			Longe das estepes da Cítia, assoladas pela guerra, encontramos uma garota de cabelos escuros em uma campina ensolarada. #olamundo			72	001.jpg	Z0E1Q
 				Os montanheses do Cáucaso a chamavam de Samae e ela parecia simpática. #obvio					
 SIGN_TADPOL	The Scythian			"""O lar é onde a lareira arde."" #threegutrecordsprasempre"					
-SIGN_WALL	The Scythian			"""Cítia, Ciméria, Assíria e Pérsia, todos são reinos dos homens. Mingi Taw é o Reino da Nuvem."""					
+SIGN_WALL	The Scythian			"""Cítia, Ciméria, Assíria e Pérsia: todos são reinos dos homens. Mingi Taw é o Reino da Nuvem."""					
 SIGN_CHASM	The Scythian			À beira do Precipício Perigoso erguia-se uma pedra talhada com o glifo de uma espada apontada para o céu, sob as cores do arco-íris.					
 				Nós, citas, abominamos os arco-íris. #odiososarcoiris			21	002.jpg	40C27
 SIGN_BIRDTREE	The Scythian			Em uma trilha junto ao antigo caminho, encontramos uma pedra talhada com uma série de glifos indecifráveis.					
@@ -36,7 +36,7 @@ LOGFELLA_BEFOREWALL	The Scythian		AdventureUI/keyItem	O lenhador confirmou 100% 
 LOGFELLA_POSTTONGUE	The Scythian		adventureUI/megatomeItem	Troncadeiro ficaria aqui, esperando até que voltássemos com o Megatomo.					
 LOGFELLA_HINT_SITTINGDOWN	The Scythian	AdventureUI/tweetIconBabelBook		Troncadeiro escolheu passar o tempo em um abrigo de pedra perto do Precipício Perigoso.					
 				Parecia saber tudo sobre o odioso arco-íris e o glifo que representava uma espada apontada para o céu.					
-				E mesmo assim, não deu nenhuma pista sobre o que fazer, o que, pra falar a verdade, nos deixou meio irritados.					
+				E, mesmo assim, não deu nenhuma pista sobre o que fazer, o que, pra falar a verdade, nos deixou meio irritados.					
 LOGFELLA_WOLF_HINT	The Scythian	AdventureUI/tweetIconBabelBook		O lenhador tinha visto algum tipo de monstro assustador e decidiu deixar que nós cuidássemos disso.			26	010.jpg	Q1B00
 LOGFELLA_DOWNSLOPE	The Scythian		adventureUI/megatomeItem	Tínhamos recuperado o Megatomo e Troncadeiro estava 100% pronto para dar no pé até seu refúgio seguro.					
 				Apesar da tempestade que se formava, uma pequena canção começou a brotar em nosso coração.					
@@ -64,9 +64,9 @@ ARCHETYPE_FOUNDATION	The Archetype			S:S&SEP não produz a experiência transcen
 				Para parar a Canção da Espadância, pressione duas vezes a aura que envolve a Citiana.					
 				Depois de entoada, mantenha a aura de espadância pressionada e deslize para olhar ao redor.					
 				Para entoar a Canção da Espadância, mantenha a Citiana pressionada por um momento e observe a aura de espadância se reunir.					
-				Como vê, o Megatomo coleta transmissões de pensamento linguístico. Role para ver meus pensamentos prévios.					
+				Como vê, o Megatomo coleta transmissões de pensamento linguístico. Role a tela para ver meus pensamentos prévios.					
 ARCHETYPE_MEGATOMETUTORIAL	The Scythian		adventureUI/megatomeItem	"""Muito bem, você aprendeu a Canção da Espadância e agora o inescrutável poder do Megatomo é seu."""			47	012.jpg	31E2F
-			adventureUI/megatomeItem	"""O Megatomo intercepta transmissões de pensamento linguístico e contém tudo o que precisa para sua funesta missão."""					
+			adventureUI/megatomeItem	"""O Megatomo intercepta transmissões de pensamento linguístico e contém tudo de que você precisa para sua funesta missão."""					
 			adventureUI/megatomeItem	"""Estou pensando em algo agora mesmo... Que tal abrir o Megatomo e me procurar para ler minha mente?"""					
 				"""Procure um triângulo branco no canto superior direito; pressione-o e equipe o Megatomo para revelar o oculto."""					
 LOGFELLA_STORM	The Scythian			Troncadeiro parou de cortar lenha devido à sinistra tempestade. #botasmolhadas					
@@ -220,7 +220,7 @@ GIRL_FOUNDKEY	The Scythian			Em uma trilha junto ao caminho, encontramos Samae, 
 			adventureUI/megatomeItem	... e então, angustiada, sugeriu que consultássemos o Megatomo caso nos sentíssemos perdidos ou desorientados.					
 LOGFELLA_FOUNDKEYTHOUGHTS	Logfella			Tô super de boa com a Citiana ficar com a chave se isso significa que ela vai dissipar a tempestade.					
 				Devo ter dado uma cochilada em algum momento do relato superépico da Citiana. Não sou muito de histórias.					
-				Perguntei na lata para a Citiana sobre sua funesta missão... e ela veio com um papo sobre estepes e o dedo de Deus.					
+				Perguntei na lata para a Citiana sobre sua funesta missão... e ela veio com um papo de estepes e do dedo de Deus.					
 GIRL_FOUNDKEYTHOUGHTS	Girl			Enviar mais um ou dois espíritos silvanos ao céu dissipará a incessante tempestade... e então será tempo de milagres! #milagres			129	034.jpg	33A44
 GIRL_SUPERMOTHERTREE	Girl			Ao caminhar em sonhos, há uma calma emocionante quando a lua brilha mais... e quando está escura, as florestas se tornam selvagens.					
 				No sonho, são sempre os mesmos lugares e cantos... a não ser quando tudo muda por causa do humor da lua.					
@@ -280,14 +280,14 @@ ARCHETYPE_GOLDMASTERINTRO	The Archetype	AdventureUI/tweetIconBabelBook
 			adventureUI/megatomeItem	1. O toque de um espadancista abrirá o Megatomo, revelando pensamentos ocultos de seres vivos e outros materiais esotéricos.					
 			gourd/gourd	2. Estranhos espíritos silvanos, espadascentes de espadância, dormem em lagoas, florestas e campinas. Busque suas sussurrantes espumas.					
 			triangle/Triangle	3. O espadancista que puder localizar, invocar e domar a geometria cósmica do Trígono Dourado possuirá a habilidade de operar milagres.					
-				Confusão? Palma, palma, não priemos cânico!			210	043.jpg	A4C31
+				Confusão? Excelente. Palma, palma, não priemos cânico!			210	043.jpg	A4C31
 ARCHETYPE_GOLDMASTEROUTRO	The Archetype		triangle/Triangle	Bravo! Você localizou e domou a geometria cósmica do Trígono Dourado.			86	044.jpg	24E4H
 				Milagrosamente, a sinistra tempestade se dissipou e o glorioso sol voltou ao reino, o que é realmente incrível.					
 				Suas façanhas refletem bem sua percepção, intuição e perseverança. Você se saiu muito bem até agora!					
 				Observação: Se você decidir continuar com o experimento S:S&SEP, essas mesmas qualidades serão postas à prova e avaliadas.					
 				De qualquer forma, vamos fazer outra pequena pausa, que tal? Como sempre, estarei aqui quando você quiser começar a Sessão III.					
 ARCHETYPE_TRIFECTAINTRO	The Archetype								
-				Vamos começar com a Sessão III. Observação: Esta sessão geralmente leva um mês lunar para ser concluída.					
+				Vamos começar a Sessão III. Observação: Esta sessão geralmente leva um mês lunar para ser concluída.					
 			triangle/Triangle	Então, você domou o Trígono Dourado e a tempestade se dissipou milagrosamente? Bravo!					
 			adventureUI/megatomeItem	Consulte o Megatomo e estude seu funcionamento se você se perder ou sentir confusão.					
 				O espectro imortal ainda espreita nas trevas sob Mingi Taw.					
@@ -527,7 +527,7 @@ GIRL_CRESCENTWAX	The Scythian			Samae estava animada. Hoje começava um novo mê
 ARCHETYPE_CRESCENTWAX	The Archetype			Um fino filete de lua crescente apareceu, marcando o início de um novo ciclo lunar de vinte e oito dias.			118	045.jpg	Y4E5Q
 LOGFELLA_HALFWAX	The Scythian			O lenhador admitiu que sim, de fato, tinha cortado uma boa quantidade de lenha em sua vida.					
 				Falou de invernos rigorosos e neves profundas aqui, nas majestosas montanhas do Cáucaso, que se erguem sobre as estepes da Cítia.					
-				Esperava ter comida suficiente e lenha para sobreviver aos longos e frios meses que se aproximavam.					
+				Esperava ter comida e lenha suficientes para sobreviver aos longos e frios meses que se aproximavam.					
 GIRL_HALFWAX	The Scythian			"""Ontem à noite sonhei que caminhava pela floresta com uma vontade louca de comer um bolinho, mas não havia nenhum."""			108	078.jpg	07D87
 ARCHETYPE_HALFWAX	The Archetype			Alguns folcloristas lunáticos afirmam que não há relação causal entre a loucura e o humor da lua.					
 LOGFELLA_ALMOSTWAX	The Scythian			O lenhador disse que raramente pensava na montanha agreste de Mingi Taw e na Massa Gogolítica.					
@@ -663,7 +663,7 @@ ARCHETYPE_CREDITS	The Archetype
 				A Superbrothers lançou JETT: The Far Shore + Given Time (2021/2023) (PlayStation + PC), uma saga sci-fi de estilo soviético com músicas de scntfc.					
 				Em 2023, um novo projeto de pixels está sendo gestado na Superbrothers.					
 				A Capy Games lançou o hiperativo rebobinador de tempo Super Time Force Ultra (2014) (PlayStation + PC + Xbox).					
-				Em 2018, a Capy lançou Below: um roguelike onde um guerreiro explora as misteriosas profundezas de uma ilha remota (PlayStation + PC + Xbox).					
+				Em 2018, a Capy lançou Below: um roguelike em que um pequeno guerreiro explora as misteriosas profundezas de uma ilha remota (PlayStation + PC + Xbox).					
 				A Capy lançou o maravilhoso Grindstone em 2019 e continua adicionando conteúdo para os jogadores (Apple Arcade + Switch + PC + PlayStation + Xbox).					
 				Enquanto isso, em 2023, a equipe está cozinhando um delicioso novo jogo em seu caldeirão de jogos.					
 				* * * O QUE É S:S&SEP? * * *					
@@ -671,7 +671,7 @@ ARCHETYPE_CREDITS	The Archetype
 				S:S&SEP é um novo olhar sobre o videogame de aventura da velha guarda com ênfase no estilo audiovisual.					
 				S:S&SEP se inspira no trabalho dos criadores pioneiros de videogames Shigeru Miyamoto, Jordan Mechner, Eric Chahi e Fumito Ueda.					
 				S:S&SEP é um sonho febril de Famicom.			38	082.jpg	28B24
-				S:S&SEP se inspira na psicocosmologia mitopoética das histórias de espada e feitiçaria de Robert E. Howard.					
+				S:S&SEP foi concebido a partir da psicocosmologia mitopoética das histórias de espada e feitiçaria de Robert E. Howard.					
 				S:S&SEP é um 'Link' com o passado.			167	083.jpg	18E3V
 				S:S&SEP é um primeiro esforço e, sim, é um pouco experimental.					
 				O conceito estético de S:S&SEP é 'a aventura arquetípica de videogame'.					
@@ -679,7 +679,7 @@ ARCHETYPE_CREDITS	The Archetype
 				S:S&SEP é uma coisinha engenhosa que realmente não entendo, mas que acho que todos deveriam jogar.					
 				S:S&SEP é um haiku rudimentar de videogame sobre a vida, o amor e a morte.					
 				S:S&SEP é um corte seleto de mitos e sonhos.					
-				Criamos S:S&SEP tendo em mente um público amplo e culto.					
+				S:S&SEP foi criado tendo em mente um público amplo e culto.					
 				S:S&SEP ia se chamar 'Poopsock' originalmente. Isso é totalmente verdade.					
 				* * * ACABOU * * *					
 				Agora somos amigos cósmicos para sempre... tá?			87	084.jpg	L8A48
