@@ -125,6 +125,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
+  function isPermissionError(err) {
+    return String(err).toLowerCase().includes('permission denied');
+  }
+
   async function performInstall() {
     if (!pathInput.value) return;
     try {
@@ -132,7 +136,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       showStatus(t('patcher.install_success'));
       await updateStatusButtons(pathInput.value);
     } catch (e) {
-      showError("Ocurrio un error", e);
+      if (isPermissionError(e)) {
+        showError(t('error.permission_denied.title'), t('error.permission_denied.msg'), e);
+      } else {
+        showError(t('error.install_failed.title'), t('error.install_failed.msg'), e);
+      }
     }
   }
 
@@ -146,7 +154,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       showStatus(t('patcher.remove_success'));
       await updateStatusButtons(pathInput.value);
     } catch (e) {
-      showError(t('error.remove_failed.title'), t('error.remove_failed.msg'), e);
+      if (isPermissionError(e)) {
+        showError(t('error.permission_denied.title'), t('error.permission_denied.msg'), e);
+      } else {
+        showError(t('error.remove_failed.title'), t('error.remove_failed.msg'), e);
+      }
     }
   });
 });

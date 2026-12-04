@@ -15,6 +15,12 @@ export function applyTranslations() {
         el.innerHTML = t(key);
     });
 
-    // Replace document title
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        el.setAttribute('title', t(key));
+    });
+
+    // Replace document language and title
+    document.documentElement.lang = currentLocale;
     document.title = t('app.title');
 }

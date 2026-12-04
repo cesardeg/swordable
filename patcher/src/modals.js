@@ -88,7 +88,7 @@ export function showManual() {
 export function showError(title, message, detail = '') {
   document.getElementById('error-title').innerHTML = title;
   document.getElementById('error-message').innerHTML = message;
-  document.getElementById('error-detail').innerHTML = detail;
+  document.getElementById('error-detail').textContent = detail ? String(detail) : '';
 
   const overlay = document.getElementById('error-modal');
   const box = document.getElementById('error-modal-box');

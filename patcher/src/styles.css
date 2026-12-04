@@ -484,6 +484,11 @@ body {
 }
 
 .modal.error-modal {
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
   border-color: var(--danger-dim);
   box-shadow: 0 24px 60px rgba(0, 0, 0, .7), 0 0 0 1px rgba(192, 57, 43, .1) inset;
 }
@@ -510,13 +515,17 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  padding: 28px 32px 24px;
+  padding: 24px 28px 20px;
+  overflow-y: auto;
+  min-height: 0;
 }
 
 .error-content {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  flex: 1;
+  min-width: 0;
 }
 
 .error-title {
@@ -532,6 +541,8 @@ body {
   font-size: 11px;
   color: var(--text-main);
   line-height: 1.6;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .error-detail {
@@ -540,6 +551,16 @@ body {
   margin-top: 4px;
   font-family: 'Share Tech Mono', monospace;
   letter-spacing: .03em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-height: 140px;
+  overflow-y: auto;
+  user-select: text;
+}
+
+.error-detail:empty {
+  display: none;
 }
 
 .btn-error {
@@ -564,10 +585,14 @@ body {
 /* Manual Modal */
 .manual-modal {
   width: 480px;
+  max-height: calc(100vh - 28px);
+  display: flex;
+  flex-direction: column;
 }
 
 .manual-body {
   padding: 20px 36px 14px;
+  overflow-y: auto;
 }
 
 .manual-steps {
