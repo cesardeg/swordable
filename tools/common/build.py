@@ -80,7 +80,7 @@ def get_language_name(locale_code):
     return mapping[locale_code]
 
 # =============================================================================
-# --- 2. Steam-Specific Helper Functions ---
+# --- 2. Desktop-Specific Helper Functions ---
 # =============================================================================
 
 def unpack_dat(dat_path, output_directory=None, file_list=None):
@@ -165,7 +165,7 @@ def create_dat_from_folder(source_dir, output_dat_path):
 def create_cat_file(res_dir="."):
     """
     Generates the sworcery.dat.cat file.
-    Logic moved from steam/build-cat.py.
+    Logic moved from desktop/build-cat.py.
     """
     # Constants for magic numbers, offsets, and byte sizes
     ENDREC_SIGNATURE = 0x06054B50
@@ -269,15 +269,15 @@ def patch_info_plist(plist_path):
 # --- 4. Main Build Orchestrator Functions ---
 # =============================================================================
 
-def build_steam(args):
-    """Orchestrates the build for the Steam platform."""
+def build_desktop(args):
+    """Orchestrates the build for the desktop platform (Windows, macOS, Linux)."""
     ensure_environment(required_packages=['py7zr'])
-    print(f"--- Starting Steam build for locale: {args.locale} ---")
+    print(f"--- Starting desktop build for locale: {args.locale} ---")
     if not os.path.isfile(args.dat_path):
         print(f"Error: The sworcery.dat file does not exist at: {args.dat_path}")
         sys.exit(1)
 
-    res_dir = os.path.join(project_root, "build", "steam", args.locale)
+    res_dir = os.path.join(project_root, "build", "desktop", args.locale)
     os.makedirs(res_dir, exist_ok=True)
 
     # 1. Copy original .dat file
@@ -303,7 +303,7 @@ def build_steam(args):
     # 5. Build the .cat file
     create_cat_file(res_dir)
 
-    print(f"--- Steam build for locale '{args.locale}' completed successfully! ---")
+    print(f"--- Desktop build for locale '{args.locale}' completed successfully! ---")
     print(f"Output located in: {res_dir}")
 
 def build_ios(args):
@@ -375,11 +375,11 @@ def main():
     AVAILABLE_LOCALES = ["es", "fr", "it", "pt", "ru"]
     DEFAULT_LOCALE = "es"
 
-    # --- Steam Parser ---
-    parser_steam = subparsers.add_parser("steam", help="Build for Steam (desktop).")
-    parser_steam.add_argument("dat_path", help="Path to the original sworcery.dat file.")
-    parser_steam.add_argument("-l", "--locale", default=DEFAULT_LOCALE, choices=AVAILABLE_LOCALES, help="The locale to build.")
-    parser_steam.set_defaults(func=build_steam)
+    # --- Desktop Parser ---
+    parser_desktop = subparsers.add_parser("desktop", help="Build for desktop (Windows, macOS, Linux).")
+    parser_desktop.add_argument("dat_path", help="Path to the original sworcery.dat file.")
+    parser_desktop.add_argument("-l", "--locale", default=DEFAULT_LOCALE, choices=AVAILABLE_LOCALES, help="The locale to build.")
+    parser_desktop.set_defaults(func=build_desktop)
 
     # --- iOS Parser ---
     parser_ios = subparsers.add_parser("ios", help="Build for iOS (mobile).")
@@ -393,11 +393,11 @@ def main():
     global SWORCERY_DAT_PASSWORD
     SWORCERY_DAT_PASSWORD = args.password or os.getenv("SWORCERY_PASSWORD")
 
-    # The password is only required for the Steam build which handles .dat files.
-    if args.platform == "steam" and not SWORCERY_DAT_PASSWORD:
-        print("Error: SWORCERY_PASSWORD not set for Steam build.")
+    # The password is only required for the desktop build which handles .dat files.
+    if args.platform == "desktop" and not SWORCERY_DAT_PASSWORD:
+        print("Error: SWORCERY_PASSWORD not set for desktop build.")
         print("Please set it via: export SWORCERY_PASSWORD=your_password")
-        print("Or pass it as an argument: python build.py steam -p your_password ...")
+        print("Or pass it as an argument: python build.py desktop -p your_password ...")
         sys.exit(1)
 
     args.func(args)

@@ -36,8 +36,8 @@ source "${script_dir}/../common/validate_locale.sh"
 validate_locale "$locale"
 
 # Set the res dir based on the project root
-mkdir -p "${project_root}/build/steam/$locale"
-res_dir=$(cd "${project_root}/build/steam/$locale" && pwd)
+mkdir -p "${project_root}/build/desktop/$locale"
+res_dir=$(cd "${project_root}/build/desktop/$locale" && pwd)
 
 # Copy the sworcery.dat file to the res directory
 cp "$sworcery_dat_path" "$res_dir"

@@ -86,7 +86,7 @@ Due to changes in how modern iPadOS handles multitasking (Stage Manager, Split V
 
 The credits are lines in `dialog.tsv`. A logo is not an image next to the text: the `portrait` column names a sprite, and the engine loads that sprite from `sprites/logos` when the line is shown.
 
-These two names are in the PC/Steam logo sheet and in the credit script, and they are **not** in the iOS `sprites/logos` sheet:
+These two names are in the desktop logo sheet and in the credit script, and they are **not** in the iOS `sprites/logos` sheet:
 
 | `portrait` | What the line is | Lines removed on iOS |
 |---|---|---|
@@ -97,11 +97,11 @@ Opening the credits asks the engine to draw every named portrait. On iOS that lo
 
 The other credit logos stay, because those sprites are on iOS: `Logos/superbrothers`, `Logos/capy`, `Logos/eightfour`, `Logos/omdc`, and `Logos/FMOD`.
 
-**Do not delete the lines from `data/locales/*/dialog.tsv`.** Steam still has the sprites, and the same files are the Steam drop-in. The iOS copy is the only place they are cut:
+**Do not delete the lines from `data/locales/*/dialog.tsv`.** Desktop builds still have the sprites, and the same files are the desktop drop-in. The iOS copy is the only place they are cut:
 
 - `tools/ios/build.sh` and `tools/common/build.py` (`ios`), through `tools/common/copy_files.sh` / `copy_files()`
 - `tools/ios/scp.py`, into a temp file that is uploaded and then deleted
 
-The copy goes through `tools/common/tsv_filter.py`. A `DropRule` names a platform, a filename, a column, and the cell values to drop. This case is the rule for platform `mobile`, file `dialog.tsv`, column `portrait`, values `Logos/DolbyDigital` and `Logos/DigitalSurround`. The match is the whole cell, and kept rows keep their line endings. Spanish and Portuguese each lose the 3 lines above. Russian mention Dolby and DTS as plain text with an empty `portrait`, so they do not load a sprite and are copied unchanged. Platform `desk` has no rule, so the Steam copy is unchanged.
+The copy goes through `tools/common/tsv_filter.py`. A `DropRule` names a platform, a filename, a column, and the cell values to drop. This case is the rule for platform `mobile`, file `dialog.tsv`, column `portrait`, values `Logos/DolbyDigital` and `Logos/DigitalSurround`. The match is the whole cell, and kept rows keep their line endings. Spanish and Portuguese each lose the 3 lines above. Russian mention Dolby and DTS as plain text with an empty `portrait`, so they do not load a sprite and are copied unchanged. Platform `desk` has no rule, so the desktop copy is unchanged.
 
 To drop another value, on another platform, or from another column, add a `DropRule` to `DROP_RULES`. A legal sentence with an empty `portrait` does not need a rule.

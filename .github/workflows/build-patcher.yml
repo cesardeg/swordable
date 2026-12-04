@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Setup Python for the existing tools/steam/build.sh 
+      # Setup Python for the existing tools/desktop/build.sh 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -92,14 +92,14 @@ jobs:
         env:
           SWORCERY_PASSWORD: ${{ secrets.SWORCERY_PASSWORD }}
         run: |
-          chmod +x tools/steam/*.sh tools/common/*.sh || true
-          ./tools/steam/build.sh sworcery.dat ${{ matrix.locale }}
+          chmod +x tools/desktop/*.sh tools/common/*.sh || true
+          ./tools/desktop/build.sh sworcery.dat ${{ matrix.locale }}
           
           # Prepare assets for Tauri
           mkdir -p patcher/src-tauri/assets
-          cp build/steam/${{ matrix.locale }}/sworcery.dat patcher/src-tauri/assets/
-          if [ -f "build/steam/${{ matrix.locale }}/sworcery.dat.cat" ]; then
-            cp build/steam/${{ matrix.locale }}/sworcery.dat.cat patcher/src-tauri/assets/
+          cp build/desktop/${{ matrix.locale }}/sworcery.dat patcher/src-tauri/assets/
+          if [ -f "build/desktop/${{ matrix.locale }}/sworcery.dat.cat" ]; then
+            cp build/desktop/${{ matrix.locale }}/sworcery.dat.cat patcher/src-tauri/assets/
           fi
 
       - name: Build Tauri App

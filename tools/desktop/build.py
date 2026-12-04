@@ -6,13 +6,13 @@ import subprocess
 
 def main():
     """
-    Wrapper script for Steam builds.
+    Wrapper script for desktop builds (Windows, macOS, Linux).
 
     This script acts as a shortcut, calling the main build script
-    (utils/build.py) with the 'steam' platform pre-selected. All arguments
+    (common/build.py) with the 'desktop' platform pre-selected. All arguments
     passed to this script (e.g., dat_path, --locale, --help) are forwarded.
     """
-    # Get the directory of this script (e.g., /path/to/swordable/steam)
+    # Get the directory of this script (e.g., /path/to/swordable/tools/desktop)
     script_dir = os.path.dirname(os.path.realpath(__file__))
 
     # Find the main build.py script at the tools folder (one level up)
@@ -20,10 +20,10 @@ def main():
     main_build_script = os.path.join(tools_root, 'common', 'build.py')
 
     # Construct the command to call the main script
-    # e.g., "python3 /path/to/build.py steam [args...]"
+    # e.g., "python3 /path/to/build.py desktop [args...]"
     # Using a list copy to satisfy the linter's slice indexing check
     args_list = list(sys.argv)
-    command = [sys.executable, main_build_script, 'steam'] + args_list[1:]
+    command = [sys.executable, main_build_script, 'desktop'] + args_list[1:]
 
     # Execute the command and exit with its status code
     result = subprocess.run(command)

@@ -35,8 +35,8 @@ To run and build this project locally, install the Tauri prerequisites and the a
   # Reload your shell (or run):
   . "$HOME/.cargo/env"
   ```
-- **Python 3** (used by `tools/steam/build-cat.py`)
-- **7-Zip (`7za`)** (used by `tools/steam/build.sh` to repack `sworcery.dat`):
+- **Python 3** (used by `tools/desktop/build-cat.py`)
+- **7-Zip (`7za`)** (used by `tools/desktop/build.sh` to repack `sworcery.dat`):
   - **macOS:** `brew install p7zip`
   - **Linux (Ubuntu/Debian):** `sudo apt install p7zip-full`
   - **Windows:** `choco install 7zip` (or download `7za.exe` and add it to `PATH`)

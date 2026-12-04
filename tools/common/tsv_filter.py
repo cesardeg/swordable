@@ -28,8 +28,8 @@ class DropRule:
 
 
 # iOS builds use the platform id "mobile". These portrait sprites are on
-# PC/Steam and absent from the iOS sprites/logos sheet; loading them crashes
-# the credits. Steam ("desk") has no rule, so the source rows stay.
+# desktop and absent from the iOS sprites/logos sheet; loading them crashes
+# the credits. Desktop ("desk") has no rule, so the source rows stay.
 DROP_RULES = (
     DropRule(
         column="portrait",

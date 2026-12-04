@@ -7,7 +7,7 @@ The project is organized into the following core folders:
 - **`data/`**: The raw assets needed for translation.
   - `locales/`: Contains the actual TSV translation dictionaries for various languages.
   - `fonts/`: Includes custom font patches required to support special characters (like accents and ñ) missing in the vanilla game.
-- **`tools/`**: The backend build scripts required to decompile the game's core archives, inject the new fonts/locales, and recompile them. It includes separate pipelines for the desktop (`steam/` — compatible with Steam, Epic Games, Humble/DRM-free, and legacy PC/Mac/Linux installs) and `ios/` versions of the game.
+- **`tools/`**: The backend build scripts required to decompile the game's core archives, inject the new fonts/locales, and recompile them. It includes separate pipelines for the `desktop/` (Windows/macOS/Linux across Steam, Epic Games, Humble/DRM-free, Mac App Store, and legacy installs) and `ios/` versions of the game.
 - **`patcher/`**: A modern, lightweight Desktop Application built with Tauri (Rust + JS). It automatically detects installations across Steam, Epic Games Store, Heroic/Legendary, Lutris, Humble/DRM-free, Mac App Store, and legacy storefronts, and handles safe patching, backup, and rollback on Windows, macOS, and Linux.
 
 ---
@@ -25,7 +25,7 @@ Please refer to the Desktop App instructions here: **[patcher/README.md](patcher
 If you are a developer or translator looking to build the raw `.dat` patches yourself, or want to contribute a new language:
 
 1. Obtain a clean `sworcery.dat` from your game's installation.
-2. Read the build pipeline documentation: **[tools/steam/readme.md](tools/steam/readme.md)**.
+2. Read the build pipeline documentation: **[tools/desktop/readme.md](tools/desktop/readme.md)**.
 
 ## Contributing
 

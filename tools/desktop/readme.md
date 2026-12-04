@@ -19,7 +19,7 @@ This project provides a set of scripts for generating localized files (`sworcery
 
 ```shell
 git clone https://github.com/cesardeg/swordable.git
-cd swordable/tools/steam
+cd swordable/tools/desktop
 ```
 
 2. Ensure that you have the necessary requirements installed, as mentioned in the Requirements section.
@@ -44,7 +44,7 @@ This script generates the localized files (`sworcery.dat` and `sworcery.dat.cat`
 - `<sworcery_dat_path>`: The path to the original `sworcery.dat` file.
 - `[locale]` (optional): The desired locale. Default is "es" (Spanish).
 
-The localized files will be generated in the `build/steam/{locale}` directory.
+The localized files will be generated in the `build/desktop/{locale}` directory.
 
 ### unpack.sh
 
@@ -90,7 +90,7 @@ python build-cat.py [folder]
 ./build.sh /path/to/sworcery.dat es
 ```
 
-2. The localized files (`sworcery.dat` and `sworcery.dat.cat`) will be generated in the `build/steam/{locale}` directory.
+2. The localized files (`sworcery.dat` and `sworcery.dat.cat`) will be generated in the `build/desktop/{locale}` directory.
 
 3. Copy the generated files to the appropriate location in the game directory to change the game's language.
 
