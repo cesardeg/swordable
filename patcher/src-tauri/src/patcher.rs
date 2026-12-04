@@ -1,107 +1,45 @@
-use std::path::{Path, PathBuf};
 use std::fs;
+use std::io::ErrorKind;
+use std::path::{Path, PathBuf};
 use tauri::path::BaseDirectory;
 use tauri::Manager;
+
+use crate::discovery::{self, DetectedInstallation};
 
 const TRANSLATION_FILES: &[&str] = &["sworcery.dat"];
 const OPTIONAL_FILES: &[&str] = &["sworcery.dat.cat"];
 const BACKUP_SUFFIX: &str = ".bak";
-
-fn looks_like_game_dir(p: &Path) -> bool {
-    let markers = ["sworcery.dat", "sworcery_pc.app", "sworcery.exe"];
-    markers.iter().any(|m| p.join(m).exists())
-}
-
-fn resolve_game_folder(base_path: &Path) -> PathBuf {
-    #[cfg(target_os = "macos")]
-    {
-        if base_path.extension().and_then(|e| e.to_str()) == Some("app") {
-            for sub in ["Contents/Resources/Game", "Contents/Resources"] {
-                let full_sub = base_path.join(sub);
-                if full_sub.join("sworcery.dat").exists() {
-                    return full_sub;
-                }
-            }
-        } else if base_path.is_dir() {
-            if let Ok(entries) = fs::read_dir(base_path) {
-                for entry in entries.flatten() {
-                    let path = entry.path();
-                    let name = path.file_name().unwrap_or_default().to_string_lossy().to_lowercase();
-                    if path.extension().and_then(|e| e.to_str()) == Some("app") && (name.contains("sword") || name.contains("sworcery")) {
-                        for sub in ["Contents/Resources/Game", "Contents/Resources"] {
-                            let full_sub = path.join(sub);
-                            if full_sub.join("sworcery.dat").exists() {
-                                return full_sub;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    base_path.to_path_buf()
-}
 
 fn validate(path: &str) -> Result<PathBuf, String> {
     let p = Path::new(path);
     if !p.exists() {
         return Err(format!("Folder does not exist: {}", path));
     }
-    let resolved = resolve_game_folder(p);
-    if !looks_like_game_dir(&resolved) {
-        return Err("This doesn't look like the Sworcery game folder.".into());
+    discovery::resolve_game_folder(p).ok_or_else(|| {
+        "This doesn't look like the Sworcery game folder (sworcery.dat not found).".into()
+    })
+}
+
+fn format_io_error(err: std::io::Error, target: &Path) -> String {
+    if err.kind() == ErrorKind::PermissionDenied {
+        format!(
+            "Permission denied writing to {} (system or App Store installs may require elevated permissions or cannot be modified in place): {}",
+            target.display(),
+            err
+        )
+    } else {
+        err.to_string()
     }
-    Ok(resolved)
 }
 
 #[tauri::command]
 pub fn detect_path() -> Option<String> {
-    let mut paths: Vec<String> = Vec::new();
+    discovery::detect_first_path()
+}
 
-    #[cfg(target_os = "windows")]
-    {
-        paths = vec![
-            r#"C:\Program Files (x86)\Steam\steamapps\common\sworcery"#.into(),
-            r#"C:\Program Files (x86)\Steam\steamapps\common\Superbrothers Sword & Sworcery EP"#.into(),
-            r#"C:\Program Files (x86)\Steam\steamapps\common\Superbrothers Sword & Sworcery EP\res"#.into(),
-            r#"D:\SteamLibrary\steamapps\common\sworcery"#.into(),
-            r#"D:\SteamLibrary\steamapps\common\Superbrothers Sword & Sworcery EP"#.into(),
-            r#"D:\SteamLibrary\steamapps\common\Superbrothers Sword & Sworcery EP\res"#.into(),
-        ];
-    }
-    
-    #[cfg(target_os = "macos")]
-    {
-        if let Ok(home) = std::env::var("HOME") {
-            paths = vec![
-                format!("{}/Library/Application Support/Steam/steamapps/common/Superbrothers Sword & Sworcery EP/swordandsworcery_pc.app/Contents/Resources/Game", home),
-                format!("{}/Library/Application Support/Steam/steamapps/common/Superbrothers Sword & Sworcery EP/Superbrothers Sword & Sworcery EP.app/Contents/Resources", home),
-                format!("{}/Library/Application Support/Steam/steamapps/common/sworcery/Superbrothers Sword & Sworcery EP.app/Contents/Resources", home),
-            ];
-        }
-    }
-
-    #[cfg(target_os = "linux")]
-    {
-        if let Ok(home) = std::env::var("HOME") {
-            paths = vec![
-                format!("{}/.steam/steam/steamapps/common/sworcery", home),
-                format!("{}/.steam/steam/steamapps/common/sworcery/res", home),
-                format!("{}/.steam/steam/steamapps/common/Superbrothers Sword & Sworcery EP", home),
-                format!("{}/.steam/steam/steamapps/common/Superbrothers Sword & Sworcery EP/res", home),
-                format!("{}/snap/steam/common/.local/share/Steam/steamapps/common/Superbrothers Sword & Sworcery EP", home),
-                format!("{}/snap/steam/common/.local/share/Steam/steamapps/common/Superbrothers Sword & Sworcery EP/res", home),
-            ];
-        }
-    }
-    
-    for path_str in paths {
-        let candidate = Path::new(&path_str);
-        if candidate.exists() && looks_like_game_dir(candidate) {
-            return Some(path_str.to_string());
-        }
-    }
-    None
+#[tauri::command]
+pub fn detect_all_paths() -> Vec<DetectedInstallation> {
+    discovery::detect_all_installations()
 }
 
 #[tauri::command]
@@ -119,16 +57,36 @@ pub fn check_patch_status(path: String) -> Result<bool, String> {
     Ok(false)
 }
 
+fn resolve_assets_dir(app_handle: &tauri::AppHandle) -> Result<PathBuf, String> {
+    let resource_dir = app_handle
+        .path()
+        .resolve("assets", BaseDirectory::Resource)
+        .map_err(|e| format!("Could not resolve resources: {}", e))?;
+
+    if resource_dir.exists() {
+        return Ok(resource_dir);
+    }
+
+    // In `tauri dev`, resources are not bundled into `target/debug/assets`; fall back to `src-tauri/assets`.
+    #[cfg(debug_assertions)]
+    {
+        let dev_assets = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("assets");
+        if dev_assets.exists() {
+            return Ok(dev_assets);
+        }
+    }
+
+    Err(format!(
+        "Translation source not found: {}",
+        resource_dir.display()
+    ))
+}
+
 #[tauri::command]
 pub fn install_patch(app_handle: tauri::AppHandle, path: String) -> Result<(), String> {
     let game_dir = validate(&path)?;
-    
-    let src_dir = app_handle.path().resolve("assets", BaseDirectory::Resource)
-        .map_err(|e| format!("Could not resolve resources: {}", e))?;
-        
-    if !src_dir.exists() {
-        return Err(format!("Translation source not found: {}", src_dir.display()));
-    }
+
+    let src_dir = resolve_assets_dir(&app_handle)?;
 
     for file_list in &[TRANSLATION_FILES, OPTIONAL_FILES] {
         for filename in *file_list {
@@ -147,10 +105,10 @@ pub fn install_patch(app_handle: tauri::AppHandle, path: String) -> Result<(), S
             let mut backup = dest.clone();
             backup.set_extension(format!("{}{}", dest.extension().unwrap_or_default().to_string_lossy(), BACKUP_SUFFIX));
             if dest.exists() && !backup.exists() {
-                fs::copy(&dest, &backup).map_err(|e| e.to_string())?;
+                fs::copy(&dest, &backup).map_err(|e| format_io_error(e, &backup))?;
             }
 
-            fs::copy(&src, &dest).map_err(|e| e.to_string())?;
+            fs::copy(&src, &dest).map_err(|e| format_io_error(e, &dest))?;
         }
     }
     Ok(())
@@ -168,7 +126,7 @@ pub fn remove_patch(path: String) -> Result<(), String> {
             backup.set_extension(format!("{}{}", dest.extension().unwrap_or_default().to_string_lossy(), BACKUP_SUFFIX));
 
             if backup.exists() {
-                fs::copy(&backup, &dest).map_err(|e| e.to_string())?;
+                fs::copy(&backup, &dest).map_err(|e| format_io_error(e, &dest))?;
                 fs::remove_file(&backup).unwrap_or_default();
                 if *file_list == TRANSLATION_FILES {
                     restored += 1;

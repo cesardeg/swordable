@@ -19,7 +19,7 @@ This project provides a set of scripts for generating localized files (`sworcery
 
 ```shell
 git clone https://github.com/cesardeg/swordable.git
-cd steam
+cd swordable/tools/steam
 ```
 
 2. Ensure that you have the necessary requirements installed, as mentioned in the Requirements section.
@@ -96,13 +96,25 @@ python build-cat.py [folder]
 
 Please note that the game directory structure may vary depending on the platform. Make sure to follow the game's installation instructions for your specific platform.
 
-### Game File Locations
+### Game File Locations (`sworcery.dat`)
 
-- For Windows: `C:\Program Files (x86)\Steam\steamapps\common\Superbrothers Sword & Sworcery EP\res`
-- For Mac: `/Users/{username}/Library/Application Support/Steam/SteamApps/common/Superbrothers Sword & Sworcery EP/res`
-- For Linux: `/home/{username}/.steam/steam/steamapps/common/Superbrothers Sword & Sworcery EP/res`
+The exact location of `sworcery.dat` depends on your OS, storefront, and build (2023 Refresh vs. legacy):
 
-Please note that the game directory structure may vary depending on the platform. Make sure to follow the game's installation instructions for your specific platform.
+- **Steam:**
+  - **Windows:** `C:\Program Files (x86)\Steam\steamapps\common\Superbrothers Sword & Sworcery EP\res\` (or root on legacy builds)
+  - **macOS (2023 Refresh):** `~/Library/Application Support/Steam/steamapps/common/Superbrothers Sword & Sworcery EP/swordandsworcery_pc.app/Contents/Resources/Game/`
+  - **macOS (legacy):** `~/Library/Application Support/Steam/steamapps/common/Superbrothers Sword & Sworcery EP/Superbrothers Sword & Sworcery EP.app/Contents/Resources/`
+  - **Linux / Steam Deck:** `~/.local/share/Steam/steamapps/common/Superbrothers Sword & Sworcery EP/res/` (also `~/.steam/steam/...`, Flatpak, Snap, or `/run/media/mmcblk0p1/steamapps/common/...`)
+- **Epic Games Store:**
+  - **Windows:** `C:\Program Files\Epic Games\SuperbrothersSwordAndSworceryEP\res\` (or `Superbrothers Sword & Sworcery EP\res\`)
+  - **macOS:** `/Users/Shared/Epic Games/SuperbrothersSwordAndSworceryEP/`
+  - **Linux (Heroic / Lutris):** `~/Games/Heroic/SuperbrothersSwordAndSworceryEP/res/`
+- **Humble Bundle / DRM-free & Mac App Store:**
+  - **Windows:** `C:\Program Files (x86)\Superbrothers Sword & Sworcery EP\res\` (or custom install directory)
+  - **macOS:** `/Applications/Superbrothers Sword & Sworcery EP.app/Contents/Resources/` (or `Contents/Resources/res/` / `Contents/Resources/Game/`)
+  - **Linux (`.deb` / Ubuntu Software Center legacy):** `/opt/sworcery/` or `/usr/share/games/sworcery/`
+
+*(If you prefer automatic detection across all storefronts and OSes, use the desktop patcher in `patcher/`.)*
 
 ## Notes
 

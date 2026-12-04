@@ -4,6 +4,7 @@ fn greet(name: &str) -> String {
     format!("Hello, {}! You've been greeted from Rust!", name)
 }
 
+mod discovery;
 mod patcher;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -14,6 +15,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             greet,
             patcher::detect_path,
+            patcher::detect_all_paths,
             patcher::check_patch_status,
             patcher::install_patch,
             patcher::remove_patch

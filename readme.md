@@ -7,8 +7,8 @@ The project is organized into the following core folders:
 - **`data/`**: The raw assets needed for translation.
   - `locales/`: Contains the actual TSV translation dictionaries for various languages.
   - `fonts/`: Includes custom font patches required to support special characters (like accents and ñ) missing in the vanilla game.
-- **`tools/`**: The backend build scripts required to decompile the game's core archives, inject the new fonts/locales, and legally recompile them. It includes separate pipelines for the `steam` (PC/Mac/Linux) and `ios` versions of the game.
-- **`patcher/`**: A modern, lightweight Desktop Application built with Tauri (Rust + JS). This beautiful App automates the secure installation, backup, and removal of the generated translations on end-users' machines.
+- **`tools/`**: The backend build scripts required to decompile the game's core archives, inject the new fonts/locales, and recompile them. It includes separate pipelines for the desktop (`steam/` — compatible with Steam, Epic Games, Humble/DRM-free, and legacy PC/Mac/Linux installs) and `ios/` versions of the game.
+- **`patcher/`**: A modern, lightweight Desktop Application built with Tauri (Rust + JS). It automatically detects installations across Steam, Epic Games Store, Heroic/Legendary, Lutris, Humble/DRM-free, Mac App Store, and legacy storefronts, and handles safe patching, backup, and rollback on Windows, macOS, and Linux.
 
 ---
 
