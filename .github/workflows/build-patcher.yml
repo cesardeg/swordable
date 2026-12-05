@@ -95,6 +95,11 @@ jobs:
         run: |
           python -m tools desktop sworcery.dat -l ${{ matrix.locale }} --copy-to patcher/src-tauri/assets
 
+      - name: Run Rust Backend Tests
+        shell: bash
+        run: |
+          cargo test --manifest-path patcher/src-tauri/Cargo.toml
+
       - name: Build Tauri App
         working-directory: ./patcher
         shell: bash

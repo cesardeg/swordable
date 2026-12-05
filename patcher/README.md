@@ -81,7 +81,7 @@ The patcher bundles the translated `sworcery.dat` (and `sworcery.dat.cat`) files
 *(If you run on Windows and these aliases fail due to environment variable exportation syntax, you can use Git Bash / WSL or install `cross-env`.)*
 
 ### 4. Running Tests
-To run the Rust unit tests (VDF/ACF, Epic, Heroic/Legendary, Lutris, Windows Registry parsers, and folder resolution):
+Unit and integration tests live in [`src-tauri/src/tests/`](src-tauri/src/tests/), separated from the business logic modules (`discovery.rs` and `patcher.rs`). They cover storefront manifest/registry parsers, symlink deduplication, game-folder resolution, safe install/update backup preservation, rollback, and permission-error contracts:
 
 ```bash
 # Ensure src-tauri/assets/ is populated first (e.g. via `npm run copy:es`)
