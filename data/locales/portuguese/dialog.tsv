@@ -14,7 +14,7 @@ SIGN_WOLF	The Scythian			À beira do antigo caminho, deparamo-nos com uma pedra 
 SIGN_ANTECHAMBERLEFT	The Scythian			Num corredor subterrâneo, descobrimos uma estátua ominosa, mas não nos preocupamos muito com isso. #lore			29	005.jpg	V0B53
 INFO_CROSSMOUNTAINLEFT	The Scythian			Na encosta rochosa de Mingi Taw, uma tumba solitária marcava o fim de um caminho de cascalho.					
 INFO_CROSSMOUNTAINRIGHT	The Scythian			Na encosta rochosa de Mingi Taw, uma tumba solitária marcava o fim de um caminho de cascalho.					
-INFO_RIDGESKULLPOLE	The Scythian			Na crista escarpada a caminho do topo de Mingi Taw, erguia-se um lúgubre poste decorado com um crânio com galhada.					
+INFO_RIDGESKULLPOLE	The Scythian			Na crista escarpada rumo ao topo de Mingi Taw, erguia-se um lúgubre poste decorado com um crânio com galhada.					
 INFO_CROSSRIDGE	The Scythian			Na crista escarpada rumo ao topo de Mingi Taw, uma tumba solitária era uma lúgubre lembrança de quantos haviam morrido ali no alto.					
 INFO_MEGATOMESTUCK	The Scythian		adventureUI/megatomeItem	Encontramos o Megatomo apertado entre duas mãos de osso e sentimos a espada estremecer na bainha. #megatomo			33	006.jpg	30D6C
 DOOR_SIDEBMEADOW	The Scythian			Uma pequena porta sem maçaneta, feita de um material desconhecido. Uma placa diz: 'Apenas Pessoal Autorizado'.					
@@ -663,7 +663,7 @@ ARCHETYPE_CREDITS	The Archetype
 				A Superbrothers lançou JETT: The Far Shore + Given Time (2021/2023) (PlayStation + PC), uma saga sci-fi de estilo soviético com músicas de scntfc.					
 				Em 2023, um novo projeto de pixels está sendo gestado na Superbrothers.					
 				A Capy Games lançou o hiperativo rebobinador de tempo Super Time Force Ultra (2014) (PlayStation + PC + Xbox).					
-				Em 2018, a Capy lançou Below: um roguelike em que um pequeno guerreiro explora as misteriosas profundezas de uma ilha remota (PlayStation + PC + Xbox).					
+				Em 2018, a Capy lançou Below: um roguelike em que um pequeno guerreiro explora as misteriosas entranhas de uma ilha remota (PlayStation + PC + Xbox).					
 				A Capy lançou o maravilhoso Grindstone em 2019 e continua adicionando conteúdo para os jogadores (Apple Arcade + Switch + PC + PlayStation + Xbox).					
 				Enquanto isso, em 2023, a equipe está cozinhando um delicioso novo jogo em seu caldeirão de jogos.					
 				* * * O QUE É S:S&SEP? * * *					
