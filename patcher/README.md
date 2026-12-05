@@ -88,6 +88,8 @@ Unit and integration tests live in [`src-tauri/src/tests/`](src-tauri/src/tests/
 cargo test --manifest-path src-tauri/Cargo.toml
 ```
 
+> **Tip (Git Pre-Commit Hook):** Run `python3 -m tools install-hooks` from the repository root once to automatically validate locale `.tsv` files and run Python + Patcher tests before every commit.
+
 ### 5. Building Production Binaries
 To compile a standalone installer / `.app` bundle for your OS:
 

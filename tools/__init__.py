@@ -24,6 +24,7 @@ from .locales import (
     get_locale,
 )
 from .tsv_filter import DROP_RULES, DropRule, copy_with_rules, filter_tsv, rules_for
+from .validator import load_locale_glyph_codepoints, validate_locale, validate_locales
 
 __all__ = [
     "ArchiveError",
@@ -49,9 +50,12 @@ __all__ = [
     "find_7zip_binary",
     "font_family",
     "get_locale",
+    "load_locale_glyph_codepoints",
     "parse_catalog",
     "patch_info_plist",
     "rules_for",
     "stage_localization_assets",
+    "validate_locale",
+    "validate_locales",
     "write_catalog",
 ]

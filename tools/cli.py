@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import logging
+import stat
+import subprocess
 import sys
 from pathlib import Path
 from typing import Optional, Sequence
@@ -14,7 +16,8 @@ from .desktop import build_desktop
 from .exceptions import SworceryToolError
 from .ios import build_ios, patch_info_plist
 from .ios_scp import deploy_ios_sftp
-from .locales import DEFAULT_LOCALE, SUPPORTED_LOCALES
+from .locales import DEFAULT_LOCALE, PROJECT_ROOT, SUPPORTED_LOCALES
+from .validator import validate_locales
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -170,7 +173,49 @@ def build_parser() -> argparse.ArgumentParser:
         help="SSH password (default: alpine).",
     )
 
+    # 8. validate
+    p_validate = subparsers.add_parser(
+        "validate",
+        help="Validate locale TSV schema, reference parity, quotes, and font glyph coverage.",
+    )
+    p_validate.add_argument(
+        "-l",
+        "--locale",
+        action="append",
+        choices=locale_choices,
+        dest="locales",
+        help="Specific locale(s) to validate (defaults to all present supported locales).",
+    )
+
+    # 9. install-hooks
+    subparsers.add_parser(
+        "install-hooks",
+        help="Configure Git to run repository pre-commit checks from .githooks/.",
+    )
+
     return parser
+
+
+def install_git_hooks(repo_root: Path = PROJECT_ROOT) -> None:
+    hooks_dir = repo_root / ".githooks"
+    pre_commit = hooks_dir / "pre-commit"
+    if not pre_commit.is_file():
+        raise SworceryToolError(f"Hook script not found: {pre_commit}")
+
+    current_mode = pre_commit.stat().st_mode
+    pre_commit.chmod(current_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+
+    result = subprocess.run(
+        ["git", "config", "core.hooksPath", ".githooks"],
+        cwd=str(repo_root),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        stderr = (result.stderr or result.stdout or "").strip()
+        raise SworceryToolError(f"Failed to set git core.hooksPath: {stderr}")
+    logging.getLogger(__name__).info("Git hooks enabled (core.hooksPath = .githooks).")
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
@@ -217,6 +262,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 username=args.user,
                 password=args.ssh_password,
             )
+        elif args.command == "validate":
+            validate_locales(args.locales)
+        elif args.command == "install-hooks":
+            install_git_hooks()
         return 0
     except SworceryToolError as exc:
         if args.verbose:

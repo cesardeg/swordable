@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Ensure developer toolchains are available even when committing from GUI Git clients
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+if [ -f "$HOME/.cargo/env" ]; then
+  # shellcheck disable=SC1091
+  . "$HOME/.cargo/env"
+fi
+if ! command -v npm >/dev/null 2>&1 && command -v fnm >/dev/null 2>&1; then
+  eval "$(fnm env 2>/dev/null || true)"
+fi
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+PY_BIN="python3"
+if ! command -v "$PY_BIN" >/dev/null 2>&1; then
+  PY_BIN="python"
+fi
+
+echo "==> [pre-commit] Validating locale TSV files & font glyph coverage..."
+"$PY_BIN" -m tools validate
+
+echo "==> [pre-commit] Running Python tools unit tests..."
+"$PY_BIN" -m unittest discover -s tools/tests
+
+# Run Tauri / frontend checks only when staged changes touch `patcher/`
+if git diff --cached --name-only | grep -q '^patcher/'; then
+  echo "==> [pre-commit] Staged changes in patcher/ — running frontend & Rust checks..."
+
+  "$PY_BIN" -c "
+import json
+es = set(json.load(open('patcher/src/locales/es.json', encoding='utf-8')))
+pt = set(json.load(open('patcher/src/locales/pt.json', encoding='utf-8')))
+if es != pt:
+    raise SystemExit(f'Locale JSON key mismatch: es-pt={es - pt}, pt-es={pt - es}')
+"
+
+  if command -v cargo >/dev/null 2>&1; then
+    CREATED_KEEP=0
+    ASSETS_DIR="patcher/src-tauri/assets"
+    if [ ! -d "$ASSETS_DIR" ] || [ -z "$(ls -A "$ASSETS_DIR" 2>/dev/null || true)" ]; then
+      mkdir -p "$ASSETS_DIR"
+      touch "$ASSETS_DIR/.keep"
+      CREATED_KEEP=1
+    fi
+
+    cleanup_keep() {
+      if [ "$CREATED_KEEP" -eq 1 ]; then
+        rm -f "$ASSETS_DIR/.keep"
+      fi
+    }
+    trap cleanup_keep EXIT
+
+    cargo test --offline --manifest-path patcher/src-tauri/Cargo.toml \
+      || cargo test --manifest-path patcher/src-tauri/Cargo.toml
+  fi
+
+  if [ -d "patcher/node_modules" ] && command -v npm >/dev/null 2>&1; then
+    npm --prefix patcher run build >/dev/null
+  fi
+fi
+
+echo "==> [pre-commit] All checks passed!"

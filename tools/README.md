@@ -18,6 +18,7 @@ Pure-Python localization, archive repacking, catalog indexing, and packaging too
 | [`desktop.py`](desktop.py) | Atomic `TemporaryDirectory` pipeline producing clean `build/desktop/<locale>/sworcery.dat` + `.cat`. |
 | [`ios.py`](ios.py) | Single or batch `.ipa` localization pipeline + `Info.plist` portrait orientation lock. |
 | [`ios_scp.py`](ios_scp.py) | Optional live SFTP deployment to jailbroken iOS devices (lazy-loads `paramiko`). |
+| [`validator.py`](validator.py) | Validates TSV encoding, column counts, reference parity against `english/`, CSV quotes, and `.fnt` bitmap glyph coverage. |
 | [`cli.py`](cli.py) | Unified `argparse` CLI (`python3 -m tools ...`). |
 | [`tests/`](tests/) | Automated unit and end-to-end test suite (`unittest`). |
 
@@ -77,18 +78,30 @@ python3 -m tools plist path/to/Info.plist
 
 # Live deploy over SFTP to a jailbroken iOS device
 python3 -m tools ios-scp 192.168.1.50 -l es
+
+# Validate all locale TSVs (UTF-8, columns, English parity, quotes, and .fnt glyph coverage)
+python3 -m tools validate
+
+# Enable Git pre-commit checks (.githooks/pre-commit)
+python3 -m tools install-hooks
 ```
 
 Add `-v` / `--verbose` before any subcommand for detailed debug logs and full tracebacks.
 
 ---
 
-## Running Tests
+## Running Tests & Pre-Commit Checks
 
 The test suite uses Python's built-in `unittest` module (no external test runner needed):
 
 ```bash
 python3 -m unittest discover -s tools/tests -v
+```
+
+To automatically validate locale `.tsv` files and run Python (and conditional Rust/Patcher) tests before every `git commit`, enable the versioned Git hook once per clone:
+
+```bash
+python3 -m tools install-hooks
 ```
 
 ---

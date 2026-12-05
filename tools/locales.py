@@ -127,6 +127,7 @@ class LocaleSpec:
     display_name: str
     fonts: tuple[FontAsset, ...] = ()
     tsv_files: tuple[str, ...] = ("dialog.tsv", "strings.tsv")
+    strict_reference: bool = True
 
 
 SUPPORTED_LOCALES: dict[str, LocaleSpec] = {
@@ -147,6 +148,7 @@ SUPPORTED_LOCALES: dict[str, LocaleSpec] = {
         directory="russian",
         display_name="Russian",
         fonts=CYRILLIC_FONTS,
+        strict_reference=False,
     ),
 }
 

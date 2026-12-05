@@ -83,9 +83,10 @@ jobs:
             exit 1
           fi
 
-      - name: Run Python Tools Tests
+      - name: Validate Locales & Run Python Tools Tests
         shell: bash
         run: |
+          python -m tools validate
           python -m unittest discover -s tools/tests -v
 
       - name: Build Patched Data
