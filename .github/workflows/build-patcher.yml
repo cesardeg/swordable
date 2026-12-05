@@ -27,15 +27,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Setup Python for the existing tools/desktop/build.sh 
+      # Setup Python for the unified `tools` package
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
 
       - name: Install 7za (Binary Setup)
         shell: bash
@@ -87,20 +83,17 @@ jobs:
             exit 1
           fi
 
+      - name: Run Python Tools Tests
+        shell: bash
+        run: |
+          python -m unittest discover -s tools/tests -v
+
       - name: Build Patched Data
         shell: bash
         env:
           SWORCERY_PASSWORD: ${{ secrets.SWORCERY_PASSWORD }}
         run: |
-          chmod +x tools/desktop/*.sh tools/common/*.sh || true
-          ./tools/desktop/build.sh sworcery.dat ${{ matrix.locale }}
-          
-          # Prepare assets for Tauri
-          mkdir -p patcher/src-tauri/assets
-          cp build/desktop/${{ matrix.locale }}/sworcery.dat patcher/src-tauri/assets/
-          if [ -f "build/desktop/${{ matrix.locale }}/sworcery.dat.cat" ]; then
-            cp build/desktop/${{ matrix.locale }}/sworcery.dat.cat patcher/src-tauri/assets/
-          fi
+          python -m tools desktop sworcery.dat -l ${{ matrix.locale }} --copy-to patcher/src-tauri/assets
 
       - name: Build Tauri App
         working-directory: ./patcher

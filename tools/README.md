@@ -1,0 +1,204 @@
+# Sworcery Localization Build Tools (`tools/`)
+
+Pure-Python localization, archive repacking, catalog indexing, and packaging toolkit for **Superbrothers: Sword & Sworcery EP** across **Desktop** (Windows, macOS, Linux) and **iOS / iPadOS**.
+
+---
+
+## Architecture Overview
+
+`tools/` is a self-contained Python package invoked via `python3 -m tools <command>`. Core builds require **zero `pip` / `venv` dependencies**—only Python's standard library plus `7za` / `7z` for desktop `.dat` archives:
+
+| Module | Responsibility |
+| :--- | :--- |
+| [`locales.py`](locales.py) | Single source of truth for supported locales (`SUPPORTED_LOCALES`), `LocaleSpec`, `FontAsset`, and `font_family(...)` helpers. |
+| [`assets.py`](assets.py) | Validates and stages a locale's `.tsv` tables and declared per-platform font files. |
+| [`tsv_filter.py`](tsv_filter.py) | Declarative `DropRule` engine (strips iOS-incompatible credit sprites while preserving line endings). |
+| [`archive.py`](archive.py) | `SevenZipArchive` wrapper around `7za`/`7z` (`-tzip -mem=ZipCrypto`) with automatic binary discovery and password redaction. |
+| [`catalog.py`](catalog.py) | Byte-exact generator and parser for the companion `sworcery.dat.cat` Central Directory index. |
+| [`desktop.py`](desktop.py) | Atomic `TemporaryDirectory` pipeline producing clean `build/desktop/<locale>/sworcery.dat` + `.cat`. |
+| [`ios.py`](ios.py) | Single or batch `.ipa` localization pipeline + `Info.plist` portrait orientation lock. |
+| [`ios_scp.py`](ios_scp.py) | Optional live SFTP deployment to jailbroken iOS devices (lazy-loads `paramiko`). |
+| [`cli.py`](cli.py) | Unified `argparse` CLI (`python3 -m tools ...`). |
+| [`tests/`](tests/) | Automated unit and end-to-end test suite (`unittest`). |
+
+> **Why `7za` instead of `py7zr` or Python's `zipfile`?**
+> `sworcery.dat` is a standard **PKZIP** container (`PK\x03\x04`, `Version = 20`) encrypted with traditional PKWARE **`ZipCrypto` + `Deflate`**—not a `.7z` archive (`py7zr` raises `Bad7zFile`). Meanwhile, Python's stdlib `zipfile` supports decrypting `ZipCrypto` when reading, but cannot write `ZipCrypto`-encrypted entries or replace entries in place without duplicating Central Directory headers. Calling `7za` / `7z` updates modified entries in place in `<0.2s` while keeping untouched game assets intact.
+
+---
+
+## Requirements
+
+- **Python 3.9+**
+- **7-Zip CLI (`7za` or `7z`)** — required for desktop `.dat` commands (`desktop`, `unpack`, `repack`):
+  - **macOS:** `brew install p7zip`
+  - **Linux (Ubuntu/Debian):** `sudo apt install p7zip-full`
+  - **Windows:** `choco install 7zip` (or install 7-Zip to `C:\Program Files\7-Zip\`)
+- *(Optional, `ios-scp` only)*: `pip install paramiko`
+
+---
+
+## CLI Usage
+
+Run all commands from the **repository root**:
+
+```bash
+export SWORCERY_PASSWORD="your_password_here"
+```
+
+### 1. Build Desktop Patch (`sworcery.dat` + `sworcery.dat.cat`)
+```bash
+# Build Spanish into build/desktop/es/
+python3 -m tools desktop sworcery.dat -l es
+
+# Build Portuguese and also copy outputs into Tauri patcher assets
+python3 -m tools desktop sworcery.dat -l pt --copy-to patcher/src-tauri/assets
+```
+
+### 2. Build iOS / iPadOS `.ipa` Package(s)
+Accepts either a single `.ipa` file or a directory containing multiple `.ipa` files:
+```bash
+python3 -m tools ios path/to/Sworcery.ipa -l es
+# Outputs to: build/ios/es/Sworcery-es.ipa
+```
+
+### 3. Additional Utilities
+```bash
+# Unpack an encrypted sworcery.dat
+python3 -m tools unpack sworcery.dat -o build/unpacked
+
+# Repack a folder into a new sworcery.dat (+ .cat)
+python3 -m tools repack build/unpacked -o build/custom/sworcery.dat
+
+# Regenerate sworcery.dat.cat for an existing sworcery.dat
+python3 -m tools cat build/desktop/es/sworcery.dat
+
+# Patch an iOS Info.plist orientation lock standalone
+python3 -m tools plist path/to/Info.plist
+
+# Live deploy over SFTP to a jailbroken iOS device
+python3 -m tools ios-scp 192.168.1.50 -l es
+```
+
+Add `-v` / `--verbose` before any subcommand for detailed debug logs and full tracebacks.
+
+---
+
+## Running Tests
+
+The test suite uses Python's built-in `unittest` module (no external test runner needed):
+
+```bash
+python3 -m unittest discover -s tools/tests -v
+```
+
+---
+
+## How to Add a New Locale
+
+Adding a new language requires no changes to build scripts—only declarative data and configuration:
+
+### Step 1: Add Translation Tables
+Create a folder under `data/locales/<language_name>/` containing:
+- `dialog.tsv` (dialogue & credits script)
+- `strings.tsv` (236-row UI string table; see [`data/locales/readme.md`](../data/locales/readme.md))
+
+### Step 2: Prepare Font Files (if needed)
+Place any custom or modified bitmap font `.fnt` (and optional `_0.png` glyph atlas textures) inside `data/fonts/<your_font_folder>/`.
+
+Sworcery uses distinct font filenames per platform:
+- **Desktop (`sworcery.dat`):** base `1x` (`fonts/<stem>.fnt`) and HD `ipad` (`fonts/<stem>_ipad.fnt`), with **no** `_2x` files.
+- **iOS (`.app`):** `1x` (`fonts/<stem>.fnt`), Retina `2x` (`fonts/<stem>_2x.fnt`), and iPad `4x` (`fonts/<stem>_4x.fnt`).
+
+### Step 3: Register the Locale and Its Fonts in [`tools/locales.py`](locales.py)
+Add a `LocaleSpec` entry to `SUPPORTED_LOCALES` in [`tools/locales.py`](locales.py). You have three flexible ways to specify fonts for that language:
+
+#### Option A — Reuse an existing font preset (e.g., Western European Latin languages)
+If your language uses standard Latin characters covered by `data/fonts/patched/`:
+```python
+"fr": LocaleSpec(
+    code="fr",
+    directory="french",
+    display_name="French",
+    fonts=LATIN_PATCHED_FONTS,
+),
+```
+
+#### Option B — Expand full 1x / 2x / 4x font families from a custom folder
+If you created a full multi-DPI font folder `data/fonts/greek/` with `<stem>.fnt`, `<stem>_2x.fnt`, `<stem>_4x.fnt` (and `*_0.png` textures), `font_family(...)` automatically maps `_4x` → `_ipad` on desktop and skips `_2x` on desktop:
+```python
+"el": LocaleSpec(
+    code="el",
+    directory="greek",
+    display_name="Greek",
+    fonts=(
+        *font_family("greek", "conduit_itc", include_textures=True),
+        *font_family("greek", "arial_narrow", include_textures=True),
+    ),
+),
+```
+
+#### Option C — Specify exact individual font files (`FontAsset`)
+If your language only overrides specific files or uses custom filenames:
+```python
+"pl": LocaleSpec(
+    code="pl",
+    directory="polish",
+    display_name="Polish",
+    fonts=(
+        FontAsset(
+            source="polish/conduit_itc.fnt",
+            desktop_target="fonts/conduit_itc.fnt",
+            mobile_target="fonts/conduit_itc.fnt",
+        ),
+        FontAsset(
+            source="polish/conduit_itc_4x.fnt",
+            desktop_target="fonts/conduit_itc_ipad.fnt",
+            mobile_target="fonts/conduit_itc_4x.fnt",
+        ),
+        # Mobile-only 2x font (`desktop_target=None` omits it on desktop)
+        FontAsset(
+            source="polish/conduit_itc_2x.fnt",
+            desktop_target=None,
+            mobile_target="fonts/conduit_itc_2x.fnt",
+        ),
+    ),
+),
+```
+
+> Every declared `FontAsset` is strictly validated during staging: if a source file is missing on disk, the build fails immediately with a clear `ValidationError` instead of silently producing an incomplete archive.
+
+### Step 4: Verify & Integrate with the Desktop Patcher (Optional)
+1. Test building your new locale:
+   ```bash
+   python3 -m tools desktop sworcery.dat -l <code_here>
+   python3 -m unittest discover -s tools/tests -v
+   ```
+2. To ship a dedicated Desktop Patcher binary for the new locale:
+   - Add `patcher/src/locales/<code>.json` and register it in `patcher/src/i18n.js`.
+   - Add `patcher/src-tauri/tauri.<code>.conf.json` and npm scripts in `patcher/package.json`.
+   - Add `<code>` to `matrix.locale` in [`.github/workflows/build-patcher.yml`](../.github/workflows/build-patcher.yml).
+
+---
+
+## Platform-Specific Technical Notes
+
+### Desktop `sworcery.dat` Locations
+- **Steam:**
+  - **Windows:** `C:\Program Files (x86)\Steam\steamapps\common\Superbrothers Sword & Sworcery EP\res\` (or root on legacy builds)
+  - **macOS (2023 Refresh):** `~/Library/Application Support/Steam/steamapps/common/Superbrothers Sword & Sworcery EP/swordandsworcery_pc.app/Contents/Resources/Game/`
+  - **macOS (legacy):** `~/Library/Application Support/Steam/steamapps/common/Superbrothers Sword & Sworcery EP/Superbrothers Sword & Sworcery EP.app/Contents/Resources/`
+  - **Linux / Steam Deck:** `~/.local/share/Steam/steamapps/common/Superbrothers Sword & Sworcery EP/res/`
+- **Epic Games Store:**
+  - **Windows:** `C:\Program Files\Epic Games\SuperbrothersSwordAndSworceryEP\res\`
+  - **macOS:** `/Users/Shared/Epic Games/SuperbrothersSwordAndSworceryEP/`
+  - **Linux (Heroic):** `~/Games/Heroic/SuperbrothersSwordAndSworceryEP/res/`
+- **Humble Bundle / DRM-free & Mac App Store:**
+  - **Windows:** `C:\Program Files (x86)\Superbrothers Sword & Sworcery EP\res\`
+  - **macOS:** `/Applications/Superbrothers Sword & Sworcery EP.app/Contents/Resources/` (or `Contents/Resources/res/` / `Contents/Resources/Game/`)
+  - **Linux (`.deb` / legacy):** `/opt/sworcery/` or `/usr/share/games/sworcery/`
+
+### iOS / iPadOS Notes
+1. **iPadOS 16+ Orientation Lock (`patch_info_plist`):**
+   Modern iPadOS multitasking (Stage Manager / Split View) can ignore legacy orientation locks and rotate the game into landscape, breaking the "unsheathe" mechanic. `tools/ios.py` sets `UIRequiresFullScreen = True`, enforces `UIInterfaceOrientationPortrait`, and removes `UISupportedDevices`. Ensure Stage Manager is turned **OFF** on iPadOS when playing.
+2. **Missing Credit Logos on iOS (`tsv_filter.py`):**
+   `Logos/DolbyDigital` and `Logos/DigitalSurround` exist in the desktop sprite sheet (`sprites/logos`) cleanly, but are absent on iOS—referencing them in `dialog.tsv` crashes the credits on iOS. Keep those rows intact in `data/locales/*/dialog.tsv` for desktop builds; `DROP_RULES` in [`tsv_filter.py`](tsv_filter.py) automatically strips them whenever `platform == "mobile"` (`ios` and `ios-scp`).
