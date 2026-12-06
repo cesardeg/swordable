@@ -44,7 +44,7 @@ const modalsHTML = `
   <div class="modal error-modal" id="error-modal-box">
     <div class="modal-titlebar">
       <div class="traffic"><div class="dot dot-red btn-close-modal" style="cursor:pointer"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
-      <span style="font-family:'Share Tech Mono';font-size:11px;color:#c0392b;letter-spacing:.12em;margin-left:6px;" data-i18n="modal.error">ERROR</span>
+      <span style="font-family:'Share Tech Mono';font-size:11px;color:var(--danger);letter-spacing:.12em;margin-left:6px;" data-i18n="modal.error">ERROR</span>
     </div>
     <div class="error-body">
       <div class="error-icon">✖</div>

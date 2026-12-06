@@ -3,7 +3,7 @@ use std::fs;
 use std::path::PathBuf;
 
 use crate::discovery::{
-    is_sworcery_name, parse_acf_installdir, parse_epic_manifest_item,
+    canonical_game_path, is_sworcery_name, parse_acf_installdir, parse_epic_manifest_item,
     parse_legendary_installed_json, parse_lutris_game_yml, parse_reg_matching_subkeys,
     parse_reg_query_value, parse_vdf_library_paths, register_candidate, resolve_game_folder,
 };
@@ -254,4 +254,10 @@ fn deduplicates_candidates_and_preserves_first_store_priority() {
 
     assert_eq!(results.len(), 1);
     assert_eq!(results[0].store, "Steam");
+    assert_eq!(
+        canonical_game_path(&tmp.path().join("real_game"))
+            .unwrap()
+            .to_string_lossy(),
+        results[0].canonical_path
+    );
 }

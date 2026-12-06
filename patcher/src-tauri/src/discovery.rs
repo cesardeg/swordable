@@ -46,6 +46,7 @@ const MAC_BUNDLE_SUBDIRS: &[&str] = &[
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
 pub struct DetectedInstallation {
     pub path: String,
+    pub canonical_path: String,
     pub store: String,
 }
 
@@ -146,6 +147,12 @@ pub fn detect_first_path() -> Option<String> {
     detect_all_installations().into_iter().next().map(|d| d.path)
 }
 
+/// Resolves `base_path` to the directory containing `sworcery.dat` and canonicalizes symlinks.
+pub fn canonical_game_path(base_path: &Path) -> Option<PathBuf> {
+    let resolved = resolve_game_folder(base_path)?;
+    Some(fs::canonicalize(&resolved).unwrap_or(resolved))
+}
+
 pub(crate) fn register_candidate(
     store: &str,
     candidate: &Path,
@@ -154,9 +161,10 @@ pub(crate) fn register_candidate(
 ) {
     if let Some(resolved) = resolve_game_folder(candidate) {
         let canonical = fs::canonicalize(&resolved).unwrap_or_else(|_| resolved.clone());
-        if seen.insert(canonical) {
+        if seen.insert(canonical.clone()) {
             results.push(DetectedInstallation {
                 path: resolved.to_string_lossy().into_owned(),
+                canonical_path: canonical.to_string_lossy().into_owned(),
                 store: store.to_string(),
             });
         }

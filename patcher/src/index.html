@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>S:S&S PT — Sworcery Patcher</title>
+  <title>Sworcery — Tradução em português</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Share+Tech+Mono&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
@@ -13,58 +13,95 @@
 <body>
 
   <div class="window">
-    <!-- Trees silhouette -->
-    <svg class="trees" viewBox="0 0 520 80" xmlns="http://www.w3.org/2000/svg">
-      <g fill="#060e0b">
-        <polygon points="0,80 20,30 40,80" />
-        <polygon points="25,80 50,20 75,80" />
-        <polygon points="55,80 80,35 105,80" />
-        <polygon points="85,80 110,15 135,80" />
-        <polygon points="110,80 135,28 160,80" />
-        <polygon points="140,80 165,22 190,80" />
-        <polygon points="170,80 195,32 220,80" />
-        <polygon points="200,80 225,18 250,80" />
-        <polygon points="235,80 260,30 285,80" />
-        <polygon points="265,80 290,20 315,80" />
-        <polygon points="298,80 323,35 348,80" />
-        <polygon points="328,80 353,12 378,80" />
-        <polygon points="355,80 380,26 405,80" />
-        <polygon points="385,80 410,38 435,80" />
-        <polygon points="415,80 440,18 465,80" />
-        <polygon points="445,80 470,30 495,80" />
-        <polygon points="475,80 500,22 525,80" />
+    <!-- Caucasus dusk pine silhouettes & fireflies -->
+    <svg class="trees" viewBox="0 0 520 96" xmlns="http://www.w3.org/2000/svg">
+      <!-- Distant slate-pine ridge -->
+      <g fill="#233038">
+        <polygon points="0,96 28,38 56,96" />
+        <polygon points="44,96 76,28 108,96" />
+        <polygon points="96,96 128,42 160,96" />
+        <polygon points="150,96 184,30 218,96" />
+        <polygon points="210,96 244,44 278,96" />
+        <polygon points="268,96 302,26 336,96" />
+        <polygon points="324,96 358,40 392,96" />
+        <polygon points="380,96 416,28 452,96" />
+        <polygon points="438,96 476,36 514,96" />
+      </g>
+      <!-- Foreground deep pine silhouettes -->
+      <g fill="#19242b">
+        <polygon points="0,96 20,48 40,96" />
+        <polygon points="25,96 50,36 75,96" />
+        <polygon points="55,96 80,52 105,96" />
+        <polygon points="85,96 110,32 135,96" />
+        <polygon points="110,96 135,46 160,96" />
+        <polygon points="140,96 165,38 190,96" />
+        <polygon points="170,96 195,50 220,96" />
+        <polygon points="200,96 225,34 250,96" />
+        <polygon points="235,96 260,48 285,96" />
+        <polygon points="265,96 290,36 315,96" />
+        <polygon points="298,96 323,52 348,96" />
+        <polygon points="328,96 353,30 378,96" />
+        <polygon points="355,96 380,44 405,96" />
+        <polygon points="385,96 410,54 435,96" />
+        <polygon points="415,96 440,34 465,96" />
+        <polygon points="445,96 470,48 495,96" />
+        <polygon points="475,96 502,38 525,96" />
+      </g>
+      <!-- Subtle warm firefly specks in the foliage -->
+      <g fill="#d4dab4" opacity="0.65">
+        <rect x="64" y="68" width="2" height="2" />
+        <rect x="122" y="76" width="1.5" height="1.5" />
+        <rect x="182" y="64" width="1.5" height="1.5" />
+        <rect x="342" y="72" width="2" height="2" />
+        <rect x="404" y="62" width="1.5" height="1.5" />
+        <rect x="462" y="74" width="2" height="2" />
       </g>
     </svg>
 
+    <div class="sky-stars"></div>
+    <div class="sky-glint"></div>
     <div
-      style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:200px;height:160px;background:radial-gradient(ellipse at 50% 20%, rgba(78,205,164,.04) 0%, transparent 70%);z-index:1;pointer-events:none;">
+      style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:280px;height:190px;background:radial-gradient(ellipse at 50% 24%, rgba(221,240,247,.12) 0%, transparent 72%);z-index:1;pointer-events:none;">
     </div>
 
     <button class="help-btn" id="btn-help" data-i18n-title="ui.help_tooltip" title="Ajuda">?</button>
 
     <div class="body">
       <div class="hero">
+        <!-- Pixel crescent moon matching the Caucasus shrine sky -->
         <svg class="moon-pixel" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-          <rect x="5" y="1" width="6" height="1" fill="#c8dde8" />
-          <rect x="3" y="2" width="10" height="1" fill="#c8dde8" />
-          <rect x="2" y="3" width="12" height="1" fill="#d0e8f0" />
-          <rect x="1" y="4" width="14" height="8" fill="#d0e8f0" />
-          <rect x="2" y="12" width="12" height="1" fill="#c8dde8" />
-          <rect x="3" y="13" width="10" height="1" fill="#b8ccd4" />
-          <rect x="5" y="14" width="6" height="1" fill="#a8bcc4" />
-          <rect x="5" y="5" width="2" height="2" fill="#b0c8d4" />
-          <rect x="9" y="8" width="3" height="2" fill="#b0c8d4" />
-          <rect x="4" y="9" width="2" height="1" fill="#b8ccd8" />
+          <rect x="6" y="1" width="4" height="1" fill="#cbdfe6" />
+          <rect x="4" y="2" width="4" height="1" fill="#ddf0f7" />
+          <rect x="3" y="3" width="3" height="1" fill="#ddf0f7" />
+          <rect x="2" y="4" width="3" height="2" fill="#ddf0f7" />
+          <rect x="1" y="6" width="3" height="4" fill="#ddf0f7" />
+          <rect x="2" y="10" width="3" height="2" fill="#ddf0f7" />
+          <rect x="3" y="12" width="3" height="1" fill="#ddf0f7" />
+          <rect x="4" y="13" width="5" height="1" fill="#ddf0f7" />
+          <rect x="6" y="14" width="5" height="1" fill="#bdd1d8" />
+          <rect x="9" y="13" width="3" height="1" fill="#cbdfe6" />
+          <rect x="11" y="12" width="2" height="1" fill="#bdd1d8" />
         </svg>
         <div class="titles">
-          <div class="game-title">Superbrothers<br>Sword &amp; Sworcery EP</div>
-          <div class="game-subtitle" data-i18n="app.subtitle">Instalador · Português</div>
+          <div class="game-title" data-i18n="app.hero_title">Sword &amp; Sworcery EP</div>
+          <div class="game-subtitle" data-i18n="app.subtitle">Tradução · Português</div>
         </div>
       </div>
 
       <div class="divider"></div>
 
-      <div class="field-label" data-i18n="patcher.detected_folder">Pasta do jogo</div>
+      <div class="selector-group" id="selector-group" style="display: none;">
+        <div class="field-label" id="selector-label" data-i18n="patcher.detected_installations">Instalações detectadas</div>
+        <div class="select-wrapper" id="select-wrapper">
+          <select class="field-select" id="install-select" aria-labelledby="selector-label"></select>
+          <span class="select-chevron" aria-hidden="true">▾</span>
+        </div>
+      </div>
+
+      <div class="field-header">
+        <div class="field-label" data-i18n="patcher.detected_folder">Pasta do jogo</div>
+        <span class="detected-badge" id="detected-badge" style="display: none;"></span>
+      </div>
       <div class="field-row">
         <input class="field-input" id="path-input" type="text" value="">
         <button class="field-btn" id="btn-browse" data-i18n-title="ui.browse_tooltip" title="Escolher pasta">
@@ -84,7 +121,7 @@
     </div>
 
     <div class="footer" data-i18n="app.footer">
-      por @cesardeg &nbsp;//&nbsp; Sworcery Patcher &nbsp;//&nbsp; 2026
+      Tradução comunitária &nbsp;//&nbsp; @cesardeg &nbsp;//&nbsp; 2026
     </div>
   </div>
 

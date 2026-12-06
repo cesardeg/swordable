@@ -19,6 +19,7 @@ pub fn run() {
             greet,
             patcher::detect_path,
             patcher::detect_all_paths,
+            patcher::resolve_path,
             patcher::check_patch_status,
             patcher::install_patch,
             patcher::remove_patch

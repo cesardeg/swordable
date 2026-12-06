@@ -2,7 +2,7 @@
 name = "sworcery-patcher"
 version = "0.1.0"
 description = "Community patch installer for Superbrothers: Sword & Sworcery EP"
-authors = ["Cesar Delgado"]
+authors = ["cesardeg"]
 edition = "2021"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html

@@ -158,6 +158,11 @@ pub fn detect_all_paths() -> Vec<DetectedInstallation> {
 }
 
 #[tauri::command]
+pub fn resolve_path(path: String) -> Option<String> {
+    discovery::canonical_game_path(Path::new(&path)).map(|p| p.to_string_lossy().into_owned())
+}
+
+#[tauri::command]
 pub fn check_patch_status(path: String) -> Result<bool, String> {
     check_patch_status_at(Path::new(&path))
 }
