@@ -9,200 +9,145 @@ on:
         type: string
 
 jobs:
-  build_tauri:
-    name: Build Tauri ${{ matrix.locale }} for ${{ matrix.os }}
+  validate:
+    name: Validate Locales & Tools
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install 7-Zip
+        run: sudo apt-get update && sudo apt-get install -y p7zip-full
+
+      - name: Validate locale TSVs & run Python tests
+        run: |
+          python -m tools validate
+          python -m unittest discover -s tools/tests -v
+
+  build:
+    name: Build (${{ matrix.locale }} / ${{ matrix.os_name }})
+    needs: validate
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         locale: [es, pt]
         os: [windows-latest, macos-latest, ubuntu-latest]
         include:
           - os: windows-latest
             os_name: windows
+            tauri_args: '--no-bundle'
           - os: macos-latest
             os_name: macos
+            tauri_args: ''
           - os: ubuntu-latest
             os_name: linux
-    
+            tauri_args: ''
+
+    defaults:
+      run:
+        shell: bash
+
     steps:
       - uses: actions/checkout@v4
 
-      # Setup Python for the unified `tools` package
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Install 7za (Binary Setup)
-        shell: bash
-        run: |
-          mkdir -p bin
-          if [ "${{ matrix.os }}" = "windows-latest" ]; then
-            7z --help > /dev/null
-          elif [ "${{ matrix.os }}" = "macos-latest" ]; then
-            brew install p7zip || true
-          else
-            sudo apt-get update && sudo apt-get install -y p7zip-full
-          fi
-          
-      # Install Rust & Node for Tauri
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: patcher/package-lock.json
 
-      - name: Setup Rust
-        uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
         with:
-          targets: x86_64-pc-windows-msvc, x86_64-apple-darwin, x86_64-unknown-linux-gnu
+          workspaces: patcher/src-tauri
+
+      - name: Install macOS dependencies
+        if: runner.os == 'macOS'
+        run: brew install p7zip || true
 
       - name: Install Linux dependencies
-        if: matrix.os == 'ubuntu-latest'
+        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+          sudo apt-get install -y p7zip-full libgtk-3-dev libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
 
-      - name: Download Base sworcery.dat
-        id: download_base
+      - name: Download base sworcery.dat
         shell: bash
         env:
           DOWNLOAD_URL: ${{ secrets.SWORCERY_DAT_URL }}
         run: |
           if [ ! -f "sworcery.dat" ]; then
-            if [ -n "$DOWNLOAD_URL" ]; then
-              echo "Downloading sworcery.dat from remote URL..."
-              curl -L "$DOWNLOAD_URL" -o sworcery.dat
-            else
+            if [ -z "$DOWNLOAD_URL" ]; then
               echo "::error::sworcery.dat not found and SWORCERY_DAT_URL secret is not set!"
               exit 1
             fi
-          fi
-          
-          if [ ! -f "sworcery.dat" ]; then
-            echo "::error::Failed to obtain sworcery.dat."
-            exit 1
+            curl -fsSL "$DOWNLOAD_URL" -o sworcery.dat
           fi
 
-      - name: Validate Locales & Run Python Tools Tests
-        shell: bash
-        run: |
-          python -m tools validate
-          python -m unittest discover -s tools/tests -v
-
-      - name: Build Patched Data
-        shell: bash
+      - name: Build patched game data
         env:
           SWORCERY_PASSWORD: ${{ secrets.SWORCERY_PASSWORD }}
-        run: |
-          python -m tools desktop sworcery.dat -l ${{ matrix.locale }} --copy-to patcher/src-tauri/assets
+        run: python -m tools desktop sworcery.dat -l ${{ matrix.locale }} --copy-to patcher/src-tauri/assets
 
-      - name: Run Rust Backend Tests
-        shell: bash
-        run: |
-          cargo test --manifest-path patcher/src-tauri/Cargo.toml
+      - name: Run Rust backend tests
+        run: cargo test --manifest-path patcher/src-tauri/Cargo.toml
 
-      - name: Build Tauri App
+      - name: Build Tauri app
         working-directory: ./patcher
-        shell: bash
         env:
           VITE_APP_LOCALE: ${{ matrix.locale }}
-          MATRIX_OS: ${{ matrix.os }}
-          NO_STRIP: "true"
-          APPIMAGE_EXTRACT_AND_RUN: "1"
+          NO_STRIP: 'true'
+          APPIMAGE_EXTRACT_AND_RUN: '1'
         run: |
-          npm install
-          if [ "$MATRIX_OS" = "windows-latest" ]; then
-            # Windows ships as a single-file portable .exe (assets are embedded in the binary)
-            npm run tauri build -- --no-bundle --config src-tauri/tauri.${{ matrix.locale }}.conf.json
-          else
-            npm run tauri build -- --config src-tauri/tauri.${{ matrix.locale }}.conf.json
-          fi
+          npm ci
+          npm run tauri build -- ${{ matrix.tauri_args }} --config src-tauri/tauri.${{ matrix.locale }}.conf.json
 
-      - name: Prepare Release Assets
-        shell: bash
-        env:
-          LOCALE: ${{ matrix.locale }}
-          MATRIX_OS: ${{ matrix.os }}
-          RELEASE_TAG: ${{ inputs.release_tag }}
-        run: |
-          set -euo pipefail
-          mkdir -p final-assets
-          ASSETS_DIR="$(pwd)/final-assets"
-          BUNDLE_DIR="patcher/src-tauri/target/release/bundle"
+      - name: Package release assets
+        run: >-
+          python -m tools package-release
+          -l ${{ matrix.locale }}
+          --os ${{ matrix.os_name }}
+          --tag "${{ inputs.release_tag }}"
+          --output-dir final-assets
 
-          LOCALE_UPPER="$(printf '%s' "$LOCALE" | tr '[:lower:]' '[:upper:]')"
-          TAG_PART=""
-          if [ -n "$RELEASE_TAG" ]; then
-            TAG_PART="-${RELEASE_TAG}"
-          fi
-          BASE_NAME="Sworcery-${LOCALE_UPPER}${TAG_PART}"
-
-          if [ "$MATRIX_OS" = "windows-latest" ]; then
-            python -c "
-import zipfile
-with zipfile.ZipFile('final-assets/${BASE_NAME}-Windows-x64.zip', 'w', zipfile.ZIP_DEFLATED) as zf:
-    zf.write('patcher/src-tauri/target/release/sworcery-patcher.exe', 'Sworcery-${LOCALE_UPPER}.exe')
-"
-          elif [ "$MATRIX_OS" = "ubuntu-latest" ]; then
-            find "$BUNDLE_DIR" -type f -name "*.AppImage" | while IFS= read -r file; do
-              cp "$file" "$ASSETS_DIR/${BASE_NAME}-Linux-x86_64.AppImage"
-              chmod +x "$ASSETS_DIR/${BASE_NAME}-Linux-x86_64.AppImage"
-            done
-            # Also publish OS-agnostic manual pack (.dat + .cat + localized instructions .txt) once per locale
-            python -c "
-from pathlib import Path
-from tools.desktop import package_manual_zip
-package_manual_zip(
-    Path('build/desktop/${LOCALE}/sworcery.dat'),
-    Path('build/desktop/${LOCALE}/sworcery.dat.cat'),
-    Path('final-assets/${BASE_NAME}-Manual.zip'),
-    '${LOCALE}',
-)
-"
-          elif [ "$MATRIX_OS" = "macos-latest" ]; then
-            ARCH="$(uname -m)"
-            find "$BUNDLE_DIR" -type f -name "*.dmg" | while IFS= read -r file; do
-              cp "$file" "$ASSETS_DIR/${BASE_NAME}-macOS-${ARCH}.dmg"
-            done
-            if [ -d "$BUNDLE_DIR/macos" ]; then
-              for app in "$BUNDLE_DIR/macos"/*.app; do
-                if [ -d "$app" ]; then
-                  ditto -c -k --sequesterRsrc --keepParent "$app" "$ASSETS_DIR/${BASE_NAME}-macOS-${ARCH}.zip"
-                fi
-              done
-            fi
-          fi
-
-          ls -la "$ASSETS_DIR"
-
-      - name: Upload Artifacts
+      - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: sworcery_patcher_${{ matrix.locale }}_${{ matrix.os_name }}
+          name: sworcery_${{ matrix.locale }}_${{ matrix.os_name }}
           path: final-assets/*
-          if-no-files-found: ignore
+          if-no-files-found: error
 
-  create_release:
+  release:
     name: Create GitHub Release
-    needs: build_tauri
+    needs: build
     if: inputs.release_tag != ''
     runs-on: ubuntu-latest
     steps:
-      - name: Download Artifacts
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Download build artifacts
         uses: actions/download-artifact@v4
         with:
           path: release-artifacts
           merge-multiple: true
-          
-      - name: Generate SHA256 Checksums
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd release-artifacts
-          sha256sum * | sort -k2 > SHA256SUMS.txt
-          cat SHA256SUMS.txt
 
-      - name: Create Release and Upload Assets
+      - name: Generate SHA256 checksums
+        run: python -m tools checksums release-artifacts
+
+      - name: Publish draft release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.release_tag }}

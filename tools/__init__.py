@@ -23,6 +23,7 @@ from .locales import (
     font_family,
     get_locale,
 )
+from .release import generate_checksums, package_release_assets, release_base_name
 from .tsv_filter import DROP_RULES, DropRule, copy_with_rules, filter_tsv, rules_for
 from .validator import load_locale_glyph_codepoints, validate_locale, validate_locales
 
@@ -49,11 +50,14 @@ __all__ = [
     "filter_tsv",
     "find_7zip_binary",
     "font_family",
+    "generate_checksums",
     "get_locale",
     "load_locale_glyph_codepoints",
     "package_manual_zip",
+    "package_release_assets",
     "parse_catalog",
     "patch_info_plist",
+    "release_base_name",
     "rules_for",
     "stage_localization_assets",
     "validate_locale",

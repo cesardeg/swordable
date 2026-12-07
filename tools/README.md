@@ -19,6 +19,7 @@ Pure-Python localization, archive repacking, catalog indexing, and packaging too
 | [`ios.py`](ios.py) | Single or batch `.ipa` localization pipeline + `Info.plist` portrait orientation lock. |
 | [`ios_scp.py`](ios_scp.py) | Optional live SFTP deployment to jailbroken iOS devices (lazy-loads `paramiko`). |
 | [`validator.py`](validator.py) | Validates TSV encoding, column counts, reference parity against `english/`, CSV quotes, and `.fnt` bitmap glyph coverage. |
+| [`release.py`](release.py) | Packages Tauri builds into standardized OS release assets and generates `SHA256SUMS.txt`. |
 | [`cli.py`](cli.py) | Unified `argparse` CLI (`python3 -m tools ...`). |
 | [`tests/`](tests/) | Automated unit and end-to-end test suite (`unittest`). |
 
@@ -81,6 +82,12 @@ python3 -m tools ios-scp 192.168.1.50 -l es
 
 # Validate all locale TSVs (UTF-8, columns, English parity, quotes, and .fnt glyph coverage)
 python3 -m tools validate
+
+# Package Tauri build outputs into standardized release assets
+python3 -m tools package-release -l es --tag v1.0.0 --output-dir final-assets
+
+# Generate SHA256SUMS.txt for release artifacts
+python3 -m tools checksums release-artifacts
 
 # Enable Git pre-commit checks (.githooks/pre-commit)
 python3 -m tools install-hooks

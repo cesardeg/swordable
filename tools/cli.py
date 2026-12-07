@@ -17,6 +17,7 @@ from .exceptions import SworceryToolError
 from .ios import build_ios, patch_info_plist
 from .ios_scp import deploy_ios_sftp
 from .locales import DEFAULT_LOCALE, PROJECT_ROOT, SUPPORTED_LOCALES
+from .release import generate_checksums, package_release_assets
 from .validator import validate_locales
 
 
@@ -199,6 +200,60 @@ def build_parser() -> argparse.ArgumentParser:
         help="Configure Git to run repository pre-commit checks from .githooks/.",
     )
 
+    # 10. package-release
+    p_pkg = subparsers.add_parser(
+        "package-release",
+        help="Package Tauri build outputs into standardized GitHub Release assets.",
+    )
+    p_pkg.add_argument(
+        "-l",
+        "--locale",
+        required=True,
+        choices=locale_choices,
+        help="Target locale being packaged.",
+    )
+    p_pkg.add_argument(
+        "--tag",
+        default=None,
+        help="Optional release tag (e.g. v1.0.0) included in filenames.",
+    )
+    p_pkg.add_argument(
+        "-o",
+        "--output-dir",
+        type=Path,
+        default=Path("final-assets"),
+        help="Output directory for prepared release assets (default: final-assets).",
+    )
+    p_pkg.add_argument(
+        "--os",
+        dest="target_os",
+        choices=("windows", "linux", "macos"),
+        default=None,
+        help="Override detected OS (defaults to current platform).",
+    )
+    p_pkg.add_argument(
+        "--arch",
+        default=None,
+        help="Override detected CPU architecture (e.g. x64, arm64).",
+    )
+    p_pkg.add_argument(
+        "--include-manual",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="Include or omit the OS-agnostic -Manual.zip pack (default: enabled on Linux).",
+    )
+
+    # 11. checksums
+    p_sum = subparsers.add_parser(
+        "checksums",
+        help="Generate SHA256SUMS.txt for all release artifacts in a directory.",
+    )
+    p_sum.add_argument(
+        "directory",
+        type=Path,
+        help="Directory containing release artifacts.",
+    )
+
     return parser
 
 
@@ -273,6 +328,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             validate_locales(args.locales)
         elif args.command == "install-hooks":
             install_git_hooks()
+        elif args.command == "package-release":
+            package_release_assets(
+                args.locale,
+                args.output_dir,
+                tag=args.tag,
+                target_os=args.target_os,
+                arch=args.arch,
+                include_manual=args.include_manual,
+            )
+        elif args.command == "checksums":
+            generate_checksums(args.directory)
         return 0
     except SworceryToolError as exc:
         if args.verbose:
