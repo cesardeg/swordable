@@ -38,21 +38,6 @@ if es != pt:
 "
 
   if command -v cargo >/dev/null 2>&1; then
-    CREATED_KEEP=0
-    ASSETS_DIR="patcher/src-tauri/assets"
-    if [ ! -d "$ASSETS_DIR" ] || [ -z "$(ls -A "$ASSETS_DIR" 2>/dev/null || true)" ]; then
-      mkdir -p "$ASSETS_DIR"
-      touch "$ASSETS_DIR/.keep"
-      CREATED_KEEP=1
-    fi
-
-    cleanup_keep() {
-      if [ "$CREATED_KEEP" -eq 1 ]; then
-        rm -f "$ASSETS_DIR/.keep"
-      fi
-    }
-    trap cleanup_keep EXIT
-
     cargo test --offline --manifest-path patcher/src-tauri/Cargo.toml \
       || cargo test --manifest-path patcher/src-tauri/Cargo.toml
   fi

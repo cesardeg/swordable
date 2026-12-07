@@ -3,8 +3,8 @@ use std::io::{self, ErrorKind};
 use std::path::Path;
 
 use crate::patcher::{
-    backup_path_for, check_patch_status_at, format_io_error, install_patch_from_dir,
-    remove_patch_at,
+    backup_path_for, check_patch_status_at, format_io_error, install_patch_from_bytes,
+    install_patch_from_dir, remove_patch_at,
 };
 use crate::tests::support::TempDir;
 
@@ -159,4 +159,37 @@ fn permission_denied_error_matches_frontend_contract() {
     let msg = format_io_error(err, Path::new("/Applications/Sworcery.app"));
     assert!(msg.to_lowercase().contains("permission denied"));
     assert!(msg.contains("/Applications/Sworcery.app"));
+}
+
+#[test]
+fn installs_directly_from_embedded_bytes_without_external_assets_dir() {
+    let tmp = TempDir::new("embedded_bytes");
+    let res_dir = tmp.path().join("game/res");
+    fs::create_dir_all(&res_dir).unwrap();
+    fs::write(res_dir.join("sworcery.dat"), b"vanilla_bytes").unwrap();
+    fs::write(res_dir.join("sworcery.dat.cat"), b"vanilla_cat").unwrap();
+
+    // Empty dat payload must fail without touching game files
+    assert!(install_patch_from_bytes(&tmp.path().join("game"), b"", None).is_err());
+    assert!(!res_dir.join("sworcery.dat.bak").exists());
+
+    // Valid embedded payload writes files directly and backs up originals
+    install_patch_from_bytes(
+        &tmp.path().join("game"),
+        b"embedded_dat_payload",
+        Some(b"embedded_cat_payload"),
+    )
+    .unwrap();
+    assert_eq!(
+        fs::read(res_dir.join("sworcery.dat")).unwrap(),
+        b"embedded_dat_payload"
+    );
+    assert_eq!(
+        fs::read(res_dir.join("sworcery.dat.cat")).unwrap(),
+        b"embedded_cat_payload"
+    );
+    assert_eq!(
+        fs::read(res_dir.join("sworcery.dat.bak")).unwrap(),
+        b"vanilla_bytes"
+    );
 }

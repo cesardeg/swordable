@@ -106,35 +106,74 @@ jobs:
         shell: bash
         env:
           VITE_APP_LOCALE: ${{ matrix.locale }}
+          MATRIX_OS: ${{ matrix.os }}
+          NO_STRIP: "true"
+          APPIMAGE_EXTRACT_AND_RUN: "1"
         run: |
           npm install
-          npm run tauri build -- --config src-tauri/tauri.${{ matrix.locale }}.conf.json
+          if [ "$MATRIX_OS" = "windows-latest" ]; then
+            # Windows ships as a single-file portable .exe (assets are embedded in the binary)
+            npm run tauri build -- --no-bundle --config src-tauri/tauri.${{ matrix.locale }}.conf.json
+          else
+            npm run tauri build -- --config src-tauri/tauri.${{ matrix.locale }}.conf.json
+          fi
 
       - name: Prepare Release Assets
         shell: bash
+        env:
+          LOCALE: ${{ matrix.locale }}
+          MATRIX_OS: ${{ matrix.os }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
+          set -euo pipefail
           mkdir -p final-assets
           ASSETS_DIR="$(pwd)/final-assets"
-          
-          # Copy ready installers
-          find patcher/src-tauri/target/release/bundle -type f -name "*.exe" -exec cp {} "$ASSETS_DIR/" \; || true
-          find patcher/src-tauri/target/release/bundle -type f -name "*.msi" -exec cp {} "$ASSETS_DIR/" \; || true
-          find patcher/src-tauri/target/release/bundle -type f -name "*.deb" -exec cp {} "$ASSETS_DIR/" \; || true
-          find patcher/src-tauri/target/release/bundle -type f -name "*.AppImage" -exec cp {} "$ASSETS_DIR/" \; || true
-          find patcher/src-tauri/target/release/bundle -type f -name "*.dmg" -exec cp {} "$ASSETS_DIR/" \; || true
-          
-          # On macOS, the .app is a folder. GitHub Releases requires files, so we compress it into a .zip
-          if [ "${{ matrix.os }}" = "macos-latest" ]; then
-            if [ -d "patcher/src-tauri/target/release/bundle/macos" ]; then
-              cd patcher/src-tauri/target/release/bundle/macos
-              for app in *.app; do
+          BUNDLE_DIR="patcher/src-tauri/target/release/bundle"
+
+          LOCALE_UPPER="$(printf '%s' "$LOCALE" | tr '[:lower:]' '[:upper:]')"
+          TAG_PART=""
+          if [ -n "$RELEASE_TAG" ]; then
+            TAG_PART="-${RELEASE_TAG}"
+          fi
+          BASE_NAME="Sworcery-${LOCALE_UPPER}${TAG_PART}"
+
+          if [ "$MATRIX_OS" = "windows-latest" ]; then
+            python -c "
+import zipfile
+with zipfile.ZipFile('final-assets/${BASE_NAME}-Windows-x64.zip', 'w', zipfile.ZIP_DEFLATED) as zf:
+    zf.write('patcher/src-tauri/target/release/sworcery-patcher.exe', 'Sworcery-${LOCALE_UPPER}.exe')
+"
+          elif [ "$MATRIX_OS" = "ubuntu-latest" ]; then
+            find "$BUNDLE_DIR" -type f -name "*.AppImage" | while IFS= read -r file; do
+              cp "$file" "$ASSETS_DIR/${BASE_NAME}-Linux-x86_64.AppImage"
+              chmod +x "$ASSETS_DIR/${BASE_NAME}-Linux-x86_64.AppImage"
+            done
+            # Also publish OS-agnostic manual pack (.dat + .cat + localized instructions .txt) once per locale
+            python -c "
+from pathlib import Path
+from tools.desktop import package_manual_zip
+package_manual_zip(
+    Path('build/desktop/${LOCALE}/sworcery.dat'),
+    Path('build/desktop/${LOCALE}/sworcery.dat.cat'),
+    Path('final-assets/${BASE_NAME}-Manual.zip'),
+    '${LOCALE}',
+)
+"
+          elif [ "$MATRIX_OS" = "macos-latest" ]; then
+            ARCH="$(uname -m)"
+            find "$BUNDLE_DIR" -type f -name "*.dmg" | while IFS= read -r file; do
+              cp "$file" "$ASSETS_DIR/${BASE_NAME}-macOS-${ARCH}.dmg"
+            done
+            if [ -d "$BUNDLE_DIR/macos" ]; then
+              for app in "$BUNDLE_DIR/macos"/*.app; do
                 if [ -d "$app" ]; then
-                  zip -r "$ASSETS_DIR/${app%.app}.zip" "$app"
+                  ditto -c -k --sequesterRsrc --keepParent "$app" "$ASSETS_DIR/${BASE_NAME}-macOS-${ARCH}.zip"
                 fi
               done
-              cd -
             fi
           fi
+
+          ls -la "$ASSETS_DIR"
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
@@ -155,6 +194,14 @@ jobs:
           path: release-artifacts
           merge-multiple: true
           
+      - name: Generate SHA256 Checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd release-artifacts
+          sha256sum * | sort -k2 > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
       - name: Create Release and Upload Assets
         uses: softprops/action-gh-release@v2
         with:

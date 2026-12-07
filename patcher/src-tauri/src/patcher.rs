@@ -1,10 +1,12 @@
 use std::fs;
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
-use tauri::path::BaseDirectory;
-use tauri::Manager;
 
 use crate::discovery::{self, DetectedInstallation};
+
+mod embedded {
+    include!(concat!(env!("OUT_DIR"), "/embedded_assets.rs"));
+}
 
 pub(crate) const TRANSLATION_FILES: &[&str] = &["sworcery.dat"];
 pub(crate) const OPTIONAL_FILES: &[&str] = &["sworcery.dat.cat"];
@@ -54,8 +56,44 @@ pub(crate) fn check_patch_status_at(game_path: &Path) -> Result<bool, String> {
     Ok(false)
 }
 
-pub(crate) fn install_patch_from_dir(game_path: &Path, src_dir: &Path) -> Result<(), String> {
+pub(crate) fn install_patch_from_bytes(
+    game_path: &Path,
+    dat_bytes: &[u8],
+    cat_bytes: Option<&[u8]>,
+) -> Result<(), String> {
     let game_dir = validate_game_path(game_path)?;
+
+    if dat_bytes.is_empty() {
+        return Err("Missing translation file: sworcery.dat".into());
+    }
+
+    let entries: [(&str, Option<&[u8]>); 2] = [
+        ("sworcery.dat", Some(dat_bytes)),
+        ("sworcery.dat.cat", cat_bytes),
+    ];
+
+    for (filename, maybe_bytes) in entries {
+        let Some(bytes) = maybe_bytes else {
+            continue;
+        };
+
+        let dest = game_dir.join(filename);
+        let backup = backup_path_for(&dest);
+
+        // Preserve the original vanilla backup across reinstalls/updates
+        if dest.exists() && !backup.exists() {
+            fs::copy(&dest, &backup).map_err(|e| format_io_error(e, &backup))?;
+        }
+
+        fs::write(&dest, bytes).map_err(|e| format_io_error(e, &dest))?;
+    }
+
+    Ok(())
+}
+
+#[cfg_attr(not(test), allow(dead_code))]
+pub(crate) fn install_patch_from_dir(game_path: &Path, src_dir: &Path) -> Result<(), String> {
+    validate_game_path(game_path)?;
 
     if !src_dir.exists() {
         return Err(format!(
@@ -64,33 +102,20 @@ pub(crate) fn install_patch_from_dir(game_path: &Path, src_dir: &Path) -> Result
         ));
     }
 
-    // Pre-validate required source files before touching any game files
-    for filename in TRANSLATION_FILES {
-        if !src_dir.join(filename).is_file() {
-            return Err(format!("Missing translation file: {}", filename));
-        }
+    let dat_src = src_dir.join("sworcery.dat");
+    if !dat_src.is_file() {
+        return Err("Missing translation file: sworcery.dat".into());
     }
+    let dat_bytes = fs::read(&dat_src).map_err(|e| format_io_error(e, &dat_src))?;
 
-    for file_list in &[TRANSLATION_FILES, OPTIONAL_FILES] {
-        for filename in *file_list {
-            let src = src_dir.join(filename);
-            if !src.is_file() {
-                continue;
-            }
+    let cat_src = src_dir.join("sworcery.dat.cat");
+    let cat_bytes = if cat_src.is_file() {
+        Some(fs::read(&cat_src).map_err(|e| format_io_error(e, &cat_src))?)
+    } else {
+        None
+    };
 
-            let dest = game_dir.join(filename);
-            let backup = backup_path_for(&dest);
-
-            // Preserve the original vanilla backup across reinstalls/updates
-            if dest.exists() && !backup.exists() {
-                fs::copy(&dest, &backup).map_err(|e| format_io_error(e, &backup))?;
-            }
-
-            fs::copy(&src, &dest).map_err(|e| format_io_error(e, &dest))?;
-        }
-    }
-
-    Ok(())
+    install_patch_from_bytes(game_path, &dat_bytes, cat_bytes.as_deref())
 }
 
 pub(crate) fn remove_patch_at(game_path: &Path) -> Result<(), String> {
@@ -122,31 +147,6 @@ pub(crate) fn remove_patch_at(game_path: &Path) -> Result<(), String> {
 // Tauri IPC Adapters
 // ---------------------------------------------------------------------------
 
-fn resolve_assets_dir(app_handle: &tauri::AppHandle) -> Result<PathBuf, String> {
-    let resource_dir = app_handle
-        .path()
-        .resolve("assets", BaseDirectory::Resource)
-        .map_err(|e| format!("Could not resolve resources: {}", e))?;
-
-    if resource_dir.exists() {
-        return Ok(resource_dir);
-    }
-
-    // In `tauri dev`, resources are not bundled into `target/debug/assets`; fall back to `src-tauri/assets`.
-    #[cfg(debug_assertions)]
-    {
-        let dev_assets = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("assets");
-        if dev_assets.exists() {
-            return Ok(dev_assets);
-        }
-    }
-
-    Err(format!(
-        "Translation source not found: {}",
-        resource_dir.display()
-    ))
-}
-
 #[tauri::command]
 pub fn detect_path() -> Option<String> {
     discovery::detect_first_path()
@@ -168,9 +168,12 @@ pub fn check_patch_status(path: String) -> Result<bool, String> {
 }
 
 #[tauri::command]
-pub fn install_patch(app_handle: tauri::AppHandle, path: String) -> Result<(), String> {
-    let src_dir = resolve_assets_dir(&app_handle)?;
-    install_patch_from_dir(Path::new(&path), &src_dir)
+pub fn install_patch(path: String) -> Result<(), String> {
+    let dat_bytes = embedded::EMBEDDED_SWORCERY_DAT.ok_or_else(|| {
+        "Embedded translation data not found — run `npm run copy:es` or `copy:pt` before building."
+            .to_string()
+    })?;
+    install_patch_from_bytes(Path::new(&path), dat_bytes, embedded::EMBEDDED_SWORCERY_CAT)
 }
 
 #[tauri::command]

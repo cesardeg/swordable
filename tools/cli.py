@@ -68,6 +68,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional directory to also copy the generated .dat and .cat into.",
     )
+    p_desktop.add_argument(
+        "--manual-zip",
+        type=Path,
+        default=None,
+        help="Optional .zip path to bundle sworcery.dat, sworcery.dat.cat, and a localized instructions .txt.",
+    )
 
     # 2. ios
     p_ios = subparsers.add_parser(
@@ -235,6 +241,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 password=args.password,
                 output_dir=args.output_dir,
                 copy_to=args.copy_to,
+                manual_zip=args.manual_zip,
             )
         elif args.command == "ios":
             build_ios(args.ipa_path, args.locale, output_dir=args.output_dir)

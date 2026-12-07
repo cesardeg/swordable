@@ -5,7 +5,7 @@ from __future__ import annotations
 from .archive import SevenZipArchive, find_7zip_binary
 from .assets import stage_localization_assets
 from .catalog import CatalogEntry, build_catalog_bytes, parse_catalog, write_catalog
-from .desktop import DesktopBuildResult, build_desktop
+from .desktop import DesktopBuildResult, build_desktop, package_manual_zip
 from .exceptions import (
     ArchiveError,
     MissingDependencyError,
@@ -51,6 +51,7 @@ __all__ = [
     "font_family",
     "get_locale",
     "load_locale_glyph_codepoints",
+    "package_manual_zip",
     "parse_catalog",
     "patch_info_plist",
     "rules_for",

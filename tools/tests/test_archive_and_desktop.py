@@ -4,6 +4,7 @@ import os
 import subprocess
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
@@ -114,8 +115,9 @@ class ArchiveAndDesktopPipelineTests(unittest.TestCase):
             entries = parse_catalog(result.cat_path.read_bytes())
             self.assertEqual(len(entries), 5)
 
-            # Verify CLI entrypoint returns 0 for Portuguese as well
+            # Verify CLI entrypoint returns 0 for Portuguese and creates manual zip with LEIA-ME.txt
             out_pt = root / "out_pt"
+            manual_pt_zip = root / "Sworcery-PT-Manual.zip"
             rc = cli_main(
                 [
                     "desktop",
@@ -126,11 +128,21 @@ class ArchiveAndDesktopPipelineTests(unittest.TestCase):
                     self.PASSWORD,
                     "-o",
                     str(out_pt),
+                    "--manual-zip",
+                    str(manual_pt_zip),
                 ]
             )
             self.assertEqual(rc, 0)
             self.assertTrue((out_pt / "sworcery.dat").is_file())
             self.assertTrue((out_pt / "sworcery.dat.cat").is_file())
+            self.assertTrue(manual_pt_zip.is_file())
+            with zipfile.ZipFile(manual_pt_zip, "r") as zf:
+                self.assertEqual(
+                    sorted(zf.namelist()),
+                    ["LEIA-ME.txt", "sworcery.dat", "sworcery.dat.cat"],
+                )
+                readme_txt = zf.read("LEIA-ME.txt").decode("utf-8")
+                self.assertIn("Mostrar Conteúdo do Pacote", readme_txt)
 
 
 if __name__ == "__main__":
