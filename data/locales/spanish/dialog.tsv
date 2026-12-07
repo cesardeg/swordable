@@ -172,7 +172,7 @@ GRAVE_CHASMGHOST	The Scythian			Al filo del Precipicio Peligroso, ante la tumba 
 			triangle/Triangle	"""Localizamos y domamos el Trigón Dorado con bastante facilidad, pero después de eso nos quedamos totalmente estancados."""					
 				"""Buscábamos el Trigón de la Luna Radiante, así que nos sentamos a mirar el cielo, esperando que cambiara el humor de la luna."""					
 				"""¡Era aburridísimo! No iba a quedarme esperando días y días hasta que la Luna Radiante resplandeciera."""					
-				"""Dejé a esos pobres diablos dando vueltas sin rumbo mientras desentrañaba este truco de la lógica lunar."""					
+				"""Dejé a esos ilusos dando vueltas sin rumbo mientras desentrañaba este truco de la lógica lunar."""					
 				El viejo fantasma resplandeciente contó cómo había hecho trampa al salir de S:S&SEP y ajustar la fecha y hora de su dispositivo.					
 				Describió lo engorroso que fue el proceso, ¡pero nos dijo que eso le permitió alterar las fases de la luna!					
 				"""El caso es que he tenido los nervios de punta desde que hice trampa... y por eso me morí de vergüenza."""					
@@ -386,7 +386,7 @@ GCLUE_BRISKLYWALKING	Dogfella	AdventureUI/tweetIconGourd		Solo el fin de tu fune
 				Solo la Tríada Trigónica te permitirá comprender los secretos del Claro Trigónico.					
 				El Infinito Arremolinado en la cima de Mingi Taw te espera.					
 				Guau Guau Guau.					
-GCLUE_WATERFALLS	Girl			¿Alguna vez notaste que a veces las palabras suenan como simple ruido, pero otras veces el ruido produce el sonido más bello?			132	058.jpg	G5F8U
+GCLUE_WATERFALLS	Girl			¿Alguna vez notaste que a veces las palabras suenan como simple ruido, pero otras veces el ruido produce el sonido más lindo?			132	058.jpg	G5F8U
 GCLUE_HUGETREE	Logfella	AdventureUI/tweetIconGourd		Hay un montón de dichos extraños aquí entre los montañeses del Cáucaso.					
 				Cuentan aquí en el Cáucaso que un bosque necesita un fuego tanto como el fuego necesita al árbol.					
 YELLOWTRIGON_COLLECTED	The Scythian			Domamos el Trigón Dorado. Somos lo máximo.			85	067.jpg	36G7U
@@ -409,7 +409,7 @@ ARCHETYPE_OTHERSIDEOFLAKE	The Archetype			Volver a cruzar sin riesgo el umbral d
 				Cuando hay lucidez en un sueño, notas quién has imaginado ser... pero si te identificas con el sueño, caerás bajo el embrujo.					
 				Incluso en un sueño conocido hay nuevos lugares que explorar y nuevas conexiones que descubrir... si sigues confiando.					
 GIRL_MOONGROTTOCOMMENT	Girl			Siento como si el cosmos se hubiera saltado un latido y ahora todo estuviera un poquito... desfasado.					
-LOGFELLA_MOONGROTTOCOMMENT	Logfella			Del 0 al 1 hay un largo trecho, y si un alien nos dijera 'hola', sería mediante un código críptico por el estéreo. Espera... ¿qué?					
+LOGFELLA_MOONGROTTOCOMMENT	Logfella			Del 0 al 1 hay un largo trecho, y si un alien nos dijera 'hola', sería en un código críptico por el estéreo. Espera... ¿qué?					
 GIRL_HUGETREETHOUGHTS	Girl			Por supuesto, nunca le hablo a nadie de estos sueños con diosas y árboles, porque seguro me llamarían hippie o algo así.					
 				En mi lugar especial visito un árbol hueco titánico... es una diosa muerta hace mucho tiempo, anterior a la humanidad por incontables eras.					
 				Al caminar en sueños, hay un lugar especial al que siempre voy, un parlamento de árboles en el corazón del mundo.					
@@ -432,7 +432,7 @@ SCYTHIAN_YELLOWTRIGONCOLLECTED_OFF	The Scythian			El leñador y su hija velaron 
 GIRL_YELLOWTRIGONCOLLECTED	The Scythian			Samae escuchó en silencio nuestra extraña historia sobre el encuentro con el Trigón Dorado.					
 			triangle/Triangle	Se preguntaba por los secretos del Claro Trigónico más allá de la cueva cavernosa del prado... ¿Habría alguna conexión?					
 GIRL_YELLOWTRIGONTHOUGHTS	Girl			Hmm... Me preocupa mucho la Escita... Desapareció durante varios días después de que se disipara la tormenta. Ojalá esté bien.					
-GIRL_URSULAMEADOW_OFF	Girl			¡¿Cómo?! ¿Así que la Escita estaba desmayada en el prado? Qué locura.					
+GIRL_URSULAMEADOW_OFF	Girl			Vaya... ¿Así que la Escita estaba desmayada en el prado? Qué locura.					
 DOGFELLA_GETDARKTRIGON	The Scythian			Después de activar otro haz celestial en el Claro Trigónico, notamos algo extraño en el perro llamado Perrero.					
 			Archetype/trifecta	De repente, pareció que lo entendíamos: nos instó a buscar el Trigón de la Luna Sombría y completar la Tríada Trigónica.					
 DOGFELLA_GETBRIGHTTRIGON	The Scythian			Después de activar otro haz celestial en el Claro Trigónico, notamos algo extraño en el perro llamado Perrero.					
