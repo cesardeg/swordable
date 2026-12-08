@@ -1,0 +1,41 @@
+@use 'tokens' as tokens;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-deep: #{tokens.$color-bg-deep};
+  --bg-sky-top: #{tokens.$color-bg-sky-top};
+  --bg-sky-mid: #{tokens.$color-bg-sky-mid};
+  --bg-mid: #{tokens.$color-bg-mid};
+  --bg-panel: #{tokens.$color-bg-panel};
+  --border: #{tokens.$color-border};
+  --border-bright: #{tokens.$color-border-bright};
+  --accent: #{tokens.$color-accent};
+  --accent-dim: #{tokens.$color-accent-dim};
+  --accent-soft: #{tokens.$color-accent-soft};
+  --accent-hover: #{tokens.$color-accent-hover};
+  --accent-glow: #{tokens.$color-accent-glow};
+  --text-main: #{tokens.$color-text-main};
+  --text-dim: #{tokens.$color-text-dim};
+  --text-muted: #{tokens.$color-text-muted};
+  --moon: #{tokens.$color-moon};
+  --danger: #{tokens.$color-danger};
+  --danger-dim: #{tokens.$color-danger-dim};
+  --control-height: #{tokens.$control-height};
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-deep);
+  font-family: tokens.$font-mono;
+  overflow: hidden;
+}

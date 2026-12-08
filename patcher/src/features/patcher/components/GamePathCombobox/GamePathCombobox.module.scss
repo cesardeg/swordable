@@ -1,0 +1,223 @@
+@use '@/styles/tokens' as tokens;
+@use '@/styles/mixins' as mixins;
+
+.wrapper {
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+// Fixed-height header reserves vertical space for the store badge at all times
+// so showing/hiding the badge never shifts the combobox or buttons below.
+.fieldHeader {
+  width: 100%;
+  height: 22px;
+  min-height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+
+.fieldLabel {
+  @include mixins.field-label;
+
+  line-height: 1;
+}
+
+.detectedBadge {
+  @include mixins.font-mono(9.5px, 0.12em);
+
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgb(25 36 43 / 55%);
+  border: 1px solid var(--accent-dim);
+  border-radius: tokens.$radius-sm;
+  padding: 0 7px;
+  white-space: nowrap;
+}
+
+.controlRow {
+  width: 100%;
+  height: var(--control-height);
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.comboboxAnchor {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+.comboboxSurface {
+  @include mixins.control-container;
+
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+
+  &:focus-within {
+    border-color: var(--accent);
+  }
+}
+
+.comboboxInput {
+  @include mixins.font-mono(11px, 0.04em);
+
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0 10px 0 14px;
+  color: var(--accent);
+  transition: color tokens.$transition-normal;
+
+  &::placeholder {
+    color: var(--text-muted);
+  }
+}
+
+.isDetected {
+  border-color: var(--accent-dim);
+  box-shadow: 0 0 12px var(--accent-soft);
+}
+
+.error {
+  border-color: var(--danger-dim);
+  box-shadow: 0 0 12px rgb(192 57 43 / 12%);
+
+  &:focus-within {
+    border-color: var(--danger);
+  }
+
+  .comboboxInput {
+    color: var(--danger);
+  }
+}
+
+.chevronBtn {
+  width: 32px;
+  height: 100%;
+  flex-shrink: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--accent-dim);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    color tokens.$transition-fast,
+    background tokens.$transition-fast;
+
+  &:hover {
+    color: var(--accent);
+    background: rgb(212 218 180 / 8%);
+  }
+}
+
+.chevronIcon {
+  font-size: 12px;
+  line-height: 1;
+  transition: transform tokens.$transition-fast;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.browseBtn {
+  @include mixins.primary-action-surface;
+
+  width: var(--control-height);
+  height: 100%;
+  flex-shrink: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.listbox {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: tokens.$z-floating + 20;
+  max-height: 172px;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-bright);
+  border-radius: tokens.$radius-md;
+  box-shadow: 0 18px 42px rgb(0 0 0 / 72%);
+  padding: 4px;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  border-radius: tokens.$radius-sm;
+  cursor: pointer;
+  transition: background tokens.$transition-fast;
+
+  &:hover {
+    background: rgb(212 218 180 / 10%);
+  }
+}
+
+.optionHighlighted {
+  background: rgb(212 218 180 / 10%);
+}
+
+.optionSelected {
+  background: var(--accent-soft);
+}
+
+.optionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.optionStore {
+  @include mixins.font-mono(10.5px, 0.08em);
+
+  color: var(--text-main);
+  text-transform: uppercase;
+
+  .optionSelected & {
+    color: var(--accent);
+  }
+}
+
+.optionSelectedTag {
+  @include mixins.font-mono(9px, 0.1em);
+
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.optionPath {
+  @include mixins.font-mono(10px, 0.03em);
+
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

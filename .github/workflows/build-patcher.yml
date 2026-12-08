@@ -27,6 +27,18 @@ jobs:
           python -m tools validate
           python -m unittest discover -s tools/tests -v
 
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: patcher/package-lock.json
+
+      - name: Lint, typecheck & test React frontend
+        working-directory: ./patcher
+        run: |
+          npm ci
+          npm run check
+
   build:
     name: Build (${{ matrix.locale }} / ${{ matrix.os_name }})
     needs: validate

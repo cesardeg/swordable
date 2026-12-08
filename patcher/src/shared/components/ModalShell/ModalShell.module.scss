@@ -1,0 +1,156 @@
+@use '@/styles/tokens' as tokens;
+@use '@/styles/mixins' as mixins;
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(-7px);
+  }
+
+  40% {
+    transform: translateX(7px);
+  }
+
+  60% {
+    transform: translateX(-4px);
+  }
+
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: tokens.$z-modal;
+  background: rgb(0 0 0 / 60%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity tokens.$transition-normal;
+}
+
+.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  width: 360px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-bright);
+  border-radius: tokens.$radius-lg;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 70%);
+  transform: translateY(10px);
+  transition: transform tokens.$transition-normal;
+
+  .visible & {
+    transform: translateY(0);
+  }
+}
+
+.titlebar {
+  background: rgb(0 0 0 / 30%);
+  border-bottom: 1px solid var(--border);
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.errorVariant {
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  border-color: var(--danger-dim);
+  box-shadow:
+    0 24px 60px rgb(0 0 0 / 70%),
+    0 0 0 1px rgb(192 57 43 / 10%) inset;
+
+  .titlebar {
+    background: rgb(30 8 8 / 50%);
+    border-bottom-color: var(--danger-dim);
+  }
+}
+
+.manualVariant {
+  width: 480px;
+  max-height: calc(100vh - 28px);
+  display: flex;
+  flex-direction: column;
+}
+
+.shake {
+  animation: shake 0.4s ease;
+}
+
+.traffic {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+}
+
+.dotRed {
+  background: #d47669;
+  cursor: pointer;
+  transition: filter tokens.$transition-fast;
+
+  &:hover {
+    filter: brightness(1.18);
+  }
+}
+
+.dotYellow {
+  background: #c9a96e;
+  opacity: 0.45;
+}
+
+.dotGreen {
+  background: #7ea37e;
+  opacity: 0.45;
+}
+
+.titleDefault {
+  @include mixins.font-mono(11px, 0.12em);
+
+  color: var(--text-dim);
+  margin-left: 6px;
+}
+
+.titleError {
+  @include mixins.font-mono(11px, 0.12em);
+
+  color: var(--danger);
+  margin-left: 6px;
+}
+
+.titleManual {
+  @include mixins.font-display(11px, 600, 0.18em);
+
+  color: var(--text-main);
+  margin-left: 6px;
+}
+
+.footer {
+  padding: 0 36px 20px;
+  display: flex;
+  justify-content: center;
+}

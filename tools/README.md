@@ -194,7 +194,7 @@ If your language only overrides specific files or uses custom filenames:
    python3 -m unittest discover -s tools/tests -v
    ```
 2. To ship a dedicated Desktop Patcher binary for the new locale:
-   - Add `patcher/src/locales/<code>.json` and register it in `patcher/src/i18n.js`.
+   - Add `patcher/src/locales/<code>.json` and register it in `patcher/src/shared/i18n/i18n.ts`.
    - Add `patcher/src-tauri/tauri.<code>.conf.json` and npm scripts in `patcher/package.json`.
    - Add `<code>` to `matrix.locale` in [`.github/workflows/build-patcher.yml`](../.github/workflows/build-patcher.yml).
 

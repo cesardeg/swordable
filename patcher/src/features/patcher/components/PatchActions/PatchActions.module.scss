@@ -1,0 +1,51 @@
+@use '@/styles/tokens' as tokens;
+@use '@/styles/mixins' as mixins;
+
+.btnGroup {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn {
+  @include mixins.font-mono(11.5px, 0.2em);
+
+  width: 100%;
+  height: var(--control-height);
+  padding: 0 20px;
+  border: 1px solid;
+  border-radius: tokens.$radius-md;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background tokens.$transition-fast,
+    box-shadow tokens.$transition-fast,
+    transform 0.1s ease,
+    opacity tokens.$transition-fast;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+}
+
+.primary {
+  @include mixins.primary-action-surface;
+}
+
+.secondary {
+  background: rgb(20 30 36 / 48%);
+  border-color: var(--border-bright);
+  color: var(--text-dim);
+
+  &:hover:not(:disabled) {
+    background: rgb(125 62 54 / 22%);
+    border-color: var(--danger-dim);
+    color: var(--danger);
+  }
+}

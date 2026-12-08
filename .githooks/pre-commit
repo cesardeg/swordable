@@ -43,6 +43,7 @@ if es != pt:
   fi
 
   if [ -d "patcher/node_modules" ] && command -v npm >/dev/null 2>&1; then
+    npm --prefix patcher run check
     npm --prefix patcher run build >/dev/null
   fi
 fi
