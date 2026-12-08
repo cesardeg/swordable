@@ -4,7 +4,6 @@ build
 dist
 venv
 __pycache__
-data/locales/all-vo
-data/locales/english
-data/locales/russian
-data/fonts/original
+unpacked/
+data/locales/_*
+data/fonts/_*

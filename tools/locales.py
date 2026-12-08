@@ -1,17 +1,32 @@
 """Centralized repository paths, supported locales, and per-locale font specifications.
 
-To add a new language:
+Official locales are declared in `SUPPORTED_LOCALES`. Local or experimental locales can be
+registered dynamically at runtime without editing repository source files via the
+`SWORCERY_EXTRA_LOCALES` environment variable (either an inline JSON object or a path to a
+JSON file, e.g. `data/locales/_locales.json`):
+
+    export SWORCERY_EXTRA_LOCALES='{
+      "xx": {
+        "directory": "_custom",
+        "display_name": "Custom",
+        "font_preset": "cyrillic",
+        "strict_reference": false
+      }
+    }'
+
+To contribute a new official language:
 1. Place its `dialog.tsv` and `strings.tsv` files in `data/locales/<directory>/`.
 2. Place any custom font `.fnt` / `_0.png` files in `data/fonts/<font_folder>/`.
-3. Register a new `LocaleSpec` entry in `SUPPORTED_LOCALES` below, specifying the
-   exact font files via `font_family(...)` helpers and/or explicit `FontAsset(...)` entries.
+3. Register a new `LocaleSpec` entry in `SUPPORTED_LOCALES` below.
 """
 
 from __future__ import annotations
 
+import json
+import os
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal, Optional
+from typing import Any, Literal, Optional
 
 from .exceptions import ValidationError
 
@@ -22,13 +37,15 @@ PROJECT_ROOT: Path = TOOLS_DIR.parent
 DATA_DIR: Path = PROJECT_ROOT / "data"
 BUILD_DIR: Path = PROJECT_ROOT / "build"
 
+EXTRA_LOCALES_ENV_VAR: str = "SWORCERY_EXTRA_LOCALES"
+
 
 @dataclass(frozen=True)
 class FontAsset:
     """Maps a source font file in `data/fonts/` to its archive path per platform.
 
     Attributes:
-        source: Relative path inside `data/fonts/` (e.g. `"patched/conduit_itc_4x.fnt"`).
+        source: Relative path inside `data/fonts/` (e.g. `"latin/conduit_itc_4x.fnt"`).
         desktop_target: Destination path inside `sworcery.dat` (e.g. `"fonts/conduit_itc_ipad.fnt"`),
             or `None` if this file is not used on desktop builds (such as `_2x` assets).
         mobile_target: Destination path inside the iOS `.app` bundle (e.g. `"fonts/conduit_itc_4x.fnt"`),
@@ -94,7 +111,7 @@ def font_family(
 
 
 # Canonical list of all mobile font filenames in the game bundle, used by `ios-scp`
-# to restore vanilla font files on a live device if unpacked locally under `data/fonts/original/`.
+# to restore vanilla font files on a live device if unpacked locally under `data/fonts/_original/`.
 ALL_MOBILE_FONT_FILES: tuple[str, ...] = tuple(
     asset.mobile_target.removeprefix("fonts/")
     for stem in ("conduit_itc", "arial_narrow", "arial_narrow_bold", "arial_narrow_tiny")
@@ -104,8 +121,8 @@ ALL_MOBILE_FONT_FILES: tuple[str, ...] = tuple(
 
 
 # Reusable font presets
-LATIN_PATCHED_FONTS: tuple[FontAsset, ...] = font_family(
-    "patched",
+LATIN_FONTS: tuple[FontAsset, ...] = font_family(
+    "latin",
     "conduit_itc",
     include_textures=False,
 )
@@ -116,6 +133,12 @@ CYRILLIC_FONTS: tuple[FontAsset, ...] = (
     *font_family("cyrillic", "arial_narrow_bold", include_textures=True),
     *font_family("cyrillic", "arial_narrow_tiny", include_textures=True),
 )
+
+FONT_PRESETS: dict[str, tuple[FontAsset, ...]] = {
+    "latin": LATIN_FONTS,
+    "cyrillic": CYRILLIC_FONTS,
+    "none": (),
+}
 
 
 @dataclass(frozen=True)
@@ -130,35 +153,174 @@ class LocaleSpec:
     strict_reference: bool = True
 
 
+# Official repository-tracked locales
 SUPPORTED_LOCALES: dict[str, LocaleSpec] = {
     "es": LocaleSpec(
         code="es",
         directory="spanish",
         display_name="Spanish",
-        fonts=LATIN_PATCHED_FONTS,
+        fonts=LATIN_FONTS,
     ),
     "pt": LocaleSpec(
         code="pt",
         directory="portuguese",
         display_name="Portuguese",
-        fonts=LATIN_PATCHED_FONTS,
-    ),
-    "ru": LocaleSpec(
-        code="ru",
-        directory="russian",
-        display_name="Russian",
-        fonts=CYRILLIC_FONTS,
-        strict_reference=False,
+        fonts=LATIN_FONTS,
     ),
 }
 
 DEFAULT_LOCALE: str = "es"
 
 
+def _parse_extra_locale_entry(raw_code: str, entry: Any) -> LocaleSpec:
+    code = raw_code.strip().lower()
+    if not code or not isinstance(entry, dict):
+        raise ValidationError(
+            f"Invalid entry for locale {raw_code!r} in {EXTRA_LOCALES_ENV_VAR}: expected a JSON object."
+        )
+
+    directory = entry.get("directory")
+    if not isinstance(directory, str) or not directory.strip():
+        raise ValidationError(
+            f"Locale {code!r} in {EXTRA_LOCALES_ENV_VAR} must define a non-empty 'directory' string."
+        )
+
+    display_name = entry.get("display_name") or code.upper()
+    if not isinstance(display_name, str):
+        raise ValidationError(
+            f"Locale {code!r} in {EXTRA_LOCALES_ENV_VAR}: 'display_name' must be a string."
+        )
+
+    fonts: list[FontAsset] = []
+    preset_name = entry.get("font_preset", "none")
+    if preset_name is not None:
+        if not isinstance(preset_name, str) or preset_name not in FONT_PRESETS:
+            valid_presets = ", ".join(sorted(FONT_PRESETS))
+            raise ValidationError(
+                f"Locale {code!r} in {EXTRA_LOCALES_ENV_VAR}: unknown font_preset {preset_name!r} "
+                f"(valid presets: {valid_presets})."
+            )
+        fonts.extend(FONT_PRESETS[preset_name])
+
+    for fam in entry.get("font_families", ()):
+        if not isinstance(fam, dict) or "folder" not in fam or "stem" not in fam:
+            raise ValidationError(
+                f"Locale {code!r} in {EXTRA_LOCALES_ENV_VAR}: each 'font_families' item requires "
+                "'folder' and 'stem'."
+            )
+        fonts.extend(
+            font_family(
+                str(fam["folder"]),
+                str(fam["stem"]),
+                include_textures=bool(fam.get("include_textures", False)),
+            )
+        )
+
+    for raw_font in entry.get("fonts", ()):
+        if not isinstance(raw_font, dict) or "source" not in raw_font:
+            raise ValidationError(
+                f"Locale {code!r} in {EXTRA_LOCALES_ENV_VAR}: each 'fonts' item requires 'source'."
+            )
+        fonts.append(
+            FontAsset(
+                source=str(raw_font["source"]),
+                desktop_target=(
+                    str(raw_font["desktop_target"])
+                    if raw_font.get("desktop_target") is not None
+                    else None
+                ),
+                mobile_target=(
+                    str(raw_font["mobile_target"])
+                    if raw_font.get("mobile_target") is not None
+                    else None
+                ),
+            )
+        )
+
+    raw_tsvs = entry.get("tsv_files", ("dialog.tsv", "strings.tsv"))
+    if not isinstance(raw_tsvs, (list, tuple)) or not all(isinstance(t, str) for t in raw_tsvs):
+        raise ValidationError(
+            f"Locale {code!r} in {EXTRA_LOCALES_ENV_VAR}: 'tsv_files' must be a list of strings."
+        )
+
+    strict_reference = bool(entry.get("strict_reference", True))
+
+    return LocaleSpec(
+        code=code,
+        directory=directory.strip(),
+        display_name=display_name.strip(),
+        fonts=tuple(fonts),
+        tsv_files=tuple(raw_tsvs),
+        strict_reference=strict_reference,
+    )
+
+
+def load_extra_locales(raw_spec: Optional[str] = None) -> dict[str, LocaleSpec]:
+    """Loads extra local/private locale definitions from `SWORCERY_EXTRA_LOCALES`.
+
+    `raw_spec` (or the `SWORCERY_EXTRA_LOCALES` env var) may be either:
+      - An inline JSON object string (`'{"xx": {"directory": "_custom", ...}}'`), or
+      - A path to a UTF-8 JSON file (resolved relative to CWD or `PROJECT_ROOT`).
+    """
+    value = (os.getenv(EXTRA_LOCALES_ENV_VAR, "") if raw_spec is None else raw_spec).strip()
+    if not value:
+        return {}
+
+    if value.startswith("{"):
+        json_text = value
+    else:
+        candidate = Path(value)
+        if not candidate.is_file():
+            repo_relative = PROJECT_ROOT / value
+            if repo_relative.is_file():
+                candidate = repo_relative
+            else:
+                raise ValidationError(
+                    f"{EXTRA_LOCALES_ENV_VAR} file not found: {value}"
+                )
+        try:
+            json_text = candidate.read_text(encoding="utf-8")
+        except OSError as exc:
+            raise ValidationError(
+                f"Failed to read {EXTRA_LOCALES_ENV_VAR} file '{candidate}': {exc}"
+            ) from exc
+
+    try:
+        payload = json.loads(json_text)
+    except json.JSONDecodeError as exc:
+        raise ValidationError(
+            f"Invalid JSON in {EXTRA_LOCALES_ENV_VAR}: {exc}"
+        ) from exc
+
+    if not isinstance(payload, dict):
+        raise ValidationError(
+            f"{EXTRA_LOCALES_ENV_VAR} must be a JSON object mapping locale codes to definitions."
+        )
+
+    return {
+        spec.code: spec
+        for raw_code, entry in payload.items()
+        if not str(raw_code).startswith(("_", "$"))
+        for spec in (_parse_extra_locale_entry(str(raw_code), entry),)
+    }
+
+
+def get_supported_locales() -> dict[str, LocaleSpec]:
+    """Returns official `SUPPORTED_LOCALES` merged with any `SWORCERY_EXTRA_LOCALES` entries."""
+    extra = load_extra_locales()
+    if not extra:
+        return dict(SUPPORTED_LOCALES)
+    return {**SUPPORTED_LOCALES, **extra}
+
+
 def get_locale(code: str) -> LocaleSpec:
-    """Returns the `LocaleSpec` for `code` or raises `ValidationError`."""
-    spec = SUPPORTED_LOCALES.get(code)
+    """Returns the `LocaleSpec` for `code` (official or from `SWORCERY_EXTRA_LOCALES`)."""
+    all_locales = get_supported_locales()
+    spec = all_locales.get(code.strip().lower())
     if spec is None:
-        valid = ", ".join(sorted(SUPPORTED_LOCALES))
-        raise ValidationError(f"Unsupported locale {code!r}. Supported locales: {valid}")
+        valid = ", ".join(sorted(all_locales))
+        raise ValidationError(
+            f"Unsupported locale {code!r}. Available locales: {valid} "
+            f"(define local locales via {EXTRA_LOCALES_ENV_VAR})."
+        )
     return spec

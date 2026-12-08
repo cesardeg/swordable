@@ -6,7 +6,7 @@ The project is organized into the following core folders:
 
 - **`data/`**: Community localization assets.
   - `locales/`: Community TSV translation dictionaries and localization style guides (`spanish/`, `portuguese/`).
-  - `fonts/`: Font-patching script (`patch.py`), XML glyph-coordinate remappings (`patched/`), and open-source Cyrillic bitmap fonts (`cyrillic/`).
+  - `fonts/`: Latin XML glyph-coordinate remappings & patching script (`latin/`), and open-source Cyrillic bitmap fonts (`cyrillic/`).
 - **`tools/`**: Pure-Python localization and packaging toolkit (`python3 -m tools ...`) to inject custom fonts/locales and build desktop (`.dat` + `.cat` across Steam, Epic Games, Humble/DRM-free, Mac App Store, and legacy installs) and `ios` (`.ipa`) packages.
 - **`patcher/`**: A modern, lightweight Desktop Application built with Tauri v2 (Rust + React + TypeScript). It automatically detects installations across Steam, Epic Games Store, Heroic/Legendary, Lutris, Humble/DRM-free, Mac App Store, and legacy storefronts, and handles safe patching, backup, and rollback on Windows, macOS, and Linux.
 
@@ -37,7 +37,7 @@ This repository separates licensing by scope (see **[LICENSE](LICENSE)** and **[
 
 | Scope | License |
 | :--- | :--- |
-| **Original code** (`patcher/`, `tools/`, `data/fonts/patch.py`) | [MIT License](LICENSES/MIT.txt) (see also [patcher/LICENSE](patcher/LICENSE)) |
+| **Original code** (`patcher/`, `tools/`, `data/fonts/latin/patch.py`) | [MIT License](LICENSES/MIT.txt) (see also [patcher/LICENSE](patcher/LICENSE)) |
 | **Community translations** (`data/locales/spanish/`, `data/locales/portuguese/`) | [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt) |
 | **Original game assets, scripts & commercial fonts** | Excluded — all rights belong to their respective owners ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)) |
 

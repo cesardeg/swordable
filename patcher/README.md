@@ -17,7 +17,7 @@ This application serves as an interactive patcher designed to easily deploy Comm
 - **Smart Folder Resolution:** Selecting the game root, `res/`, a `.app` bundle (macOS), or `sworcery.dat` directly automatically resolves to the exact directory where `sworcery.dat` resides.
 - **Asset-Free & Passwordless Patching:** Embeds only a tiny (~44 KB) pre-encrypted `sworcery.patch.zip` bundle containing localized `.tsv` and `.fnt` entries. At install time, Rust splices those raw PKZIP records directly into the user's installed `sworcery.dat` and regenerates `sworcery.dat.cat` in milliseconds — without embedding `SWORCERY_PASSWORD` or redistributing original game assets.
 - **Safe Backup & Rollback System:** Backs up your original `sworcery.dat` (and `sworcery.dat.cat` when present) as `.bak` copies _before_ applying the patch, merges updates cleanly onto the vanilla backup, and restores your game to its exact original state on removal.
-- **Fully Localized GUI:** The UI adapts to either Spanish (`es`) or Portuguese (`pt`) based on `VITE_APP_LOCALE`, with compile-time key parity enforcement.
+- **Fully Localized GUI (with English Fallback):** Adapts to Spanish (`es`), Portuguese (`pt`), or English (`en`) via `VITE_APP_LOCALE`, with compile-time key parity enforcement. Any custom or experimental locale without its own UI dictionary automatically falls back to English (`en.json`).
 - **Hybrid Headless CLI Mode:** Launching the binary with no arguments opens the graphical desktop window; passing subcommands (`detect`, `status`, `install`, `remove`) runs headlessly in the terminal in milliseconds without opening a window.
 - **Cinematic Theme:** Pixel-art Caucasus dusk aesthetic inspired by the game, styled with Sass tokens/mixins and scoped CSS Modules.
 
@@ -77,22 +77,21 @@ The patcher embeds a lightweight pre-encrypted `sworcery.patch.zip` bundle (~44 
    ```bash
    export SWORCERY_PASSWORD="your_password_here"
    ```
-2. Start the app in development mode. These scripts generate `sworcery.patch.zip`, copy it to `src-tauri/assets/`, and launch Vite + Tauri with the selected locale:
+2. Start the app in development mode. The cross-platform runner script (`scripts/run-locale.mjs`) generates `sworcery.patch.zip`, copies it to `src-tauri/assets/`, loads `src-tauri/tauri.<locale>.conf.json` when present (or falls back to the default `tauri.conf.json`), and launches Vite + Tauri with `VITE_APP_LOCALE=<locale>`:
    ```bash
-   # Spanish
-   npm run dev:es
+   # Official locales (Spanish / Portuguese)
+   npm run dev:app -- es
+   npm run dev:app -- pt
 
-   # Portuguese
-   npm run dev:pt
+   # Any local/experimental locale registered via SWORCERY_EXTRA_LOCALES (UI falls back to English)
+   npm run dev:app -- xx
    ```
 
-> **Tip:** Once `src-tauri/assets/sworcery.patch.zip` has been generated, you can restart Tauri directly without regenerating the bundle every time:
+> **Tip:** You can also pass the locale via `LOCALE=es npm run dev:app`, or copy only the bundle with `npm run copy -- es`. Once `src-tauri/assets/sworcery.patch.zip` exists, restart Tauri directly with:
 >
 > ```bash
 > VITE_APP_LOCALE=es npx tauri dev --config src-tauri/tauri.es.conf.json
 > ```
-
-_(If you run on Windows and these aliases fail due to environment variable exportation syntax, you can use Git Bash / WSL or install `cross-env`.)_
 
 ### 4. Quality Gates & Running Tests
 
@@ -128,9 +127,11 @@ cargo test --manifest-path src-tauri/Cargo.toml
 To compile a standalone installer / `.app` bundle for your OS:
 
 ```bash
-npm run build:es
+npm run build:app -- es
 # or
-npm run build:pt
+npm run build:app -- pt
+# or any locale from SWORCERY_EXTRA_LOCALES
+npm run build:app -- xx
 ```
 
 The compiled bundles are placed in `src-tauri/target/release/bundle/` and copied to `../build/patcher/<locale>/`.
@@ -141,10 +142,11 @@ The same patcher binary supports a zero-window headless CLI whenever arguments a
 
 ```bash
 # During local development (from patcher/):
-# Build Spanish patch bundle and install directly from the terminal (no GUI window)
-npm run cli:es -- install
+# Generate patch bundle for any locale and install directly from the terminal (no GUI window)
+npm run cli -- es install
+npm run cli -- pt install
 
-# Fast subsequent runs using the already-copied bundle in src-tauri/assets/:
+# Fast subsequent runs reusing the bundle already copied in src-tauri/assets/:
 npm run cli -- detect
 npm run cli -- status
 npm run cli -- install --index 0

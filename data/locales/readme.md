@@ -18,7 +18,7 @@ Language-specific glossaries, grammar rules, dialect standards, and localized LQ
 ### Directory Overview
 
 - **`spanish/` & `portuguese/`** — Actively maintained community localizations with full 236-row multi-platform `strings.tsv` compatibility and dedicated style guides.
-- **`../fonts/`** — Font-patching script (`patch.py`), XML glyph-coordinate remappings (`patched/`), and open-source Cyrillic bitmap fonts (`cyrillic/`) (*see [`data/fonts/readme.md`](../fonts/readme.md)*).
+- **`../fonts/`** — Latin XML glyph-coordinate remappings & patching script (`latin/`, *see [`data/fonts/latin/readme.md`](../fonts/latin/readme.md)*) and open-source Cyrillic bitmap fonts (`cyrillic/`).
 
 > **Inspecting Base Game Files:** Original game files are not included in this repository. To inspect the base `locales/dialog.tsv`, `locales/strings.tsv`, or `fonts/*` files from your own copy of the game, locate `sworcery.dat` in your installation and unpack it with `python3 -m tools unpack` (*see [`tools/README.md`](../../tools/README.md#desktop-sworcerydat-locations) for exact `sworcery.dat` locations across Windows, macOS, and Linux*).
 
@@ -162,7 +162,7 @@ This section serves as an empirical **LQA post-mortem and technical changelog** 
   - **Technical Evidence:** Spreadsheet auto-formatting stripped the leading `0` in the Switch export; omitting `0` breaks character-set registration for the digit `0`, so `0` must be included explicitly.
 - **`SPANISH_SPECIAL` / `*_SPECIAL` (`strings.tsv` Line 167):**
   - **Base value:** `Á É Í Ó Ú Ñ Ü ¿ ¡ º ª « » ‹ › €` *(uppercase vowels/`Ñ`/`Ü` only)*
-  - **Technical Evidence:** Just like `DIGIT_STRING`, the `*_SPECIAL` rows declare special glyphs for font atlas/table registration. Because the Switch release omitted lowercase accented vowels and language-specific diacritics (such as Portuguese `â ã à ç ê ô õ`), localizations **must expand Row 167** to include every uppercase and lowercase special glyph required by the target language. Do not revert Row 167 to the truncated uppercase-only string. See also [`data/fonts/readme.md`](../fonts/readme.md) for custom Conduit ITC uppercase glyph remapping.
+  - **Technical Evidence:** Just like `DIGIT_STRING`, the `*_SPECIAL` rows declare special glyphs for font atlas/table registration. Because the Switch release omitted lowercase accented vowels and language-specific diacritics (such as Portuguese `â ã à ç ê ô õ`), localizations **must expand Row 167** to include every uppercase and lowercase special glyph required by the target language. Do not revert Row 167 to the truncated uppercase-only string. See also [`data/fonts/latin/readme.md`](../fonts/latin/readme.md) for custom Conduit ITC uppercase glyph remapping.
 
 ### 5. Multi-Platform `strings.tsv` Superset (236 Lines vs. 229 Lines on Switch) — Binary Schema & Key-Index Compatibility
 - **Structure:** Switch `strings.tsv` contains **229 lines**, whereas unified multi-platform builds require **236 lines**.

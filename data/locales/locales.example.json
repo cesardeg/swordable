@@ -1,0 +1,24 @@
+{
+  "_comment": [
+    "Example configuration for local or experimental locales (not tracked in SUPPORTED_LOCALES).",
+    "1. Copy this file to `data/locales/_locales.json` (automatically ignored by Git via `data/locales/_*`).",
+    "2. Point `SWORCERY_EXTRA_LOCALES` to your local file before running `tools` or `patcher` scripts:",
+    "   - macOS / Linux:       export SWORCERY_EXTRA_LOCALES=\"data/locales/_locales.json\"",
+    "   - Windows PowerShell:  $env:SWORCERY_EXTRA_LOCALES=\"data/locales/_locales.json\"",
+    "   - Windows CMD:         set SWORCERY_EXTRA_LOCALES=data/locales/_locales.json",
+    "3. Supported `font_preset` values: \"latin\", \"cyrillic\", \"none\" (or custom `font_families` / `fonts`).",
+    "Note: Top-level keys starting with `_` or `$` are ignored by the loader."
+  ],
+  "fr": {
+    "directory": "_french",
+    "display_name": "French",
+    "font_preset": "latin",
+    "strict_reference": true
+  },
+  "uk": {
+    "directory": "_ukrainian",
+    "display_name": "Ukrainian",
+    "font_preset": "cyrillic",
+    "strict_reference": false
+  }
+}

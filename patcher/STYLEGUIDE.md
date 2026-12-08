@@ -92,8 +92,8 @@ src/
 
 ## 6. Internationalization (`i18n`)
 
-- Dictionaries live in `src/locales/es.json` and `src/locales/pt.json`.
-- `src/shared/i18n/i18n.ts` derives `TranslationKey` directly from the JSON files and verifies **at compile time** that all locales contain the exact same key set. If a key is missing in any locale, `npm run typecheck` fails immediately.
+- Dictionaries live in `src/locales/en.json` (default fallback), `src/locales/es.json`, and `src/locales/pt.json`.
+- `src/shared/i18n/i18n.ts` derives `TranslationKey` directly from `en.json`, falls back to English whenever `VITE_APP_LOCALE` is unset or has no dedicated UI file, and verifies **at compile time** that all dictionaries share the exact same key set. If a key is missing in any locale, `npm run typecheck` fails immediately.
 
 ---
 

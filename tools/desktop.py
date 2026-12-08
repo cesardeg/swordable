@@ -199,7 +199,7 @@ def build_desktop(
 
     Args:
         source_dat_path: Path to a clean original `sworcery.dat` file.
-        locale_code: Supported locale code (e.g. `"es"`, `"pt"`, `"ru"`).
+        locale_code: Supported locale code (e.g. `"es"`, `"pt"`, or via `SWORCERY_EXTRA_LOCALES`).
         password: Archive password (falls back to `SWORCERY_PASSWORD` env var).
         output_dir: Destination directory (defaults to `build/desktop/<locale_code>/`).
         copy_to: Optional secondary directory to copy the final `.dat` and `.cat` into

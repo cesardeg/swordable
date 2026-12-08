@@ -16,13 +16,13 @@ from .desktop import build_desktop, build_patch_bundle
 from .exceptions import SworceryToolError
 from .ios import build_ios, patch_info_plist
 from .ios_scp import deploy_ios_sftp
-from .locales import DEFAULT_LOCALE, PROJECT_ROOT, SUPPORTED_LOCALES
+from .locales import DEFAULT_LOCALE, PROJECT_ROOT, get_supported_locales
 from .release import generate_checksums, package_release_assets
 from .validator import validate_locales
 
 
 def build_parser() -> argparse.ArgumentParser:
-    locale_choices = sorted(SUPPORTED_LOCALES.keys())
+    locale_choices = sorted(get_supported_locales().keys())
 
     parser = argparse.ArgumentParser(
         prog="python3 -m tools",
@@ -312,8 +312,12 @@ def install_git_hooks(repo_root: Path = PROJECT_ROOT) -> None:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    parser = build_parser()
-    args = parser.parse_args(argv)
+    try:
+        parser = build_parser()
+        args = parser.parse_args(argv)
+    except SworceryToolError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
 
     logging.basicConfig(
         level=logging.DEBUG if args.verbose else logging.INFO,

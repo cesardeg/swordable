@@ -12,11 +12,11 @@ In the game, when using the "Conduit ITC" font, the text is transformed into upp
 
 To solve this issue without distributing original bitmap textures (`*_0.png`), the following approach is used:
 
-1. Extract the base XML `.fnt` descriptors locally from your own copy of `sworcery.dat` (`python3 -m tools unpack /path/to/sworcery.dat -o build/unpacked`; see [`tools/README.md`](../../tools/README.md#desktop-sworcerydat-locations) for installation paths).
+1. Extract the base XML `.fnt` descriptors locally from your own copy of `sworcery.dat` (`python3 -m tools unpack /path/to/sworcery.dat -o build/unpacked`; see [`tools/README.md`](../../../tools/README.md#desktop-sworcerydat-locations) for installation paths).
 
-2. Run [`patch.py`](patch.py) against `conduit_itc.fnt`, `conduit_itc_2x.fnt`, and `conduit_itc_4x.fnt` to produce [`patched/`](patched/), remapping lowercase special characters to their corresponding uppercase glyph coordinates.
+2. Run [`patch.py`](patch.py) against `conduit_itc.fnt`, `conduit_itc_2x.fnt`, and `conduit_itc_4x.fnt` to produce the patched `.fnt` files in this directory, remapping lowercase special characters to their corresponding uppercase glyph coordinates.
 
-3. Relevant attributes of the characters in the XML font files are updated (`x`, `y`, `width`, `height`, `xoffset`, `yoffset`, `xadvance`, `page`, and `chnl`), while [`cyrillic/`](cyrillic/) provides standalone open-source Cyrillic bitmap atlases (**Sofia Sans** & **Liberation Sans Narrow**, SIL OFL 1.1).
+3. Relevant attributes of the characters in the XML font files are updated (`x`, `y`, `width`, `height`, `xoffset`, `yoffset`, `xadvance`, `page`, and `chnl`), while [`../cyrillic/`](../cyrillic/) provides standalone open-source Cyrillic bitmap atlases (**Sofia Sans** & **Liberation Sans Narrow**, SIL OFL 1.1).
 
 ![Fixed special characters](proof/after.PNG)
 

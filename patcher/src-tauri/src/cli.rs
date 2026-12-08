@@ -382,7 +382,7 @@ pub(crate) fn execute_cli_with<W: Write>(
                 Some(bytes) => bytes,
                 None => {
                     return Err(
-                        "Embedded translation bundle not found — pass `--bundle <sworcery.patch.zip>` or run `npm run copy:es` / `npm run copy:pt` before building.".into(),
+                        "Embedded translation bundle not found — pass `--bundle <sworcery.patch.zip>` or run `npm run copy -- <locale>` before building.".into(),
                     );
                 }
             };

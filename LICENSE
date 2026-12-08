@@ -11,7 +11,7 @@ authored for this project are licensed under the **MIT License**
 
 - `patcher/` — Desktop Patcher application (React, TypeScript, SCSS, Rust / Tauri)
 - `tools/` — Python localization, validation, and packaging toolkit
-- `data/fonts/patch.py` & `data/fonts/patched/*.fnt` — Font-patching script and XML coordinate remappings
+- `data/fonts/latin/patch.py` & `data/fonts/latin/*.fnt` — Font-patching script and XML coordinate remappings
 - `.github/`, `.githooks/`, `.devcontainer/` — CI/CD and developer tooling
 
 ## 2. Community Translation Text — CC BY-NC-SA 4.0

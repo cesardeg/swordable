@@ -9,7 +9,7 @@ from typing import Optional, Sequence
 
 from .exceptions import ValidationError
 from .ios_scp import resolve_mobile_font_sources
-from .locales import DATA_DIR, SUPPORTED_LOCALES, LocaleSpec, get_locale
+from .locales import DATA_DIR, LocaleSpec, get_locale, get_supported_locales
 
 logger = logging.getLogger(__name__)
 
@@ -125,6 +125,10 @@ def validate_locale(
         supported_glyphs = set()
 
     ref_dir = data_root / "locales" / reference_dir_name
+    if not ref_dir.is_dir() and not reference_dir_name.startswith("_"):
+        prefixed_ref = data_root / "locales" / f"_{reference_dir_name}"
+        if prefixed_ref.is_dir():
+            ref_dir = prefixed_ref
 
     for filename in locale.tsv_files:
         loc_path = locale_dir / filename
@@ -213,10 +217,10 @@ def validate_locales(
     if locale_codes:
         specs = [get_locale(code) for code in locale_codes]
     else:
-        # Validate all supported locales whose directory exists on disk (skips gitignored locales in CI)
+        # Validate all registered locales whose directory exists on disk
         specs = [
             spec
-            for spec in SUPPORTED_LOCALES.values()
+            for spec in get_supported_locales().values()
             if (data_root / "locales" / spec.directory).is_dir()
         ]
         if not specs:

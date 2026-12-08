@@ -20,17 +20,11 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
-    "build-desktop:es": "cd .. && python3 -m tools desktop sworcery.dat -l es",
-    "build-desktop:pt": "cd .. && python3 -m tools desktop sworcery.dat -l pt",
-    "copy:es": "cd .. && python3 -m tools patch-bundle -l es --copy-to patcher/src-tauri/assets",
-    "copy:pt": "cd .. && python3 -m tools patch-bundle -l pt --copy-to patcher/src-tauri/assets",
-    "cli": "cargo run --manifest-path src-tauri/Cargo.toml --",
-    "cli:es": "npm run copy:es && cargo run --manifest-path src-tauri/Cargo.toml --",
-    "cli:pt": "npm run copy:pt && cargo run --manifest-path src-tauri/Cargo.toml --",
-    "dev:es": "npm run copy:es && VITE_APP_LOCALE=es tauri dev --config src-tauri/tauri.es.conf.json",
-    "dev:pt": "npm run copy:pt && VITE_APP_LOCALE=pt tauri dev --config src-tauri/tauri.pt.conf.json",
-    "build:es": "npm run copy:es && VITE_APP_LOCALE=es tauri build --config src-tauri/tauri.es.conf.json && mkdir -p ../build/patcher/es && cp -R src-tauri/target/release/bundle/* ../build/patcher/es/ || true",
-    "build:pt": "npm run copy:pt && VITE_APP_LOCALE=pt tauri build --config src-tauri/tauri.pt.conf.json && mkdir -p ../build/patcher/pt && cp -R src-tauri/target/release/bundle/* ../build/patcher/pt/ || true"
+    "copy": "node scripts/run-locale.mjs copy",
+    "dev:app": "node scripts/run-locale.mjs dev",
+    "build:app": "node scripts/run-locale.mjs build",
+    "build-desktop": "node scripts/run-locale.mjs build-desktop",
+    "cli": "node scripts/run-locale.mjs cli"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.10.1",

@@ -156,7 +156,7 @@ pub(crate) fn embedded_patch_bundle() -> Option<&'static [u8]> {
 #[tauri::command]
 pub fn install_patch(path: String) -> Result<(), String> {
     let bundle_bytes = embedded_patch_bundle().ok_or_else(|| {
-        "Embedded translation bundle not found — run `npm run copy:es` or `npm run copy:pt` before building."
+        "Embedded translation bundle not found — run `npm run copy -- <locale>` before building."
             .to_string()
     })?;
     install_patch_from_bundle(Path::new(&path), bundle_bytes)

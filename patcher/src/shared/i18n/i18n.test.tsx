@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { I18nProvider, useI18n } from './I18nContext';
-import { resolveLocale, translate } from './i18n';
+import { FALLBACK_LOCALE, resolveLocale, translate } from './i18n';
 
 function LocaleProbe() {
   const { locale, t } = useI18n();
@@ -14,15 +14,20 @@ function LocaleProbe() {
 }
 
 describe('i18n module', () => {
-  it('resolves supported locales and defaults unknown values to pt', () => {
+  it('resolves supported locales and falls back to English (en) for unknown or missing codes', () => {
+    expect(FALLBACK_LOCALE).toBe('en');
     expect(resolveLocale('es')).toBe('es');
     expect(resolveLocale('  ES ')).toBe('es');
     expect(resolveLocale('pt')).toBe('pt');
-    expect(resolveLocale('en')).toBe('pt');
-    expect(resolveLocale(undefined)).toBe('pt');
+    expect(resolveLocale('en')).toBe('en');
+    expect(resolveLocale('fr')).toBe('en');
+    expect(resolveLocale('xx')).toBe('en');
+    expect(resolveLocale(undefined)).toBe('en');
   });
 
-  it('translates keys accurately for Spanish and Portuguese', () => {
+  it('translates keys accurately for English, Spanish, and Portuguese', () => {
+    expect(translate('en', 'patcher.install')).toBe('Install translation');
+    expect(translate('en', 'app.subtitle')).toBe('Community Translation');
     expect(translate('es', 'patcher.install')).toBe('Instalar traducción');
     expect(translate('pt', 'patcher.install')).toBe('Instalar tradução');
   });

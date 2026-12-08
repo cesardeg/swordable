@@ -116,6 +116,30 @@ python3 -m tools install-hooks
 
 ---
 
+### Local / Private Locales via `SWORCERY_EXTRA_LOCALES` (Without Editing Code)
+
+To test an unofficial or work-in-progress language locally (e.g. inside a gitignored `data/locales/_custom/` folder) without adding it to `SUPPORTED_LOCALES`, copy [`data/locales/locales.example.json`](../data/locales/locales.example.json) to `data/locales/_locales.json` and set `SWORCERY_EXTRA_LOCALES` to either an **inline JSON string** or the **path to your local JSON file**:
+
+```bash
+# Example using a local gitignored JSON file (`data/locales/_locales.json`):
+# {
+#   "xx": {
+#     "directory": "_custom",
+#     "display_name": "Custom",
+#     "font_preset": "cyrillic",
+#     "strict_reference": false
+#   }
+# }
+export SWORCERY_EXTRA_LOCALES="data/locales/_locales.json"
+
+python3 -m tools validate -l xx
+python3 -m tools patch-bundle -l xx --copy-to patcher/src-tauri/assets
+```
+
+Supported `font_preset` values: `"latin"`, `"cyrillic"`, and `"none"`. You may also supply `"font_families"` or explicit `"fonts"` entries.
+
+---
+
 ## How to Add a New Locale
 
 Adding a new language requires no changes to build scripts—only declarative data and configuration:
@@ -136,13 +160,13 @@ Sworcery uses distinct font filenames per platform:
 Add a `LocaleSpec` entry to `SUPPORTED_LOCALES` in [`tools/locales.py`](locales.py). You have three flexible ways to specify fonts for that language:
 
 #### Option A — Reuse an existing font preset (e.g., Western European Latin languages)
-If your language uses standard Latin characters covered by `data/fonts/patched/`:
+If your language uses standard Latin characters covered by `data/fonts/latin/`:
 ```python
 "fr": LocaleSpec(
     code="fr",
     directory="french",
     display_name="French",
-    fonts=LATIN_PATCHED_FONTS,
+    fonts=LATIN_FONTS,
 ),
 ```
 
@@ -197,8 +221,8 @@ If your language only overrides specific files or uses custom filenames:
    python3 -m unittest discover -s tools/tests -v
    ```
 2. To ship a dedicated Desktop Patcher binary for the new locale:
-   - Add `patcher/src/locales/<code>.json` and register it in `patcher/src/shared/i18n/i18n.ts`.
-   - Add `patcher/src-tauri/tauri.<code>.conf.json` and npm scripts in `patcher/package.json`.
+   - *(Optional)* Add `patcher/src/locales/<code>.json` and register it in `patcher/src/shared/i18n/i18n.ts` (otherwise the UI automatically falls back to English `en.json`).
+   - Add `patcher/src-tauri/tauri.<code>.conf.json` (used automatically by `npm run dev:app -- <code>` and `npm run build:app -- <code>`).
    - Add `<code>` to `matrix.locale` in [`.github/workflows/build-patcher.yml`](../.github/workflows/build-patcher.yml).
 
 ---

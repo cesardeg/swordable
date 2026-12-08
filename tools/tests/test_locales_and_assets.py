@@ -1,34 +1,101 @@
 from __future__ import annotations
 
+import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from tools.assets import stage_localization_assets
+from tools.cli import build_parser, main as cli_main
 from tools.exceptions import ValidationError
 from tools.ios_scp import resolve_mobile_font_sources
 from tools.locales import (
     ALL_MOBILE_FONT_FILES,
+    CYRILLIC_FONTS,
+    EXTRA_LOCALES_ENV_VAR,
     SUPPORTED_LOCALES,
     FontAsset,
     LocaleSpec,
     font_family,
     get_locale,
+    get_supported_locales,
 )
 
 
 class LocalesAndAssetsTests(unittest.TestCase):
     def test_supported_locales_and_unknown_locale_error(self) -> None:
-        self.assertEqual(set(SUPPORTED_LOCALES.keys()), {"es", "pt", "ru"})
+        self.assertEqual(set(SUPPORTED_LOCALES.keys()), {"es", "pt"})
         self.assertEqual(get_locale("es").directory, "spanish")
         self.assertEqual(get_locale("pt").directory, "portuguese")
-        self.assertEqual(get_locale("ru").directory, "russian")
 
-        with self.assertRaises(ValidationError):
-            get_locale("xx")
+        with patch.dict(os.environ, {}, clear=False):
+            os.environ.pop(EXTRA_LOCALES_ENV_VAR, None)
+            with self.assertRaises(ValidationError) as ctx:
+                get_locale("xx")
+            self.assertIn(EXTRA_LOCALES_ENV_VAR, str(ctx.exception))
+
+    def test_extra_locales_loaded_from_inline_json_and_file_env_var(self) -> None:
+        inline_cfg = json.dumps(
+            {
+                "xx": {
+                    "directory": "_custom_xx",
+                    "display_name": "Custom XX",
+                    "font_preset": "cyrillic",
+                    "strict_reference": False,
+                }
+            }
+        )
+        with patch.dict(os.environ, {EXTRA_LOCALES_ENV_VAR: inline_cfg}):
+            all_locs = get_supported_locales()
+            self.assertIn("xx", all_locs)
+            spec = get_locale("xx")
+            self.assertEqual(spec.directory, "_custom_xx")
+            self.assertEqual(spec.display_name, "Custom XX")
+            self.assertEqual(spec.fonts, CYRILLIC_FONTS)
+            self.assertFalse(spec.strict_reference)
+
+            # CLI parser picks up dynamic extra locales automatically
+            parsed = build_parser().parse_args(["patch-bundle", "-l", "xx"])
+            self.assertEqual(parsed.locale, "xx")
+
+        # File path form
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg_file = Path(tmp) / "_locales.json"
+            cfg_file.write_text(
+                json.dumps(
+                    {
+                        "yy": {
+                            "directory": "_custom_yy",
+                            "font_preset": "latin",
+                        }
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with patch.dict(os.environ, {EXTRA_LOCALES_ENV_VAR: str(cfg_file)}):
+                self.assertEqual(get_locale("yy").directory, "_custom_yy")
+                self.assertEqual(get_locale("yy").display_name, "YY")
+                self.assertTrue(get_locale("yy").strict_reference)
+
+        # Invalid JSON returns exit code 1 cleanly via CLI entrypoint
+        with patch.dict(os.environ, {EXTRA_LOCALES_ENV_VAR: "{bad json"}):
+            with self.assertRaises(ValidationError):
+                get_supported_locales()
+            self.assertEqual(cli_main(["validate"]), 1)
+
+        # Repository template `data/locales/locales.example.json` parses cleanly and skips `_comment`
+        with patch.dict(
+            os.environ, {EXTRA_LOCALES_ENV_VAR: "data/locales/locales.example.json"}
+        ):
+            example_locales = get_supported_locales()
+            self.assertIn("fr", example_locales)
+            self.assertIn("uk", example_locales)
+            self.assertNotIn("_comment", example_locales)
 
     def test_font_family_maps_4x_to_ipad_on_desktop_and_skips_2x(self) -> None:
-        fam = font_family("patched", "conduit_itc", include_textures=False)
+        fam = font_family("latin", "conduit_itc", include_textures=False)
         desk = [f.target_for("desktop") for f in fam if f.target_for("desktop")]
         mob = [f.target_for("mobile") for f in fam if f.target_for("mobile")]
 
@@ -131,10 +198,10 @@ class LocalesAndAssetsTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             data_root = Path(tmp) / "data"
-            patched_dir = data_root / "fonts" / "patched"
-            patched_dir.mkdir(parents=True)
+            latin_dir = data_root / "fonts" / "latin"
+            latin_dir.mkdir(parents=True)
             for fname in ("conduit_itc.fnt", "conduit_itc_2x.fnt", "conduit_itc_4x.fnt"):
-                (patched_dir / fname).write_text("<font/>", encoding="utf-8")
+                (latin_dir / fname).write_text("<font/>", encoding="utf-8")
 
             # 1. Clean clone / CI (no unpacked `fonts/original` directory): returns only locale's 3 fonts
             clean_map = resolve_mobile_font_sources(get_locale("es"), data_root=data_root)
@@ -143,7 +210,7 @@ class LocalesAndAssetsTests(unittest.TestCase):
                 ["conduit_itc.fnt", "conduit_itc_2x.fnt", "conduit_itc_4x.fnt"],
             )
 
-            # 2. Local workspace with unpacked `fonts/original`: overlays `patched` atop all 24 originals
+            # 2. Local workspace with unpacked `fonts/original`: overlays `latin` atop all 24 originals
             orig_dir = data_root / "fonts" / "original"
             orig_dir.mkdir(parents=True)
             for fname in ALL_MOBILE_FONT_FILES:
@@ -151,7 +218,7 @@ class LocalesAndAssetsTests(unittest.TestCase):
 
             full_map = resolve_mobile_font_sources(get_locale("es"), data_root=data_root)
             self.assertEqual(len(full_map), 24)
-            self.assertEqual(full_map["conduit_itc_4x.fnt"].parent.name, "patched")
+            self.assertEqual(full_map["conduit_itc_4x.fnt"].parent.name, "latin")
             self.assertEqual(full_map["arial_narrow_4x_0.png"].parent.name, "original")
 
 

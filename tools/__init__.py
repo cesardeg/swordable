@@ -22,12 +22,16 @@ from .ios import build_ios, patch_info_plist
 from .locales import (
     CYRILLIC_FONTS,
     DEFAULT_LOCALE,
-    LATIN_PATCHED_FONTS,
+    EXTRA_LOCALES_ENV_VAR,
+    FONT_PRESETS,
+    LATIN_FONTS,
     SUPPORTED_LOCALES,
     FontAsset,
     LocaleSpec,
     font_family,
     get_locale,
+    get_supported_locales,
+    load_extra_locales,
 )
 from .release import generate_checksums, package_release_assets, release_base_name
 from .tsv_filter import DROP_RULES, DropRule, copy_with_rules, filter_tsv, rules_for
@@ -41,8 +45,10 @@ __all__ = [
     "DROP_RULES",
     "DesktopBuildResult",
     "DropRule",
+    "EXTRA_LOCALES_ENV_VAR",
+    "FONT_PRESETS",
     "FontAsset",
-    "LATIN_PATCHED_FONTS",
+    "LATIN_FONTS",
     "LocaleSpec",
     "MissingDependencyError",
     "PatchBundleResult",
@@ -60,6 +66,8 @@ __all__ = [
     "font_family",
     "generate_checksums",
     "get_locale",
+    "get_supported_locales",
+    "load_extra_locales",
     "load_locale_glyph_codepoints",
     "package_manual_zip",
     "package_release_assets",

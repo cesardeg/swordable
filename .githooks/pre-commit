@@ -31,10 +31,18 @@ if git diff --cached --name-only | grep -q '^patcher/'; then
 
   "$PY_BIN" -c "
 import json
-es = set(json.load(open('patcher/src/locales/es.json', encoding='utf-8')))
-pt = set(json.load(open('patcher/src/locales/pt.json', encoding='utf-8')))
-if es != pt:
-    raise SystemExit(f'Locale JSON key mismatch: es-pt={es - pt}, pt-es={pt - es}')
+from pathlib import Path
+
+files = sorted(Path('patcher/src/locales').glob('*.json'))
+base_path = files[0]
+base_keys = set(json.load(base_path.open(encoding='utf-8')))
+for path in files[1:]:
+    keys = set(json.load(path.open(encoding='utf-8')))
+    if keys != base_keys:
+        raise SystemExit(
+            f'Locale JSON key mismatch ({base_path.name} vs {path.name}): '
+            f'missing={base_keys - keys}, extra={keys - base_keys}'
+        )
 "
 
   if command -v cargo >/dev/null 2>&1; then
