@@ -1,12 +1,42 @@
 {
-  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "name": "Sworcery Patcher (Linux Desktop + Tauri)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
   "features": {
-    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "version": "latest",
+      "password": "vscode",
+      "webPort": "6080",
+      "vncPort": "5901"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "24"
+    },
+    "ghcr.io/devcontainers/features/rust:1": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    }
   },
-  "forwardPorts": [6080],
+  "overrideCommand": false,
+  "remoteEnv": {
+    "DISPLAY": ":1",
+    "WEBKIT_DISABLE_DMABUF_RENDERER": "1",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "APPIMAGE_EXTRACT_AND_RUN": "1"
+  },
+  "forwardPorts": [6080, 5901],
   "portsAttributes": {
     "6080": {
-      "label": "desktop"
+      "label": "Linux Desktop (noVNC)",
+      "protocol": "http",
+      "onAutoForward": "openBrowser"
+    },
+    "5901": {
+      "label": "VNC (raw)",
+      "onAutoForward": "silent"
     }
-  }
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postStartCommand": "bash -lc '/usr/local/share/desktop-init.sh'"
 }
