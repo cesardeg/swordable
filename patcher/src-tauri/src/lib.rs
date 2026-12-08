@@ -4,11 +4,15 @@ fn greet(name: &str) -> String {
     format!("Hello, {}! You've been greeted from Rust!", name)
 }
 
+mod cli;
 mod discovery;
 mod patcher;
+mod pkzip_merge;
 
 #[cfg(test)]
 mod tests;
+
+pub use cli::try_run_cli_from_env;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {

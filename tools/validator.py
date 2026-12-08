@@ -186,8 +186,10 @@ def validate_locale(
             if _has_unbalanced_csv_quotes(loc_text):
                 errors.append(f"{loc_path}:{idx}: unbalanced CSV double quotes in text column")
 
-            # 4. Bitmap font glyph coverage (ignoring chars already present in the reference cell)
-            if supported_glyphs:
+            # 4. Bitmap font glyph coverage (skipping Switch `*_SPECIAL` registration-only rows,
+            #    and ignoring characters already present in an optional local reference cell)
+            is_special_charset_row = filename == "strings.tsv" and cells[0].endswith("_SPECIAL")
+            if supported_glyphs and not is_special_charset_row:
                 ref_chars = set(ref_text) if ref_text else set()
                 for ch in loc_text:
                     if ord(ch) not in supported_glyphs and ch not in ref_chars:

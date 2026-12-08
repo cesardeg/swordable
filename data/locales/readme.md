@@ -17,10 +17,10 @@ Language-specific glossaries, grammar rules, dialect standards, and localized LQ
 
 ### Directory Overview
 
-- **`english/`** — Clean Nintendo Switch English source tables (`dialog.tsv`, `strings.tsv`, 229 rows).
-- **`all-vo/`** — Capybara Games multi-language master spreadsheets (`dialog.tsv`, `strings.tsv`) including internal `FIGS Notes` and `Craig's Notes` / developer comments.
 - **`spanish/` & `portuguese/`** — Actively maintained community localizations with full 236-row multi-platform `strings.tsv` compatibility and dedicated style guides.
-- **`../fonts/`** — Custom bitmap font modifications required for uppercase/lowercase accented glyphs and Cyrillic support (*see [`data/fonts/readme.md`](../fonts/readme.md)*).
+- **`../fonts/`** — Font-patching script (`patch.py`), XML glyph-coordinate remappings (`patched/`), and open-source Cyrillic bitmap fonts (`cyrillic/`) (*see [`data/fonts/readme.md`](../fonts/readme.md)*).
+
+> **Inspecting Base Game Files:** Original game files are not included in this repository. To inspect the base `locales/dialog.tsv`, `locales/strings.tsv`, or `fonts/*` files from your own copy of the game, locate `sworcery.dat` in your installation and unpack it with `python3 -m tools unpack` (*see [`tools/README.md`](../../tools/README.md#desktop-sworcerydat-locations) for exact `sworcery.dat` locations across Windows, macOS, and Linux*).
 
 ### Target Audience
 - Translators, localization teams, and QA testers working on any language
@@ -123,7 +123,7 @@ This table defines the baseline personality and speaking style for each characte
 
 ## Technical, UI & Engine Constraints (LQA Reference & Post-Mortem)
 
-This section serves as an empirical **LQA post-mortem and technical changelog** applicable to all languages. It documents strictly technical engine constraints—UI layout collisions, font atlas glyph registration, binary schema compatibility, TSV escaping, and cross-platform input behavior—backed by live in-engine testing across Nintendo Switch, PC (Steam), and iOS, alongside official internal developer notes from Capybara Games (`FIGS Notes` / `Craig's Notes` in `all-vo/strings.tsv` and `all-vo/dialog.tsv`).
+This section serves as an empirical **LQA post-mortem and technical changelog** applicable to all languages. It documents strictly technical engine constraints—UI layout collisions, font atlas glyph registration, binary schema compatibility, TSV escaping, and cross-platform input behavior—backed by live in-engine testing across Nintendo Switch, PC (Steam), and iOS.
 
 ### 1. `HOLD_SHIELD_TO_HEAL` (`strings.tsv` Line 127) — Deliberate Omission of `"Shield"`
 - **Source (`en`):** `HOLD SHIELD TO HEAL` (19 characters)
@@ -134,14 +134,14 @@ This section serves as an empirical **LQA post-mortem and technical changelog** 
 
 ### 2. `QUIT` (`Line 99`), `SETTINGS` (`Line 133`), `GO_HOME` (`Line 29`) & `EXIT` (`Line 113`) — Slide-Out Tabs vs. Menu Hierarchy
 - **`QUIT` (`strings.tsv` Line 99):**
-  - **Source (`en`):** `QUIT?` (5 characters) | **Hard Limit:** `Max characters: 5` (explicitly set by Capybara Games in `all-vo/strings.tsv`, Row 99).
+  - **Source (`en`):** `QUIT?` (5 characters) | **Hard Limit:** `Max characters: 5`.
   - **In-game sprite overlap:** Renders inside a narrow grey slide-out tab on the far-left edge terminated with an embedded circular button icon (`⊗`). Exceeding 5 characters (for instance, adding inverted punctuation to reach 7 characters) crashes directly through the circular icon.
 - **`SETTINGS` (`strings.tsv` Line 133):**
   - **Source (`en`):** `SETTINGS` (8 characters)
   - **In-game sprite overlap:** On the title screen, `SETTINGS` renders inside a fixed-width grey slide-out pill on the left edge with an embedded sliders icon (`[≡]`) on its right end, sized for an ~8-character word. Long translations (~13 characters) crash straight through the sliders icon and spill onto the background—a bug that actually shipped in the official European `ES_FIGS` and `DE_FIGS` releases. Target **≤ 8 characters**.
 - **`GO_HOME` (`strings.tsv` Line 29):**
   - **Source (`en`):** `GO HOME?` (8 characters) | **Limit:** `8`
-  - **Developer Note:** In `all-vo/strings.tsv` (Row 29), developer Matt Repetski (`MR`) explicitly noted: *"IT: What's the context/function of this string? MR - I think it's actually not being called, but in case we need it a literal translation would likely be fine."* `GO_HOME` is an **unreferenced prototype string** that never renders in the active in-game slide-out tab.
+  - **Engine Behavior:** `GO_HOME` is an **unreferenced prototype string** that never renders in the active in-game slide-out tab; a concise literal translation (`≤ 8` chars) is sufficient.
 - **Differentiating `QUIT` (Line 99) vs. `EXIT` (Line 113):**
   - `QUIT` (`Line 99`) operates inside the in-game gameplay pause tab.
   - `EXIT` (`Line 113`, `Max characters: 4`) operates exclusively in the desktop PC display/graphics options screen (alongside `RESOLUTION`, `RESET`, `APPLY`, `BACK`).
@@ -158,16 +158,16 @@ This section serves as an empirical **LQA post-mortem and technical changelog** 
 
 ### 4. `DIGIT_STRING` (Line 126) & `SPANISH_SPECIAL` (Line 167) — Bitmap Font Glyph Registration
 - **`DIGIT_STRING` (`strings.tsv` Line 126):**
-  - **Source (`strings.en.tsv`):** `123456789` → **Required localized value:** `0123456789`
-  - **Developer Evidence:** `strings.en.tsv` shows `123456789` only because spreadsheet auto-formatting stripped the leading `0` when the English column was exported from Excel. Capybara Games' official localization sheet (`FIGS Notes`, row 126) explicitly instructs localizers: *"This string used to automatically delete 0s at the beginning of the string because of formatting, so they must be re-added manually."* Removing `0` breaks character-set registration for the digit `0`.
+  - **Base value:** `123456789` → **Required localized value:** `0123456789`
+  - **Technical Evidence:** Spreadsheet auto-formatting stripped the leading `0` in the Switch export; omitting `0` breaks character-set registration for the digit `0`, so `0` must be included explicitly.
 - **`SPANISH_SPECIAL` / `*_SPECIAL` (`strings.tsv` Line 167):**
-  - **Source (`strings.en.tsv`):** `Á É Í Ó Ú Ñ Ü ¿ ¡ º ª « » ‹ › €` *(uppercase vowels/`Ñ`/`Ü` only)*
-  - **Technical Evidence:** Just like `DIGIT_STRING`, the `*_SPECIAL` rows declare special glyphs for bitmap font atlas/table registration. Because the official Switch source omitted lowercase accented vowels and language-specific diacritics (such as Portuguese `â ã à ç ê ô õ`), localizations **must expand Row 167** to include every uppercase and lowercase special glyph required by the target language. Do not revert Row 167 to the truncated uppercase-only source string. See also [`data/fonts/readme.md`](../fonts/readme.md) for custom Conduit ITC uppercase glyph remapping.
+  - **Base value:** `Á É Í Ó Ú Ñ Ü ¿ ¡ º ª « » ‹ › €` *(uppercase vowels/`Ñ`/`Ü` only)*
+  - **Technical Evidence:** Just like `DIGIT_STRING`, the `*_SPECIAL` rows declare special glyphs for font atlas/table registration. Because the Switch release omitted lowercase accented vowels and language-specific diacritics (such as Portuguese `â ã à ç ê ô õ`), localizations **must expand Row 167** to include every uppercase and lowercase special glyph required by the target language. Do not revert Row 167 to the truncated uppercase-only string. See also [`data/fonts/readme.md`](../fonts/readme.md) for custom Conduit ITC uppercase glyph remapping.
 
-### 5. Multi-Platform `strings.tsv` Superset (236 Lines vs. 229 Lines in Switch `strings.en.tsv`) — Binary Schema & Key-Index Compatibility
-- **Structure:** Switch `strings.en.tsv` contains **229 lines**, whereas unified multi-platform builds require **236 lines**.
+### 5. Multi-Platform `strings.tsv` Superset (236 Lines vs. 229 Lines on Switch) — Binary Schema & Key-Index Compatibility
+- **Structure:** Switch `strings.tsv` contains **229 lines**, whereas unified multi-platform builds require **236 lines**.
 - **Technical Evidence:**
-  - Lines 1–229 match Nintendo Switch `strings.en.tsv` 1-to-1 by key and row number.
+  - Lines 1–229 match the Nintendo Switch build 1-to-1 by key and row number.
   - Lines 230–236 are **7 legacy iOS and PC/Steam keys** stripped when Twitter integration and desktop exit dialogs were removed on Switch.
   - **Binary Schema Compatibility:** Retaining the full 236-key superset preserves lookup-table index compatibility across Nintendo Switch, PC (Steam), and legacy iOS/mobile binaries, allowing one unified `.tsv` per language to serve as a drop-in patch without missing-key runtime exceptions.
   - *(Empirical verification)*: Testing on vintage hardware (an iPod Touch running iOS 4 with the original 2011 Twitter-enabled build) confirmed that the mobile executable crashes immediately if any of these 7 keys are missing from `strings.tsv`.
@@ -186,8 +186,8 @@ This section serves as an empirical **LQA post-mortem and technical changelog** 
 ### 6. `ARCHETYPE_TREEHINT` (`dialog.tsv` Line 230) — Cross-Platform Camera Mechanics (Mobile Touch vs. Desktop Edge-Hover & Keys)
 - **Source Text Evolution:**
   - **Original iOS (2011):** `Once you have begun to sing a song of sworcery you can ever-so-gently touch & swipe on the sworcery aura to look around.`
-  - **PC / Steam (`dialog.en.tsv` Line 230, tagged `Old PC Version`):** `Once you have begun to sing a song of sworcery you can ever-so-gently touch the edge of the screen to look around (or use the arrow keys).`
-  - **Nintendo Switch (`ARCHETYPE_TREEHINT_NINSWITCH`, Line 233):** `Once you have begun a song of sworcery you may want to look around and take in your surroundings.` *(Developer note by Matt Repetski: "Switch will need its own most likely. Should cover moving camera with cursor, arrows/d-pad and also touch and drag...")*
+  - **PC / Steam (`dialog.tsv` Line 230):** `Once you have begun to sing a song of sworcery you can ever-so-gently touch the edge of the screen to look around (or use the arrow keys).`
+  - **Nintendo Switch (`ARCHETYPE_TREEHINT_NINSWITCH`, Line 233):** `Once you have begun a song of sworcery you may want to look around and take in your surroundings.`
 - **Technical & Design Evidence:**
   1. **Unified Multi-Platform Deployment:** The exact same `dialog.tsv` table is compiled into both PC (Steam) and mobile (iOS & iPadOS) distributions.
   2. **Total Breakdown of PC Instructions on Mobile (iOS / iPadOS):** On iOS/iPadOS, even when an external mouse, trackpad, or physical keyboard is paired to an iPad, the mobile engine's touch-input layer **does not process edge-of-screen cursor hovering or arrow keys for camera panning**. Dragging the sworcery aura (*touch & swipe*) is the **sole functional method** on touch devices. Translating the Steam string literally completely misleads mobile players.
@@ -196,7 +196,7 @@ This section serves as an empirical **LQA post-mortem and technical changelog** 
 
 ### 7. `ARCHETYPE_GROTTOPARADOX` (`dialog.tsv` Line 494) — Unreferenced Dead Code Row Parity
 - **Source (`en`):** `Once the moods of the moon have been altered in The Moon Grotto the`
-- **Developer Evidence:** Truncated mid-sentence in the original English script. In `all-vo/dialog.tsv` (`FIGS Notes`, row 494), developer Matt Repetski confirmed: *"This is not actually being called, ignore it."* Retain a placeholder/parity line at Row 494 solely to preserve exact row parity across `dialog.tsv`.
+- **Technical Evidence:** Truncated mid-sentence and never invoked by the game engine. Retain a placeholder/parity line at Row 494 solely to preserve exact row parity across `dialog.tsv`.
 
 ### 8. Bitmap Font Glyph Limits & TSV Parser Escaping (`'...'` vs. `«...»` / `“...”`)
 - **Rule:** Always use **single straight ASCII quotes (`'...'`)** for internal quotes, nicknames, UI prompts, and cited words inside dialogue.
@@ -206,7 +206,7 @@ This section serves as an empirical **LQA post-mortem and technical changelog** 
 
 ### 9. Proportional Font Wrapping Heuristic (~140 chars), `S:S&SEP` Acronym & LIFO Dialogue Stack
 - **Proportional Bitmap Font Wrapping (~140 chars heuristic):** Because `conduit_itc_2x.fnt` and `arial_narrow.fnt` are **proportional bitmap fonts** (not monospaced), actual line breaks in the 3-line tweet box depend on cumulative pixel width rather than raw character count—a 136-character string rich in wide uppercase glyphs (`M`, `W`, `G`) can wrap onto a 4th line earlier than a 142-character string rich in narrow glyphs (`i`, `l`, spaces). Treat **~140 characters total** (~42–46 per row) as an empirical safe heuristic and always verify visually in-game.
-- **Unified `S:S&SEP` Acronym:** While `dialog.en.tsv` inconsistently mixes `S:S&SEP` and `S:S&S EP`, standardize on the compact form **`S:S&SEP`** across all UI and dialogue boxes to save horizontal pixel width and ensure consistency.
+- **Unified `S:S&SEP` Acronym:** While the base script inconsistently mixes `S:S&SEP` and `S:S&S EP`, standardize on the compact form **`S:S&SEP`** across all UI and dialogue boxes to save horizontal pixel width and ensure consistency.
 - **LIFO (Bottom-to-Top) Dialogue Stack:** Several multi-line blocks (`ARCHETYPE_FOUNDATION` `D056–D067`, `GCLUE_*`, `ARCHETYPE_*TRIGONCOLLECTED` `D486–D488`) are pushed onto an engine stack and displayed **from bottom to top** (e.g., `D066 → D065 → D064 → D063 → D062`). Always verify pronoun antecedents and logical flow in actual in-game reading order rather than top-to-bottom TSV row order.
 - **iOS Missing Credit Logos Filter:** Keep `Logos/DolbyDigital` and `Logos/DigitalSurround` rows intact in `data/locales/*/dialog.tsv` (desktop builds require them); the iOS build pipeline filters them automatically during packaging (*see [`tools/README.md`](../../tools/README.md#ios--ipados-notes)*).
 
@@ -222,7 +222,7 @@ These are notable peculiarities in the original English script—not engine bugs
 - **Recommendation:** Translating `"first person / second person"` literally breaks the meta-joke for observant readers. Contrasting **singular vs. plural** (the solution used by the official 8-4 Japanese localization, as well as our Spanish and Portuguese localizations) restores the intended fourth-wall joke.
 
 ### 2. Direct-Speech Quotation Lore (`dialog.tsv`)
-- In the English original, living characters (`Logfella`, `Samae`) do **not** display rendered quotation marks (`D531` in `dialog.en.tsv` has only outer CSV field quotes due to an internal comma). Literal quotes in English appear only on carved signs (`D004–D005`) and selected Archetype transmissions (`D068–D071`, `D081–D086`).
+- In the English original, living characters (`Logfella`, `Samae`) do **not** display rendered quotation marks (`D531` has only outer CSV field quotes due to an internal comma). Literal quotes in English appear only on carved signs (`D004–D005`) and selected Archetype transmissions (`D068–D071`, `D081–D086`).
 - Within the game's lore (`D067`, `D069`) and credits (`D594–D596`), only The Scythian, Logfella, and The Archetype have vocal performances; ghosts project silent telepathic *"linguistic thought-transmissions"* intercepted via The Megatome.
 - Localizations may optionally add literal double quotation marks (`"""..."""`) around ghost direct speech (`D145–D189`, excluding third-person narration `D176–D177`) and Samae's dream (`D531`) as a stylistic explicitation to visually separate first-person ghost speech from The Scythian's surrounding plural narration. Doing so has zero effect on engine behavior.
 

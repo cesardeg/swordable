@@ -85,10 +85,11 @@ def package_release_assets(
 
     - Windows: packages `target/release/sworcery-patcher.exe` as `Sworcery-<LOCALE>.exe` inside
       `<base>-Windows-<arch>.zip`.
-    - Linux: copies `*.AppImage` to `<base>-Linux-x86_64.AppImage` (executable) and, when
-      `include_manual` is enabled (default on Linux), also creates `<base>-Manual.zip`.
+    - Linux: copies `*.AppImage` to `<base>-Linux-x86_64.AppImage` (executable).
     - macOS: packages `bundle/macos/*.app` into `<base>-macOS-<arch>.zip` (via `ditto` on macOS)
       and copies any `*.dmg` to `<base>-macOS-<arch>.dmg`.
+    - Optional (`include_manual=True`): packages `<base>-Manual.zip` if a local `build/desktop`
+      output exists (disabled by default so public releases never redistribute `sworcery.dat`).
     """
     locale = get_locale(locale_code)
     resolved_os: TargetOS = target_os or detect_target_os()
@@ -145,7 +146,7 @@ def package_release_assets(
     else:
         raise ValidationError(f"Unsupported target OS: {resolved_os!r}")
 
-    should_build_manual = (resolved_os == "linux") if include_manual is None else include_manual
+    should_build_manual = bool(include_manual)
     if should_build_manual:
         dat_dir = build_dir / "desktop" / locale.code
         manual_zip = package_manual_zip(

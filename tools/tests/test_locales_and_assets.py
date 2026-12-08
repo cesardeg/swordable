@@ -126,12 +126,33 @@ class LocalesAndAssetsTests(unittest.TestCase):
                     data_root=data_root,
                 )
 
-    def test_resolve_mobile_font_sources_overlays_locale_fonts_on_originals(self) -> None:
-        es_map = resolve_mobile_font_sources(get_locale("es"))
+    def test_resolve_mobile_font_sources_overlays_locale_fonts_on_optional_originals(self) -> None:
         self.assertEqual(len(ALL_MOBILE_FONT_FILES), 24)
-        self.assertEqual(len(es_map), 24)
-        self.assertEqual(es_map["conduit_itc_4x.fnt"].parent.name, "patched")
-        self.assertEqual(es_map["arial_narrow_4x_0.png"].parent.name, "original")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            data_root = Path(tmp) / "data"
+            patched_dir = data_root / "fonts" / "patched"
+            patched_dir.mkdir(parents=True)
+            for fname in ("conduit_itc.fnt", "conduit_itc_2x.fnt", "conduit_itc_4x.fnt"):
+                (patched_dir / fname).write_text("<font/>", encoding="utf-8")
+
+            # 1. Clean clone / CI (no unpacked `fonts/original` directory): returns only locale's 3 fonts
+            clean_map = resolve_mobile_font_sources(get_locale("es"), data_root=data_root)
+            self.assertEqual(
+                sorted(clean_map.keys()),
+                ["conduit_itc.fnt", "conduit_itc_2x.fnt", "conduit_itc_4x.fnt"],
+            )
+
+            # 2. Local workspace with unpacked `fonts/original`: overlays `patched` atop all 24 originals
+            orig_dir = data_root / "fonts" / "original"
+            orig_dir.mkdir(parents=True)
+            for fname in ALL_MOBILE_FONT_FILES:
+                (orig_dir / fname).write_bytes(b"ORIG")
+
+            full_map = resolve_mobile_font_sources(get_locale("es"), data_root=data_root)
+            self.assertEqual(len(full_map), 24)
+            self.assertEqual(full_map["conduit_itc_4x.fnt"].parent.name, "patched")
+            self.assertEqual(full_map["arial_narrow_4x_0.png"].parent.name, "original")
 
 
 if __name__ == "__main__":

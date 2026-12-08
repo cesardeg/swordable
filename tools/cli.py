@@ -12,7 +12,7 @@ from typing import Optional, Sequence
 
 from .archive import SevenZipArchive
 from .catalog import write_catalog
-from .desktop import build_desktop
+from .desktop import build_desktop, build_patch_bundle
 from .exceptions import SworceryToolError
 from .ios import build_ios, patch_info_plist
 from .ios_scp import deploy_ios_sftp
@@ -74,6 +74,38 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=None,
         help="Optional .zip path to bundle sworcery.dat, sworcery.dat.cat, and a localized instructions .txt.",
+    )
+
+    # 1b. patch-bundle
+    p_bundle = subparsers.add_parser(
+        "patch-bundle",
+        help="Build standalone pre-encrypted sworcery.patch.zip (no original game assets included).",
+    )
+    p_bundle.add_argument(
+        "-l",
+        "--locale",
+        default=DEFAULT_LOCALE,
+        choices=locale_choices,
+        help=f"Target locale (default: {DEFAULT_LOCALE}).",
+    )
+    p_bundle.add_argument(
+        "-p",
+        "--password",
+        default=None,
+        help="Archive password (defaults to SWORCERY_PASSWORD env var).",
+    )
+    p_bundle.add_argument(
+        "-o",
+        "--output-dir",
+        type=Path,
+        default=None,
+        help="Custom output directory (defaults to build/patch-bundle/<locale>/).",
+    )
+    p_bundle.add_argument(
+        "--copy-to",
+        type=Path,
+        default=None,
+        help="Optional directory to also copy sworcery.patch.zip into (e.g. patcher/src-tauri/assets).",
     )
 
     # 2. ios
@@ -239,8 +271,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_pkg.add_argument(
         "--include-manual",
         action=argparse.BooleanOptionalAction,
-        default=None,
-        help="Include or omit the OS-agnostic -Manual.zip pack (default: enabled on Linux).",
+        default=False,
+        help="Include or omit an optional -Manual.zip pack from build/desktop (default: disabled).",
     )
 
     # 11. checksums
@@ -297,6 +329,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 output_dir=args.output_dir,
                 copy_to=args.copy_to,
                 manual_zip=args.manual_zip,
+            )
+        elif args.command == "patch-bundle":
+            build_patch_bundle(
+                args.locale,
+                password=args.password,
+                output_dir=args.output_dir,
+                copy_to=args.copy_to,
             )
         elif args.command == "ios":
             build_ios(args.ipa_path, args.locale, output_dir=args.output_dir)

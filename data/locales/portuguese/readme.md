@@ -424,11 +424,11 @@ The Portuguese localization is written in **Brazilian Portuguese (`pt-BR`)**, wh
 | `S177` (`POINTCLICK_CURSORSENS_NINSWITCH`) | `POINT & CLICK CURSOR SENSITIVITY` | `SENSIBILIDADE: APONTAR E CLICAR` | **31 chars.** Structured colon prefix prevents overflow into the Switch sensitivity slider widget. |
 
 ### 2. Bitmap Font Glyph Registration (`strings.tsv`)
-- **`DIGIT_STRING` (`S126`):** `0123456789` (retains leading `0` stripped in `strings.en.tsv`).
+- **`DIGIT_STRING` (`S126`):** `0123456789` (retains leading `0` stripped in Switch spreadsheet export).
 - **`SPANISH_SPECIAL` (`S167`):** `Á á Â â Ã ã À à Ç ç É é Ê ê Í í Ó ó Ô ô Õ õ Ú ú Ñ ñ Ü ü ¿ ¡ º ª « » ‹ › €` (expands the Switch source to register every Portuguese uppercase/lowercase diacritic and cedilla glyph: `â ã à ç ê ô õ`; do not revert).
 
 ### 3. Multi-Platform `strings.tsv` Superset (Rows 230–236)
-`portuguese/strings.tsv` retains **236 lines** (vs. 229 in Switch `strings.en.tsv`) to preserve binary schema & key-index compatibility across Switch, PC/Steam, and legacy iOS builds (*see [Global Guide](../readme.md#5-multi-platform-stringstsv-superset-236-lines-vs-229-lines-in-switch-stringsentsv--binary-schema--key-index-compatibility)*):
+`portuguese/strings.tsv` retains **236 lines** (vs. 229 on Switch) to preserve binary schema & key-index compatibility across Switch, PC/Steam, and legacy iOS builds (*see [Global Guide](../readme.md#5-multi-platform-stringstsv-superset-236-lines-vs-229-lines-on-switch--binary-schema--key-index-compatibility)*):
 
 | Row | Key / ID | Official Capybara Games English Source | Portuguese (`pt-BR`) | Context & Platform |
 |:---:|---|---|---|---|

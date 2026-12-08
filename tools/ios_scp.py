@@ -23,9 +23,9 @@ def resolve_mobile_font_sources(
 ) -> dict[str, Path]:
     """Builds the complete `{target_filename: local_source_path}` map for live iOS deployment.
 
-    Starts with vanilla `data/fonts/original/*` so switching from a full-atlas locale (like `ru`)
-    back to a partial-font locale (like `es` or `pt`) cleanly restores untouched font sheets,
-    then overlays the locale's configured `mobile` font files.
+    If vanilla fonts have been unpacked locally into `data/fonts/original/`, includes them first
+    so switching from a full-atlas locale (like `ru`) back to a partial-font locale (like `es` or
+    `pt`) restores untouched font sheets, then overlays the locale's configured `mobile` fonts.
     """
     fonts_root = data_root / "fonts"
     mapping: dict[str, Path] = {}

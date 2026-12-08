@@ -41,7 +41,7 @@ class ReleasePackagingTests(unittest.TestCase):
                 self.assertEqual(zf.namelist(), ["Sworcery-ES.exe"])
                 self.assertEqual(zf.read("Sworcery-ES.exe"), b"MZ_FAKE_EXE")
 
-    def test_packages_linux_appimage_and_manual_zip(self) -> None:
+    def test_packages_linux_appimage_without_manual_zip_by_default_and_supports_opt_in(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             patcher_dir = root / "patcher"
@@ -49,33 +49,48 @@ class ReleasePackagingTests(unittest.TestCase):
             appimage_dir.mkdir(parents=True)
             (appimage_dir / "Sworcery_0.1.0_amd64.AppImage").write_bytes(b"ELF_APPIMAGE")
 
+            out_default = root / "final-default"
+            default_assets = package_release_assets(
+                "pt",
+                out_default,
+                tag="v1.2.0",
+                target_os="linux",
+                arch="x86_64",
+                patcher_dir=patcher_dir,
+            )
+            self.assertEqual(
+                [p.name for p in default_assets],
+                ["Sworcery-PT-v1.2.0-Linux-x86_64.AppImage"],
+            )
+            if os.name == "posix":
+                self.assertTrue(default_assets[0].stat().st_mode & stat.S_IXUSR)
+
+            # Explicit opt-in (`include_manual=True`) still works for local developer builds
             build_dir = root / "build"
             dat_dir = build_dir / "desktop/pt"
             dat_dir.mkdir(parents=True)
             (dat_dir / "sworcery.dat").write_bytes(b"DAT")
             (dat_dir / "sworcery.dat.cat").write_bytes(b"CAT")
 
-            out_dir = root / "final-assets"
-            assets = package_release_assets(
+            out_manual = root / "final-manual"
+            opt_in_assets = package_release_assets(
                 "pt",
-                out_dir,
+                out_manual,
                 tag="v1.2.0",
                 target_os="linux",
                 arch="x86_64",
                 patcher_dir=patcher_dir,
                 build_dir=build_dir,
+                include_manual=True,
             )
-
             self.assertEqual(
-                [p.name for p in assets],
+                [p.name for p in opt_in_assets],
                 [
                     "Sworcery-PT-v1.2.0-Linux-x86_64.AppImage",
                     "Sworcery-PT-v1.2.0-Manual.zip",
                 ],
             )
-            if os.name == "posix":
-                self.assertTrue(assets[0].stat().st_mode & stat.S_IXUSR)
-            with zipfile.ZipFile(assets[1], "r") as zf:
+            with zipfile.ZipFile(opt_in_assets[1], "r") as zf:
                 self.assertEqual(
                     sorted(zf.namelist()),
                     ["LEIA-ME.txt", "sworcery.dat", "sworcery.dat.cat"],

@@ -150,6 +150,15 @@ class DesktopBuildResult:
     manual_zip_path: Optional[Path] = None
 
 
+@dataclass(frozen=True)
+class PatchBundleResult:
+    """Output paths and metadata produced by `build_patch_bundle`."""
+
+    locale_code: str
+    bundle_path: Path
+    staged_files: tuple[str, ...]
+
+
 def package_manual_zip(
     dat_path: Path,
     cat_path: Path,
@@ -262,4 +271,76 @@ def build_desktop(
         cat_path=final_cat,
         updated_files=tuple(rel_files),
         manual_zip_path=created_zip,
+    )
+
+
+def build_patch_bundle(
+    locale_code: str = "es",
+    *,
+    password: Optional[str] = None,
+    output_dir: Optional[Path] = None,
+    copy_to: Optional[Path] = None,
+    data_root: Path = DATA_DIR,
+    seven_zip_binary: Optional[str] = None,
+) -> PatchBundleResult:
+    """Builds a standalone pre-encrypted `sworcery.patch.zip` containing only localized entries.
+
+    Unlike `build_desktop`, this does not require or redistribute `sworcery.dat`: it encrypts only
+    the staged translation TSVs and font descriptors with `ZipCrypto` so the Rust patcher can
+    splice them directly into a user's installed `sworcery.dat` without embedding `SWORCERY_PASSWORD`
+    or original game assets.
+    """
+    locale = get_locale(locale_code)
+    archive = SevenZipArchive(binary=seven_zip_binary)
+    dest_dir = (
+        output_dir.resolve()
+        if output_dir is not None
+        else (BUILD_DIR / "patch-bundle" / locale.code).resolve()
+    )
+
+    logger.info(
+        "Building pre-encrypted patch bundle for '%s' (%s)...",
+        locale.code,
+        locale.display_name,
+    )
+
+    with tempfile.TemporaryDirectory(prefix=f"sworcery-bundle-{locale.code}-") as tmp:
+        work_dir = Path(tmp)
+        staging_dir = work_dir / "staging"
+        staging_dir.mkdir(parents=True, exist_ok=True)
+
+        rel_files = stage_localization_assets(
+            staging_dir,
+            locale,
+            "desktop",
+            data_root=data_root,
+        )
+
+        work_bundle = work_dir / "sworcery.patch.zip"
+        archive.create_from_directory(staging_dir, work_bundle, password=password)
+
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        final_bundle = dest_dir / "sworcery.patch.zip"
+        shutil.copy2(work_bundle, final_bundle)
+
+    if copy_to is not None:
+        target_copy = copy_to.resolve()
+        target_copy.mkdir(parents=True, exist_ok=True)
+        for legacy_name in ("sworcery.dat", "sworcery.dat.cat"):
+            legacy_file = target_copy / legacy_name
+            if legacy_file.is_file():
+                legacy_file.unlink()
+        shutil.copy2(final_bundle, target_copy / "sworcery.patch.zip")
+        logger.info("Copied sworcery.patch.zip to %s", target_copy)
+
+    logger.info(
+        "Patch bundle completed for '%s': %s (%d bytes)",
+        locale.code,
+        final_bundle,
+        final_bundle.stat().st_size,
+    )
+    return PatchBundleResult(
+        locale_code=locale.code,
+        bundle_path=final_bundle,
+        staged_files=tuple(rel_files),
     )

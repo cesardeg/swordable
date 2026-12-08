@@ -417,11 +417,11 @@ The Spanish localization is anchored in **Neutral Latin American Spanish (`es-41
 | `S177` (`POINTCLICK_CURSORSENS_NINSWITCH`) | `POINT & CLICK CURSOR SENSITIVITY` | `SENSIBILIDAD: APUNTAR Y HACER CLIC` | **34 chars.** Structured colon prefix avoids the 45-char overflow of `SENSIBILIDAD DEL CURSOR DE APUNTAR Y HACER CLIC`. |
 
 ### 2. Bitmap Font Glyph Registration (`strings.tsv`)
-- **`DIGIT_STRING` (`S126`):** `0123456789` (retains leading `0` stripped in `strings.en.tsv`).
+- **`DIGIT_STRING` (`S126`):** `0123456789` (retains leading `0` stripped in Switch spreadsheet export).
 - **`SPANISH_SPECIAL` (`S167`):** `Á á É é Í í Ó ó Ú ú Ñ ñ Ü ü ¿ ¡ º ª « » ‹ › €` (expands the uppercase-only Switch source to include lowercase Spanish accented vowels, `ñ`, and `ü`; do not revert).
 
 ### 3. Multi-Platform `strings.tsv` Superset (Rows 230–236)
-`spanish/strings.tsv` retains **236 lines** (vs. 229 in Switch `strings.en.tsv`) to preserve binary schema & key-index compatibility across Switch, PC/Steam, and legacy iOS builds (*see [Global Guide](../readme.md#5-multi-platform-stringstsv-superset-236-lines-vs-229-lines-in-switch-stringsentsv--binary-schema--key-index-compatibility)*):
+`spanish/strings.tsv` retains **236 lines** (vs. 229 on Switch) to preserve binary schema & key-index compatibility across Switch, PC/Steam, and legacy iOS builds (*see [Global Guide](../readme.md#5-multi-platform-stringstsv-superset-236-lines-vs-229-lines-on-switch--binary-schema--key-index-compatibility)*):
 
 | Row | Key / ID | Official Capybara Games English Source | Spanish (`es-419`) | Context & Platform |
 |:---:|---|---|---|---|

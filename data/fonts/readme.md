@@ -10,13 +10,13 @@ In the game, when using the "Conduit ITC" font, the text is transformed into upp
 
 ### Implemented Solution
 
-To solve this issue, the following approach was taken:
+To solve this issue without distributing original bitmap textures (`*_0.png`), the following approach is used:
 
-1. Special characters present in the game that required proper rendering were identified.
+1. Extract the base XML `.fnt` descriptors locally from your own copy of `sworcery.dat` (`python3 -m tools unpack /path/to/sworcery.dat -o build/unpacked`; see [`tools/README.md`](../../tools/README.md#desktop-sworcerydat-locations) for installation paths).
 
-2. The lowercase special characters were replaced with their corresponding uppercase versions in the font files (conduit_itc.fnt, conduit_itc_2x.fnt, conduit_itc_4x.fnt).
+2. Run [`patch.py`](patch.py) against `conduit_itc.fnt`, `conduit_itc_2x.fnt`, and `conduit_itc_4x.fnt` to produce [`patched/`](patched/), remapping lowercase special characters to their corresponding uppercase glyph coordinates.
 
-3. Relevant attributes of the characters in the XML font files were modified. The attributes that were updated include: "x", "y", "width", "height", "xoffset", "yoffset", "xadvance", "page", and "chnl".
+3. Relevant attributes of the characters in the XML font files are updated (`x`, `y`, `width`, `height`, `xoffset`, `yoffset`, `xadvance`, `page`, and `chnl`), while [`cyrillic/`](cyrillic/) provides standalone open-source Cyrillic bitmap atlases (**Sofia Sans** & **Liberation Sans Narrow**, SIL OFL 1.1).
 
 ![Fixed special characters](proof/after.PNG)
 

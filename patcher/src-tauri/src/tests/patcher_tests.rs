@@ -3,10 +3,11 @@ use std::io::{self, ErrorKind};
 use std::path::Path;
 
 use crate::patcher::{
-    backup_path_for, check_patch_status_at, format_io_error, install_patch_from_bytes,
-    install_patch_from_dir, remove_patch_at,
+    backup_path_for, check_patch_status_at, format_io_error, install_patch_from_bundle,
+    remove_patch_at,
 };
-use crate::tests::support::TempDir;
+use crate::pkzip_merge::build_catalog_bytes;
+use crate::tests::support::{build_synthetic_pkzip, TempDir};
 
 #[test]
 fn computes_expected_backup_filenames() {
@@ -25,43 +26,52 @@ fn full_install_status_and_remove_lifecycle() {
     let tmp = TempDir::new("lifecycle");
     let game_root = tmp.path().join("Superbrothers Sword & Sworcery EP");
     let res_dir = game_root.join("res");
-    let assets_dir = tmp.path().join("assets");
     fs::create_dir_all(&res_dir).unwrap();
-    fs::create_dir_all(&assets_dir).unwrap();
 
-    fs::write(res_dir.join("sworcery.dat"), b"vanilla_dat").unwrap();
-    fs::write(res_dir.join("sworcery.dat.cat"), b"vanilla_cat").unwrap();
-    fs::write(assets_dir.join("sworcery.dat"), b"spanish_dat").unwrap();
-    fs::write(assets_dir.join("sworcery.dat.cat"), b"spanish_cat").unwrap();
+    let vanilla_dat = build_synthetic_pkzip(&[
+        ("music/theme.ogg", b"VANILLA_MUSIC", 0x1010_1010),
+        ("locales/dialog.tsv", b"VANILLA_ENGLISH_DIALOG", 0x2020_2020),
+    ]);
+    let vanilla_cat = build_catalog_bytes(&vanilla_dat).unwrap();
+    let spanish_bundle = build_synthetic_pkzip(&[(
+        "locales/dialog.tsv",
+        b"SPANISH_PATCHED_DIALOG",
+        0x3030_3030,
+    )]);
+
+    fs::write(res_dir.join("sworcery.dat"), &vanilla_dat).unwrap();
+    fs::write(res_dir.join("sworcery.dat.cat"), &vanilla_cat).unwrap();
 
     // 1. Initially unpatched (even when queried via parent `game_root`)
     assert!(!check_patch_status_at(&game_root).unwrap());
 
     // 2. Install via parent `game_root` — must resolve into `res/`
-    install_patch_from_dir(&game_root, &assets_dir).unwrap();
+    install_patch_from_bundle(&game_root, &spanish_bundle).unwrap();
     assert!(check_patch_status_at(&game_root).unwrap());
     assert!(!game_root.join("sworcery.dat").exists());
-    assert_eq!(fs::read(res_dir.join("sworcery.dat")).unwrap(), b"spanish_dat");
-    assert_eq!(
-        fs::read(res_dir.join("sworcery.dat.cat")).unwrap(),
-        b"spanish_cat"
-    );
-    assert_eq!(
-        fs::read(res_dir.join("sworcery.dat.bak")).unwrap(),
-        b"vanilla_dat"
-    );
+
+    let patched_dat = fs::read(res_dir.join("sworcery.dat")).unwrap();
+    let patched_cat = fs::read(res_dir.join("sworcery.dat.cat")).unwrap();
+    assert!(patched_dat
+        .windows(b"VANILLA_MUSIC".len())
+        .any(|w| w == b"VANILLA_MUSIC"));
+    assert!(patched_dat
+        .windows(b"SPANISH_PATCHED_DIALOG".len())
+        .any(|w| w == b"SPANISH_PATCHED_DIALOG"));
+    assert_eq!(patched_cat, build_catalog_bytes(&patched_dat).unwrap());
+    assert_eq!(fs::read(res_dir.join("sworcery.dat.bak")).unwrap(), vanilla_dat);
     assert_eq!(
         fs::read(res_dir.join("sworcery.dat.cat.bak")).unwrap(),
-        b"vanilla_cat"
+        vanilla_cat
     );
 
     // 3. Remove patch — restores exact vanilla bytes and deletes `.bak` files
     remove_patch_at(&game_root).unwrap();
     assert!(!check_patch_status_at(&game_root).unwrap());
-    assert_eq!(fs::read(res_dir.join("sworcery.dat")).unwrap(), b"vanilla_dat");
+    assert_eq!(fs::read(res_dir.join("sworcery.dat")).unwrap(), vanilla_dat);
     assert_eq!(
         fs::read(res_dir.join("sworcery.dat.cat")).unwrap(),
-        b"vanilla_cat"
+        vanilla_cat
     );
     assert!(!res_dir.join("sworcery.dat.bak").exists());
     assert!(!res_dir.join("sworcery.dat.cat.bak").exists());
@@ -71,63 +81,58 @@ fn full_install_status_and_remove_lifecycle() {
 fn reinstalling_update_preserves_original_vanilla_backup() {
     let tmp = TempDir::new("reinstall");
     let game_dir = tmp.path().join("game");
-    let assets_v1 = tmp.path().join("assets_v1");
-    let assets_v2 = tmp.path().join("assets_v2");
     fs::create_dir_all(&game_dir).unwrap();
-    fs::create_dir_all(&assets_v1).unwrap();
-    fs::create_dir_all(&assets_v2).unwrap();
 
-    fs::write(game_dir.join("sworcery.dat"), b"ORIGINAL_VANILLA").unwrap();
-    fs::write(assets_v1.join("sworcery.dat"), b"PATCH_V1").unwrap();
-    fs::write(assets_v2.join("sworcery.dat"), b"PATCH_V2").unwrap();
+    let vanilla_dat = build_synthetic_pkzip(&[
+        ("locales/dialog.tsv", b"ORIGINAL_VANILLA_DIALOG", 0x1111_1111),
+        ("locales/strings.tsv", b"ORIGINAL_VANILLA_STRINGS", 0x2222_2222),
+    ]);
+    let bundle_v1 = build_synthetic_pkzip(&[("locales/dialog.tsv", b"PATCH_V1_DIALOG", 0xAAAA_1111)]);
+    let bundle_v2 = build_synthetic_pkzip(&[("locales/strings.tsv", b"PATCH_V2_STRINGS", 0xBBBB_2222)]);
 
-    install_patch_from_dir(&game_dir, &assets_v1).unwrap();
-    install_patch_from_dir(&game_dir, &assets_v2).unwrap();
+    fs::write(game_dir.join("sworcery.dat"), &vanilla_dat).unwrap();
 
-    // Active file must be v2, while `.bak` MUST still hold ORIGINAL_VANILLA (not v1!)
-    assert_eq!(fs::read(game_dir.join("sworcery.dat")).unwrap(), b"PATCH_V2");
-    assert_eq!(
-        fs::read(game_dir.join("sworcery.dat.bak")).unwrap(),
-        b"ORIGINAL_VANILLA"
-    );
+    install_patch_from_bundle(&game_dir, &bundle_v1).unwrap();
+    install_patch_from_bundle(&game_dir, &bundle_v2).unwrap();
 
-    // Removing after update restores ORIGINAL_VANILLA
+    // v2 merged against clean `.dat.bak`: dialog returns to vanilla while strings has v2,
+    // and `.bak` still holds untouched `vanilla_dat`!
+    let active_dat = fs::read(game_dir.join("sworcery.dat")).unwrap();
+    assert!(active_dat
+        .windows(b"ORIGINAL_VANILLA_DIALOG".len())
+        .any(|w| w == b"ORIGINAL_VANILLA_DIALOG"));
+    assert!(active_dat
+        .windows(b"PATCH_V2_STRINGS".len())
+        .any(|w| w == b"PATCH_V2_STRINGS"));
+    assert_eq!(fs::read(game_dir.join("sworcery.dat.bak")).unwrap(), vanilla_dat);
+
+    // Removing after update restores `vanilla_dat` and keeps regenerated `.cat` valid
     remove_patch_at(&game_dir).unwrap();
+    assert_eq!(fs::read(game_dir.join("sworcery.dat")).unwrap(), vanilla_dat);
     assert_eq!(
-        fs::read(game_dir.join("sworcery.dat")).unwrap(),
-        b"ORIGINAL_VANILLA"
+        fs::read(game_dir.join("sworcery.dat.cat")).unwrap(),
+        build_catalog_bytes(&vanilla_dat).unwrap()
     );
 }
 
 #[test]
-fn works_without_optional_cat_file_and_rejects_missing_required_dat() {
-    let tmp = TempDir::new("optional_files");
-    let game_dir = tmp.path().join("game");
-    let assets_no_cat = tmp.path().join("assets_no_cat");
-    let empty_assets = tmp.path().join("empty_assets");
-    fs::create_dir_all(&game_dir).unwrap();
-    fs::create_dir_all(&assets_no_cat).unwrap();
-    fs::create_dir_all(&empty_assets).unwrap();
+fn rejects_empty_or_corrupt_bundle_without_mutating_game_files() {
+    let tmp = TempDir::new("invalid_bundle");
+    let res_dir = tmp.path().join("game/res");
+    fs::create_dir_all(&res_dir).unwrap();
 
-    fs::write(game_dir.join("sworcery.dat"), b"vanilla").unwrap();
-    fs::write(assets_no_cat.join("sworcery.dat"), b"patched_only_dat").unwrap();
+    let vanilla_dat = build_synthetic_pkzip(&[("locales/dialog.tsv", b"VANILLA", 0x1234_5678)]);
+    fs::write(res_dir.join("sworcery.dat"), &vanilla_dat).unwrap();
 
-    // Missing required `sworcery.dat` in assets must error without creating a `.bak`
-    let err = install_patch_from_dir(&game_dir, &empty_assets).unwrap_err();
-    assert!(err.contains("Missing translation file: sworcery.dat"));
-    assert!(!game_dir.join("sworcery.dat.bak").exists());
-    assert_eq!(fs::read(game_dir.join("sworcery.dat")).unwrap(), b"vanilla");
+    // Empty bundle fails cleanly without touching files
+    let empty_err = install_patch_from_bundle(&tmp.path().join("game"), b"").unwrap_err();
+    assert!(empty_err.contains("Missing translation patch bundle"));
+    assert!(!res_dir.join("sworcery.dat.bak").exists());
 
-    // Missing `src_dir` altogether returns clear error
-    let missing_src = tmp.path().join("does_not_exist");
-    assert!(install_patch_from_dir(&game_dir, &missing_src)
-        .unwrap_err()
-        .contains("Translation source not found"));
-
-    // Installing with only `sworcery.dat` (no `.cat`) succeeds cleanly
-    install_patch_from_dir(&game_dir, &assets_no_cat).unwrap();
-    assert!(check_patch_status_at(&game_dir).unwrap());
-    assert!(!game_dir.join("sworcery.dat.cat").exists());
+    // Malformed ZIP bundle fails in memory before creating any backup
+    assert!(install_patch_from_bundle(&tmp.path().join("game"), b"CORRUPT_DATA").is_err());
+    assert!(!res_dir.join("sworcery.dat.bak").exists());
+    assert_eq!(fs::read(res_dir.join("sworcery.dat")).unwrap(), vanilla_dat);
 }
 
 #[test]
@@ -154,42 +159,9 @@ fn errors_cleanly_on_invalid_folder_or_unpatched_remove() {
 
 #[test]
 fn permission_denied_error_matches_frontend_contract() {
-    // Frontend `main.js` checks `String(err).toLowerCase().includes('permission denied')`
+    // Frontend `classifyPatchOperationError` checks `permission denied` case-insensitively
     let err = io::Error::new(ErrorKind::PermissionDenied, "access denied");
     let msg = format_io_error(err, Path::new("/Applications/Sworcery.app"));
     assert!(msg.to_lowercase().contains("permission denied"));
     assert!(msg.contains("/Applications/Sworcery.app"));
-}
-
-#[test]
-fn installs_directly_from_embedded_bytes_without_external_assets_dir() {
-    let tmp = TempDir::new("embedded_bytes");
-    let res_dir = tmp.path().join("game/res");
-    fs::create_dir_all(&res_dir).unwrap();
-    fs::write(res_dir.join("sworcery.dat"), b"vanilla_bytes").unwrap();
-    fs::write(res_dir.join("sworcery.dat.cat"), b"vanilla_cat").unwrap();
-
-    // Empty dat payload must fail without touching game files
-    assert!(install_patch_from_bytes(&tmp.path().join("game"), b"", None).is_err());
-    assert!(!res_dir.join("sworcery.dat.bak").exists());
-
-    // Valid embedded payload writes files directly and backs up originals
-    install_patch_from_bytes(
-        &tmp.path().join("game"),
-        b"embedded_dat_payload",
-        Some(b"embedded_cat_payload"),
-    )
-    .unwrap();
-    assert_eq!(
-        fs::read(res_dir.join("sworcery.dat")).unwrap(),
-        b"embedded_dat_payload"
-    );
-    assert_eq!(
-        fs::read(res_dir.join("sworcery.dat.cat")).unwrap(),
-        b"embedded_cat_payload"
-    );
-    assert_eq!(
-        fs::read(res_dir.join("sworcery.dat.bak")).unwrap(),
-        b"vanilla_bytes"
-    );
 }

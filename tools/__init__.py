@@ -5,7 +5,13 @@ from __future__ import annotations
 from .archive import SevenZipArchive, find_7zip_binary
 from .assets import stage_localization_assets
 from .catalog import CatalogEntry, build_catalog_bytes, parse_catalog, write_catalog
-from .desktop import DesktopBuildResult, build_desktop, package_manual_zip
+from .desktop import (
+    DesktopBuildResult,
+    PatchBundleResult,
+    build_desktop,
+    build_patch_bundle,
+    package_manual_zip,
+)
 from .exceptions import (
     ArchiveError,
     MissingDependencyError,
@@ -39,6 +45,7 @@ __all__ = [
     "LATIN_PATCHED_FONTS",
     "LocaleSpec",
     "MissingDependencyError",
+    "PatchBundleResult",
     "SUPPORTED_LOCALES",
     "SevenZipArchive",
     "SworceryToolError",
@@ -46,6 +53,7 @@ __all__ = [
     "build_catalog_bytes",
     "build_desktop",
     "build_ios",
+    "build_patch_bundle",
     "copy_with_rules",
     "filter_tsv",
     "find_7zip_binary",

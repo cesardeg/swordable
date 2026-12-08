@@ -11,7 +11,7 @@ from unittest.mock import patch
 from tools.archive import SevenZipArchive
 from tools.catalog import parse_catalog
 from tools.cli import main as cli_main
-from tools.desktop import build_desktop
+from tools.desktop import build_desktop, build_patch_bundle
 from tools.exceptions import ArchiveError, ValidationError
 
 
@@ -143,6 +143,50 @@ class ArchiveAndDesktopPipelineTests(unittest.TestCase):
                 )
                 readme_txt = zf.read("LEIA-ME.txt").decode("utf-8")
                 self.assertIn("Mostrar Conteúdo do Pacote", readme_txt)
+
+    def test_build_patch_bundle_without_base_dat_and_cli(self) -> None:
+        archive = SevenZipArchive()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bundle_dir = root / "bundle_es"
+            copy_dir = root / "tauri_assets"
+
+            result = build_patch_bundle(
+                "es",
+                password=self.PASSWORD,
+                output_dir=bundle_dir,
+                copy_to=copy_dir,
+            )
+
+            self.assertTrue(result.bundle_path.is_file())
+            self.assertTrue((copy_dir / "sworcery.patch.zip").is_file())
+            self.assertIn("locales/dialog.tsv", result.staged_files)
+            self.assertIn("locales/strings.tsv", result.staged_files)
+            self.assertIn("fonts/conduit_itc.fnt", result.staged_files)
+            self.assertIn("fonts/conduit_itc_ipad.fnt", result.staged_files)
+
+            # Bundle should be tiny (< 250 KB) and decrypt cleanly with the password
+            self.assertLess(result.bundle_path.stat().st_size, 250_000)
+            unpacked = root / "unpacked_bundle"
+            archive.unpack(result.bundle_path, unpacked, password=self.PASSWORD)
+            self.assertTrue((unpacked / "locales/dialog.tsv").is_file())
+
+            # CLI subcommand `patch-bundle` works end-to-end
+            out_pt = root / "bundle_pt"
+            rc = cli_main(
+                [
+                    "patch-bundle",
+                    "-l",
+                    "pt",
+                    "-p",
+                    self.PASSWORD,
+                    "-o",
+                    str(out_pt),
+                ]
+            )
+            self.assertEqual(rc, 0)
+            self.assertTrue((out_pt / "sworcery.patch.zip").is_file())
 
 
 if __name__ == "__main__":

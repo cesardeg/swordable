@@ -15,9 +15,10 @@ This application serves as an interactive patcher designed to easily deploy Comm
   - **Mac App Store** (`/Applications` and `~/Applications`)
   - **Legacy Platforms:** Ubuntu Software Center (`/opt`, `/usr/share/games`) and Desura
 - **Smart Folder Resolution:** Selecting the game root, `res/`, a `.app` bundle (macOS), or `sworcery.dat` directly automatically resolves to the exact directory where `sworcery.dat` resides.
-- **Safe Patching:** Backs up your original `sworcery.dat` (and `sworcery.dat.cat` when present) as a `.bak` copy _before_ applying the language patch.
-- **Rollback System:** Allows you to instantly remove the translation and restore your game to its vanilla state.
+- **Asset-Free & Passwordless Patching:** Embeds only a tiny (~44 KB) pre-encrypted `sworcery.patch.zip` bundle containing localized `.tsv` and `.fnt` entries. At install time, Rust splices those raw PKZIP records directly into the user's installed `sworcery.dat` and regenerates `sworcery.dat.cat` in milliseconds — without embedding `SWORCERY_PASSWORD` or redistributing original game assets.
+- **Safe Backup & Rollback System:** Backs up your original `sworcery.dat` (and `sworcery.dat.cat` when present) as `.bak` copies _before_ applying the patch, merges updates cleanly onto the vanilla backup, and restores your game to its exact original state on removal.
 - **Fully Localized GUI:** The UI adapts to either Spanish (`es`) or Portuguese (`pt`) based on `VITE_APP_LOCALE`, with compile-time key parity enforcement.
+- **Hybrid Headless CLI Mode:** Launching the binary with no arguments opens the graphical desktop window; passing subcommands (`detect`, `status`, `install`, `remove`) runs headlessly in the terminal in milliseconds without opening a window.
 - **Cinematic Theme:** Pixel-art Caucasus dusk aesthetic inspired by the game, styled with Sass tokens/mixins and scoped CSS Modules.
 
 > **Note on Permissions:** Modifying installations in system-protected folders (such as Mac App Store `.app` bundles under `/Applications`, or Linux `.deb` installs under `/opt` or `/usr/share/games`) may fail with a permission error or invalidate macOS code signing.
@@ -70,14 +71,13 @@ npm install
 
 ### 3. Running in Development Mode
 
-The patcher embeds the translated `sworcery.dat` (and `sworcery.dat.cat`) files directly into the compiled binary at build time from `src-tauri/assets/` (enabling a true single-file portable `.exe` on Windows with no external assets folder).
+The patcher embeds a lightweight pre-encrypted `sworcery.patch.zip` bundle (~44 KB, containing only localized `.tsv` and `.fnt` entries) directly into the compiled binary at build time from `src-tauri/assets/` — enabling a single-file portable executable with zero original game assets included.
 
-1. Copy your original, clean `sworcery.dat` file into the root of the repository (`../sworcery.dat`).
-2. Export the decryption password used by `tools`:
+1. Export the archive password used by `tools` to pre-encrypt the patch bundle (no base `sworcery.dat` is needed to build the patcher):
    ```bash
    export SWORCERY_PASSWORD="your_password_here"
    ```
-3. Start the app in development mode. These scripts build the patched `.dat` files, copy them to `src-tauri/assets/`, and launch Vite + Tauri with the selected locale:
+2. Start the app in development mode. These scripts generate `sworcery.patch.zip`, copy it to `src-tauri/assets/`, and launch Vite + Tauri with the selected locale:
    ```bash
    # Spanish
    npm run dev:es
@@ -86,7 +86,7 @@ The patcher embeds the translated `sworcery.dat` (and `sworcery.dat.cat`) files 
    npm run dev:pt
    ```
 
-> **Tip:** Once `src-tauri/assets/` already contains the generated `sworcery.dat` files, you can restart Tauri directly without rebuilding `.dat` every time:
+> **Tip:** Once `src-tauri/assets/sworcery.patch.zip` has been generated, you can restart Tauri directly without regenerating the bundle every time:
 >
 > ```bash
 > VITE_APP_LOCALE=es npx tauri dev --config src-tauri/tauri.es.conf.json
@@ -115,7 +115,7 @@ npm run lint:fix
 
 #### Backend (Rust / Tauri)
 
-Unit and integration tests live in [`src-tauri/src/tests/`](src-tauri/src/tests/), separated from the business logic modules (`discovery.rs` and `patcher.rs`). They cover storefront manifest/registry parsers, symlink deduplication, game-folder resolution, safe install/update backup preservation, rollback, and permission-error contracts:
+Unit and integration tests live in [`src-tauri/src/tests/`](src-tauri/src/tests/), separated from the business logic modules (`discovery.rs`, `patcher.rs`, and `pkzip_merge.rs`). They cover storefront manifest/registry parsers, symlink deduplication, game-folder resolution, passwordless raw PKZIP entry splicing, byte-exact `.cat` catalog generation, safe install/update backup preservation, rollback, and permission-error contracts:
 
 ```bash
 cargo test --manifest-path src-tauri/Cargo.toml
@@ -134,3 +134,34 @@ npm run build:pt
 ```
 
 The compiled bundles are placed in `src-tauri/target/release/bundle/` and copied to `../build/patcher/<locale>/`.
+
+### 6. Headless CLI Mode (Terminal / Steam Deck / Fast Dev Iteration)
+
+The same patcher binary supports a zero-window headless CLI whenever arguments are passed (`detect`, `status`, `install`, `remove`, `--help`):
+
+```bash
+# During local development (from patcher/):
+# Build Spanish patch bundle and install directly from the terminal (no GUI window)
+npm run cli:es -- install
+
+# Fast subsequent runs using the already-copied bundle in src-tauri/assets/:
+npm run cli -- detect
+npm run cli -- status
+npm run cli -- install --index 0
+npm run cli -- install --path "/path/to/Superbrothers Sword & Sworcery EP"
+npm run cli -- install --bundle ../build/patch-bundle/pt/sworcery.patch.zip
+npm run cli -- remove
+npm run cli -- --help
+
+# Using a compiled release binary directly:
+./Sworcery-ES.exe install
+./Sworcery-ES-Linux-x86_64.AppImage status --json
+```
+
+---
+
+## License
+
+The Sworcery Patcher source code (`patcher/`) is licensed under the **[MIT License](./LICENSE)**.
+
+Original game assets, scripts, trademarks, and commercial fonts referenced by the localization pipeline are **excluded** from the MIT grant and remain the property of their respective copyright holders. See [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) for details.

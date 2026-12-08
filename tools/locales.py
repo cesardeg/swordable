@@ -93,8 +93,8 @@ def font_family(
     return tuple(assets)
 
 
-# Canonical list of all mobile font filenames in `data/fonts/original/`, used by `ios-scp`
-# to restore vanilla font files on a live device when switching between locales.
+# Canonical list of all mobile font filenames in the game bundle, used by `ios-scp`
+# to restore vanilla font files on a live device if unpacked locally under `data/fonts/original/`.
 ALL_MOBILE_FONT_FILES: tuple[str, ...] = tuple(
     asset.mobile_target.removeprefix("fonts/")
     for stem in ("conduit_itc", "arial_narrow", "arial_narrow_bold", "arial_narrow_tiny")

@@ -15,10 +15,10 @@ Pure-Python localization, archive repacking, catalog indexing, and packaging too
 | [`tsv_filter.py`](tsv_filter.py) | Declarative `DropRule` engine (strips iOS-incompatible credit sprites while preserving line endings). |
 | [`archive.py`](archive.py) | `SevenZipArchive` wrapper around `7za`/`7z` (`-tzip -mem=ZipCrypto`) with automatic binary discovery and password redaction. |
 | [`catalog.py`](catalog.py) | Byte-exact generator and parser for the companion `sworcery.dat.cat` Central Directory index. |
-| [`desktop.py`](desktop.py) | Atomic `TemporaryDirectory` pipeline producing clean `build/desktop/<locale>/sworcery.dat` + `.cat`. |
+| [`desktop.py`](desktop.py) | Builds standalone pre-encrypted `sworcery.patch.zip` bundles for the Tauri patcher (`patch-bundle`) as well as local `build/desktop/<locale>/sworcery.dat` + `.cat` archives (`desktop`). |
 | [`ios.py`](ios.py) | Single or batch `.ipa` localization pipeline + `Info.plist` portrait orientation lock. |
 | [`ios_scp.py`](ios_scp.py) | Optional live SFTP deployment to jailbroken iOS devices (lazy-loads `paramiko`). |
-| [`validator.py`](validator.py) | Validates TSV encoding, column counts, reference parity against `english/`, CSV quotes, and `.fnt` bitmap glyph coverage. |
+| [`validator.py`](validator.py) | Validates TSV encoding, column counts, optional local reference parity (when unpacked locally from `sworcery.dat`), CSV quotes, and `.fnt` bitmap glyph coverage. |
 | [`release.py`](release.py) | Packages Tauri builds into standardized OS release assets and generates `SHA256SUMS.txt`. |
 | [`cli.py`](cli.py) | Unified `argparse` CLI (`python3 -m tools ...`). |
 | [`tests/`](tests/) | Automated unit and end-to-end test suite (`unittest`). |
@@ -47,13 +47,13 @@ Run all commands from the **repository root**:
 export SWORCERY_PASSWORD="your_password_here"
 ```
 
-### 1. Build Desktop Patch (`sworcery.dat` + `sworcery.dat.cat`)
+### 1. Build Patcher Bundle (`sworcery.patch.zip`) & Local Desktop Archives
 ```bash
-# Build Spanish into build/desktop/es/
-python3 -m tools desktop sworcery.dat -l es
+# Build lightweight (~44 KB) pre-encrypted patch bundle for the Tauri patcher (no sworcery.dat required!)
+python3 -m tools patch-bundle -l es --copy-to patcher/src-tauri/assets
 
-# Build Portuguese and also copy outputs into Tauri patcher assets
-python3 -m tools desktop sworcery.dat -l pt --copy-to patcher/src-tauri/assets
+# Or build a full local sworcery.dat + sworcery.dat.cat into build/desktop/es/ for manual testing
+python3 -m tools desktop sworcery.dat -l es
 ```
 
 ### 2. Build iOS / iPadOS `.ipa` Package(s)
@@ -63,10 +63,13 @@ python3 -m tools ios path/to/Sworcery.ipa -l es
 # Outputs to: build/ios/es/Sworcery-es.ipa
 ```
 
-### 3. Additional Utilities
+### 3. Unpacking Base Game Files & Additional Utilities
+
+Original game files (such as base `locales/*.tsv` tables and `fonts/*` textures) are **not** distributed in this repository. To inspect them locally, locate `sworcery.dat` in your own game installation (see **[Desktop `sworcery.dat` Locations](#desktop-sworcerydat-locations)** below) and unpack it:
+
 ```bash
-# Unpack an encrypted sworcery.dat
-python3 -m tools unpack sworcery.dat -o build/unpacked
+# Unpack your legally owned sworcery.dat locally to inspect base locales/ and fonts/
+python3 -m tools unpack /path/to/your/game/res/sworcery.dat -o build/unpacked
 
 # Repack a folder into a new sworcery.dat (+ .cat)
 python3 -m tools repack build/unpacked -o build/custom/sworcery.dat
@@ -188,9 +191,9 @@ If your language only overrides specific files or uses custom filenames:
 > Every declared `FontAsset` is strictly validated during staging: if a source file is missing on disk, the build fails immediately with a clear `ValidationError` instead of silently producing an incomplete archive.
 
 ### Step 4: Verify & Integrate with the Desktop Patcher (Optional)
-1. Test building your new locale:
+1. Test building your new locale's patch bundle:
    ```bash
-   python3 -m tools desktop sworcery.dat -l <code_here>
+   python3 -m tools patch-bundle -l <code_here>
    python3 -m unittest discover -s tools/tests -v
    ```
 2. To ship a dedicated Desktop Patcher binary for the new locale:

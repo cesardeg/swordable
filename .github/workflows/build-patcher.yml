@@ -92,23 +92,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y p7zip-full libgtk-3-dev libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
 
-      - name: Download base sworcery.dat
-        shell: bash
-        env:
-          DOWNLOAD_URL: ${{ secrets.SWORCERY_DAT_URL }}
-        run: |
-          if [ ! -f "sworcery.dat" ]; then
-            if [ -z "$DOWNLOAD_URL" ]; then
-              echo "::error::sworcery.dat not found and SWORCERY_DAT_URL secret is not set!"
-              exit 1
-            fi
-            curl -fsSL "$DOWNLOAD_URL" -o sworcery.dat
-          fi
-
-      - name: Build patched game data
+      - name: Build pre-encrypted patch bundle
         env:
           SWORCERY_PASSWORD: ${{ secrets.SWORCERY_PASSWORD }}
-        run: python -m tools desktop sworcery.dat -l ${{ matrix.locale }} --copy-to patcher/src-tauri/assets
+        run: python -m tools patch-bundle -l ${{ matrix.locale }} --copy-to patcher/src-tauri/assets
 
       - name: Run Rust backend tests
         run: cargo test --manifest-path patcher/src-tauri/Cargo.toml
