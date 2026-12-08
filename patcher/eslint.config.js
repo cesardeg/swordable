@@ -57,7 +57,7 @@ export default tseslint.config(
             {
               group: ['@tauri-apps/*'],
               message:
-                'No importes @tauri-apps/* directamente en UI o dominio. Usa PatcherGateway (src/services/tauri/tauriPatcherGateway.ts).',
+                'Do not import @tauri-apps/* directly in UI or domain code. Use PatcherGateway (src/services/tauri/tauriPatcherGateway.ts).',
             },
           ],
         },
@@ -81,7 +81,7 @@ export default tseslint.config(
           patterns: [
             {
               group: ['@tauri-apps/*'],
-              message: 'src/shared no puede depender de @tauri-apps/*.',
+              message: 'src/shared must not depend on @tauri-apps/*.',
             },
             {
               group: [
@@ -92,7 +92,7 @@ export default tseslint.config(
                 '@/app/*',
                 '@/app/**',
               ],
-              message: 'src/shared no puede importar desde features, services ni app.',
+              message: 'src/shared must not import from features, services, or app.',
             },
           ],
         },
@@ -109,12 +109,12 @@ export default tseslint.config(
           patterns: [
             {
               group: ['@tauri-apps/*'],
-              message: 'Usa PatcherGateway en lugar de importar @tauri-apps/* directamente.',
+              message: 'Use PatcherGateway instead of importing @tauri-apps/* directly.',
             },
             {
               group: ['@/services/*', '@/services/**', '@/app/*', '@/app/**'],
               message:
-                'src/features debe depender de interfaces propias (PatcherGateway) y src/shared, nunca de services o app.',
+                'src/features must depend only on its own interfaces (PatcherGateway) and src/shared, never on services or app.',
             },
           ],
         },
