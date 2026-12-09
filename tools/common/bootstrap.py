@@ -46,24 +46,32 @@ def ensure_environment(required_packages=None):
             print("Switching to the project's virtual environment...")
             os.execv(python_executable, [python_executable] + sys.argv)
 
-    # 3. If we are in the venv, check and install dependencies.
-    # Update pip first to avoid issues
-    try:
-        subprocess.check_call([sys.executable, "-m", "pip", "install", "--upgrade", "pip"],
-                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    except:
-        pass
-
+    # 3. If we are in the venv, check and install missing dependencies.
     if required_packages:
+        missing_packages = []
         for package in required_packages:
-            # Map common import names to pip package names (e.g., PIL -> Pillow)
-            pip_name = package
-            if package == "PIL": pip_name = "Pillow"
-            if package == "PyInstaller": pip_name = "pyinstaller"
-            
             try:
                 importlib.import_module(package)
             except ImportError:
+                missing_packages.append(package)
+
+        if missing_packages:
+            # Update pip before installing missing dependencies to avoid issues
+            try:
+                print("Updating pip...")
+                subprocess.check_call([sys.executable, "-m", "pip", "install", "--upgrade", "pip"],
+                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            except Exception:
+                pass
+
+            for package in missing_packages:
+                # Map common import names to pip package names (e.g., PIL -> Pillow)
+                pip_name = package
+                if package == "PIL":
+                    pip_name = "Pillow"
+                elif package == "PyInstaller":
+                    pip_name = "pyinstaller"
+
                 print(f"Dependency '{package}' not found. Installing '{pip_name}'...")
                 subprocess.check_call([sys.executable, "-m", "pip", "install", pip_name])
                 print(f"'{pip_name}' has been successfully installed.")

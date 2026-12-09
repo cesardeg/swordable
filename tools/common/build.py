@@ -20,10 +20,12 @@ sys.path.insert(0, os.path.join(project_root, 'tools', 'ios'))
 from bootstrap import ensure_environment
 from tsv_filter import copy_with_rules
 
-# Ensure all potential dependencies are met
-ensure_environment(required_packages=['py7zr'])
 
-import py7zr
+def _get_py7zr():
+    """Ensures the virtual environment and py7zr are available, then returns py7zr."""
+    ensure_environment(required_packages=['py7zr'])
+    import py7zr
+    return py7zr
 
 # --- Global Constants ---
 # This will be initialized in main() from CLI args or ENV
@@ -94,6 +96,7 @@ def unpack_dat(dat_path, output_directory=None, file_list=None):
 
     print(f"Unpacking '{dat_path}' to '{output_directory}'...")
     try:
+        py7zr = _get_py7zr()
         # The password is required for the original game archives.
         with py7zr.SevenZipFile(dat_path, 'r', password=SWORCERY_DAT_PASSWORD) as archive:
             if file_list:
@@ -131,6 +134,7 @@ def repack_dat(source_dir, files_to_repack=None, dat_path=None):
             print("Updating with all files from the source directory...")
             files_map = {os.path.join(source_dir, f): f for f in os.listdir(source_dir) if os.path.isfile(os.path.join(source_dir, f))}
 
+        py7zr = _get_py7zr()
         with py7zr.SevenZipFile(dat_path, 'a', password=SWORCERY_DAT_PASSWORD) as archive:
             archive.write(files_map)
         print("Repacking complete.")
@@ -149,6 +153,7 @@ def create_dat_from_folder(source_dir, output_dat_path):
         sys.exit(1)
 
     try:
+        py7zr = _get_py7zr()
         # Use 'w' (write) mode to create a new archive.
         with py7zr.SevenZipFile(output_dat_path, 'w', password=SWORCERY_DAT_PASSWORD) as archive:
             archive.writeall(source_dir, arcname='') # arcname='' puts files at the root of the archive
@@ -266,6 +271,7 @@ def patch_info_plist(plist_path):
 
 def build_steam(args):
     """Orchestrates the build for the Steam platform."""
+    ensure_environment(required_packages=['py7zr'])
     print(f"--- Starting Steam build for locale: {args.locale} ---")
     if not os.path.isfile(args.dat_path):
         print(f"Error: The sworcery.dat file does not exist at: {args.dat_path}")
