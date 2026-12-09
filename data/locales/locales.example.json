@@ -2,7 +2,8 @@
   "_comment": [
     "Example configuration for local or experimental locales (not tracked in SUPPORTED_LOCALES).",
     "1. Copy this file to `data/locales/_locales.json` (automatically ignored by Git via `data/locales/_*`).",
-    "2. Point `SWORCERY_EXTRA_LOCALES` to your local file before running `tools` or `patcher` scripts:",
+    "   It is loaded automatically by all `tools` and `patcher` commands whenever it is non-empty.",
+    "2. Optionally override it at runtime with `SWORCERY_EXTRA_LOCALES` (inline JSON or a custom file path):",
     "   - macOS / Linux:       export SWORCERY_EXTRA_LOCALES=\"data/locales/_locales.json\"",
     "   - Windows PowerShell:  $env:SWORCERY_EXTRA_LOCALES=\"data/locales/_locales.json\"",
     "   - Windows CMD:         set SWORCERY_EXTRA_LOCALES=data/locales/_locales.json",

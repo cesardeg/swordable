@@ -17,7 +17,7 @@ Pure-Python localization, archive repacking, catalog indexing, and packaging too
 | [`catalog.py`](catalog.py) | Byte-exact generator and parser for the companion `sworcery.dat.cat` Central Directory index. |
 | [`desktop.py`](desktop.py) | Builds standalone pre-encrypted `sworcery.patch.zip` bundles for the Tauri patcher (`patch-bundle`) as well as local `build/desktop/<locale>/sworcery.dat` + `.cat` archives (`desktop`). |
 | [`ios.py`](ios.py) | Single or batch `.ipa` localization pipeline + `Info.plist` portrait orientation lock. |
-| [`ios_scp.py`](ios_scp.py) | Optional live SFTP deployment to jailbroken iOS devices (lazy-loads `paramiko`). |
+| [`ios_scp.py`](ios_scp.py) | Live SFTP deployment to jailbroken iOS devices using the system's native OpenSSH (`ssh`/`sftp`, zero `pip` dependencies). |
 | [`validator.py`](validator.py) | Validates TSV encoding, column counts, optional local reference parity (when unpacked locally from `sworcery.dat`), CSV quotes, and `.fnt` bitmap glyph coverage. |
 | [`release.py`](release.py) | Packages Tauri builds into standardized OS release assets and generates `SHA256SUMS.txt`. |
 | [`cli.py`](cli.py) | Unified `argparse` CLI (`python3 -m tools ...`). |
@@ -30,12 +30,12 @@ Pure-Python localization, archive repacking, catalog indexing, and packaging too
 
 ## Requirements
 
-- **Python 3.9+**
-- **7-Zip CLI (`7za` or `7z`)** — required for desktop `.dat` commands (`desktop`, `unpack`, `repack`):
+- **Python 3.9+** (zero `pip` / `venv` dependencies across all commands)
+- **7-Zip CLI (`7za` or `7z`)** — required for desktop `.dat` / `patch-bundle` commands (`patch-bundle`, `desktop`, `unpack`, `repack`):
   - **macOS:** `brew install p7zip`
   - **Linux (Ubuntu/Debian):** `sudo apt install p7zip-full`
   - **Windows:** `choco install 7zip` (or install 7-Zip to `C:\Program Files\7-Zip\`)
-- *(Optional, `ios-scp` only)*: `pip install paramiko`
+- *(Optional, `ios-scp` only)*: Native OpenSSH client (`ssh` and `sftp`, pre-installed on macOS, Linux, and Windows 10/11)
 
 ---
 
@@ -116,24 +116,18 @@ python3 -m tools install-hooks
 
 ---
 
-### Local / Private Locales via `SWORCERY_EXTRA_LOCALES` (Without Editing Code)
+### Local / Private Locales via `_locales.json` or `SWORCERY_EXTRA_LOCALES`
 
-To test an unofficial or work-in-progress language locally (e.g. inside a gitignored `data/locales/_custom/` folder) without adding it to `SUPPORTED_LOCALES`, copy [`data/locales/locales.example.json`](../data/locales/locales.example.json) to `data/locales/_locales.json` and set `SWORCERY_EXTRA_LOCALES` to either an **inline JSON string** or the **path to your local JSON file**:
+To test an unofficial or work-in-progress language locally (e.g. inside a gitignored `data/locales/_custom/` folder) without adding it to `SUPPORTED_LOCALES`, copy [`data/locales/locales.example.json`](../data/locales/locales.example.json) to `data/locales/_locales.json`. Whenever `data/locales/_locales.json` exists and is non-empty, it is loaded automatically by all `tools` commands:
 
 ```bash
-# Example using a local gitignored JSON file (`data/locales/_locales.json`):
-# {
-#   "xx": {
-#     "directory": "_custom",
-#     "display_name": "Custom",
-#     "font_preset": "cyrillic",
-#     "strict_reference": false
-#   }
-# }
-export SWORCERY_EXTRA_LOCALES="data/locales/_locales.json"
-
+# Once `data/locales/_locales.json` defines `"xx"`, you can run directly:
 python3 -m tools validate -l xx
 python3 -m tools patch-bundle -l xx --copy-to patcher/src-tauri/assets
+python3 -m tools ios-scp 192.168.1.50 -l xx
+
+# Optionally override `_locales.json` via `SWORCERY_EXTRA_LOCALES` (inline JSON or file path):
+export SWORCERY_EXTRA_LOCALES="path/to/custom_locales.json"
 ```
 
 Supported `font_preset` values: `"latin"`, `"cyrillic"`, and `"none"`. You may also supply `"font_families"` or explicit `"fonts"` entries.

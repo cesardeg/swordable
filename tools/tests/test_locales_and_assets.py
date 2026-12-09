@@ -21,6 +21,7 @@ from tools.locales import (
     font_family,
     get_locale,
     get_supported_locales,
+    load_extra_locales,
 )
 
 
@@ -93,6 +94,49 @@ class LocalesAndAssetsTests(unittest.TestCase):
             self.assertIn("fr", example_locales)
             self.assertIn("uk", example_locales)
             self.assertNotIn("_comment", example_locales)
+
+    def test_extra_locales_auto_loaded_from_default_file_and_overridden_by_env(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            default_file = Path(tmp) / "_locales.json"
+
+            # Empty file is ignored gracefully
+            default_file.write_text("   \n", encoding="utf-8")
+            with patch.dict(os.environ, {}, clear=False):
+                os.environ.pop(EXTRA_LOCALES_ENV_VAR, None)
+                self.assertEqual(load_extra_locales(default_file=default_file), {})
+
+            # Non-empty _locales.json auto-loads when SWORCERY_EXTRA_LOCALES is unset
+            default_file.write_text(
+                json.dumps(
+                    {
+                        "_comment": "ignored",
+                        "ru": {
+                            "directory": "_russian",
+                            "display_name": "Russian",
+                            "font_preset": "cyrillic",
+                            "strict_reference": False,
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with patch.dict(os.environ, {}, clear=False):
+                os.environ.pop(EXTRA_LOCALES_ENV_VAR, None)
+                with patch("tools.locales.DEFAULT_EXTRA_LOCALES_FILE", default_file):
+                    self.assertIn("ru", get_supported_locales())
+                    ru_spec = get_locale("ru")
+                    self.assertEqual(ru_spec.directory, "_russian")
+                    self.assertEqual(ru_spec.fonts, CYRILLIC_FONTS)
+
+            # Explicit SWORCERY_EXTRA_LOCALES overrides default _locales.json
+            with patch.dict(
+                os.environ,
+                {EXTRA_LOCALES_ENV_VAR: json.dumps({"zz": {"directory": "_zz"}})},
+            ):
+                with patch("tools.locales.DEFAULT_EXTRA_LOCALES_FILE", default_file):
+                    locs = get_supported_locales()
+                    self.assertIn("zz", locs)
+                    self.assertNotIn("ru", locs)
 
     def test_font_family_maps_4x_to_ipad_on_desktop_and_skips_2x(self) -> None:
         fam = font_family("latin", "conduit_itc", include_textures=False)
@@ -193,7 +237,7 @@ class LocalesAndAssetsTests(unittest.TestCase):
                     data_root=data_root,
                 )
 
-    def test_resolve_mobile_font_sources_overlays_locale_fonts_on_optional_originals(self) -> None:
+    def test_resolve_mobile_font_sources_only_includes_locale_fonts_by_default(self) -> None:
         self.assertEqual(len(ALL_MOBILE_FONT_FILES), 24)
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -203,23 +247,26 @@ class LocalesAndAssetsTests(unittest.TestCase):
             for fname in ("conduit_itc.fnt", "conduit_itc_2x.fnt", "conduit_itc_4x.fnt"):
                 (latin_dir / fname).write_text("<font/>", encoding="utf-8")
 
-            # 1. Clean clone / CI (no unpacked `fonts/original` directory): returns only locale's 3 fonts
-            clean_map = resolve_mobile_font_sources(get_locale("es"), data_root=data_root)
-            self.assertEqual(
-                sorted(clean_map.keys()),
-                ["conduit_itc.fnt", "conduit_itc_2x.fnt", "conduit_itc_4x.fnt"],
-            )
-
-            # 2. Local workspace with unpacked `fonts/original`: overlays `latin` atop all 24 originals
-            orig_dir = data_root / "fonts" / "original"
+            # Local workspace with unpacked `fonts/_original`
+            orig_dir = data_root / "fonts" / "_original"
             orig_dir.mkdir(parents=True)
             for fname in ALL_MOBILE_FONT_FILES:
                 (orig_dir / fname).write_bytes(b"ORIG")
 
-            full_map = resolve_mobile_font_sources(get_locale("es"), data_root=data_root)
+            # 1. Default (`include_originals=False`): returns ONLY the locale's 3 .fnt files (no PNGs)
+            default_map = resolve_mobile_font_sources(get_locale("es"), data_root=data_root)
+            self.assertEqual(
+                sorted(default_map.keys()),
+                ["conduit_itc.fnt", "conduit_itc_2x.fnt", "conduit_itc_4x.fnt"],
+            )
+
+            # 2. Opt-in (`include_originals=True`): overlays `latin` atop all 24 originals
+            full_map = resolve_mobile_font_sources(
+                get_locale("es"), data_root=data_root, include_originals=True
+            )
             self.assertEqual(len(full_map), 24)
             self.assertEqual(full_map["conduit_itc_4x.fnt"].parent.name, "latin")
-            self.assertEqual(full_map["arial_narrow_4x_0.png"].parent.name, "original")
+            self.assertEqual(full_map["arial_narrow_4x_0.png"].parent.name, "_original")
 
 
 if __name__ == "__main__":

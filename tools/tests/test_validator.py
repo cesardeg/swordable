@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from tools.exceptions import ValidationError
-from tools.locales import FontAsset, LocaleSpec
+from tools.locales import SUPPORTED_LOCALES, FontAsset, LocaleSpec
 from tools.validator import validate_locale, validate_locales
 
 
@@ -57,7 +57,7 @@ class ValidatorTests(unittest.TestCase):
         return data_root, spec
 
     def test_real_repository_locales_pass_validation(self) -> None:
-        validate_locales()
+        validate_locales(sorted(SUPPORTED_LOCALES))
 
     def test_valid_minimal_locale_passes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -211,6 +211,11 @@ def build_parser() -> argparse.ArgumentParser:
         default="alpine",
         help="SSH password (default: alpine).",
     )
+    p_scp.add_argument(
+        "--restore-originals",
+        action="store_true",
+        help="Also upload untouched vanilla fonts from data/fonts/_original/ before overlaying locale fonts.",
+    )
 
     # 8. validate
     p_validate = subparsers.add_parser(
@@ -366,6 +371,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 port=args.port,
                 username=args.user,
                 password=args.ssh_password,
+                restore_originals=args.restore_originals,
             )
         elif args.command == "validate":
             validate_locales(args.locales)

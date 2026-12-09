@@ -1,9 +1,10 @@
 """Centralized repository paths, supported locales, and per-locale font specifications.
 
 Official locales are declared in `SUPPORTED_LOCALES`. Local or experimental locales can be
-registered dynamically at runtime without editing repository source files via the
-`SWORCERY_EXTRA_LOCALES` environment variable (either an inline JSON object or a path to a
-JSON file, e.g. `data/locales/_locales.json`):
+registered dynamically at runtime without editing repository source files by placing a gitignored
+`data/locales/_locales.json` file (auto-loaded when present and non-empty), or by setting the
+`SWORCERY_EXTRA_LOCALES` environment variable (inline JSON object or path to a JSON file, which
+overrides `_locales.json`):
 
     export SWORCERY_EXTRA_LOCALES='{
       "xx": {
@@ -38,6 +39,7 @@ DATA_DIR: Path = PROJECT_ROOT / "data"
 BUILD_DIR: Path = PROJECT_ROOT / "build"
 
 EXTRA_LOCALES_ENV_VAR: str = "SWORCERY_EXTRA_LOCALES"
+DEFAULT_EXTRA_LOCALES_FILE: Path = DATA_DIR / "locales" / "_locales.json"
 
 
 @dataclass(frozen=True)
@@ -255,46 +257,66 @@ def _parse_extra_locale_entry(raw_code: str, entry: Any) -> LocaleSpec:
     )
 
 
-def load_extra_locales(raw_spec: Optional[str] = None) -> dict[str, LocaleSpec]:
-    """Loads extra local/private locale definitions from `SWORCERY_EXTRA_LOCALES`.
+def load_extra_locales(
+    raw_spec: Optional[str] = None,
+    *,
+    default_file: Optional[Path] = None,
+) -> dict[str, LocaleSpec]:
+    """Loads extra local/private locale definitions from `SWORCERY_EXTRA_LOCALES` or `_locales.json`.
 
-    `raw_spec` (or the `SWORCERY_EXTRA_LOCALES` env var) may be either:
-      - An inline JSON object string (`'{"xx": {"directory": "_custom", ...}}'`), or
-      - A path to a UTF-8 JSON file (resolved relative to CWD or `PROJECT_ROOT`).
+    Resolution order:
+      1. Explicit `raw_spec` argument or non-empty `SWORCERY_EXTRA_LOCALES` environment variable:
+         either an inline JSON object string (`'{"xx": {"directory": "_custom", ...}}'`) or a path
+         to a UTF-8 JSON file (resolved relative to CWD or `PROJECT_ROOT`).
+      2. If unset, automatically loads `default_file` (defaults to `DEFAULT_EXTRA_LOCALES_FILE`,
+         i.e. `data/locales/_locales.json`) when that file exists and is non-empty.
     """
     value = (os.getenv(EXTRA_LOCALES_ENV_VAR, "") if raw_spec is None else raw_spec).strip()
-    if not value:
-        return {}
+    resolved_default = DEFAULT_EXTRA_LOCALES_FILE if default_file is None else default_file
+    source_label = EXTRA_LOCALES_ENV_VAR
 
-    if value.startswith("{"):
-        json_text = value
-    else:
-        candidate = Path(value)
-        if not candidate.is_file():
-            repo_relative = PROJECT_ROOT / value
-            if repo_relative.is_file():
-                candidate = repo_relative
-            else:
+    if value:
+        if value.startswith("{"):
+            json_text = value
+        else:
+            candidate = Path(value)
+            if not candidate.is_file():
+                repo_relative = PROJECT_ROOT / value
+                if repo_relative.is_file():
+                    candidate = repo_relative
+                else:
+                    raise ValidationError(
+                        f"{EXTRA_LOCALES_ENV_VAR} file not found: {value}"
+                    )
+            try:
+                json_text = candidate.read_text(encoding="utf-8")
+            except OSError as exc:
                 raise ValidationError(
-                    f"{EXTRA_LOCALES_ENV_VAR} file not found: {value}"
-                )
+                    f"Failed to read {EXTRA_LOCALES_ENV_VAR} file '{candidate}': {exc}"
+                ) from exc
+    elif raw_spec is None and resolved_default.is_file():
+        source_label = str(resolved_default)
         try:
-            json_text = candidate.read_text(encoding="utf-8")
+            json_text = resolved_default.read_text(encoding="utf-8").strip()
         except OSError as exc:
             raise ValidationError(
-                f"Failed to read {EXTRA_LOCALES_ENV_VAR} file '{candidate}': {exc}"
+                f"Failed to read local locales file '{resolved_default}': {exc}"
             ) from exc
+        if not json_text:
+            return {}
+    else:
+        return {}
 
     try:
         payload = json.loads(json_text)
     except json.JSONDecodeError as exc:
         raise ValidationError(
-            f"Invalid JSON in {EXTRA_LOCALES_ENV_VAR}: {exc}"
+            f"Invalid JSON in {source_label}: {exc}"
         ) from exc
 
     if not isinstance(payload, dict):
         raise ValidationError(
-            f"{EXTRA_LOCALES_ENV_VAR} must be a JSON object mapping locale codes to definitions."
+            f"{source_label} must be a JSON object mapping locale codes to definitions."
         )
 
     return {
@@ -306,7 +328,7 @@ def load_extra_locales(raw_spec: Optional[str] = None) -> dict[str, LocaleSpec]:
 
 
 def get_supported_locales() -> dict[str, LocaleSpec]:
-    """Returns official `SUPPORTED_LOCALES` merged with any `SWORCERY_EXTRA_LOCALES` entries."""
+    """Returns official `SUPPORTED_LOCALES` merged with any extra locales."""
     extra = load_extra_locales()
     if not extra:
         return dict(SUPPORTED_LOCALES)
@@ -314,13 +336,13 @@ def get_supported_locales() -> dict[str, LocaleSpec]:
 
 
 def get_locale(code: str) -> LocaleSpec:
-    """Returns the `LocaleSpec` for `code` (official or from `SWORCERY_EXTRA_LOCALES`)."""
+    """Returns the `LocaleSpec` for `code` (official, `_locales.json`, or `SWORCERY_EXTRA_LOCALES`)."""
     all_locales = get_supported_locales()
     spec = all_locales.get(code.strip().lower())
     if spec is None:
         valid = ", ".join(sorted(all_locales))
         raise ValidationError(
             f"Unsupported locale {code!r}. Available locales: {valid} "
-            f"(define local locales via {EXTRA_LOCALES_ENV_VAR})."
+            f"(define local locales in data/locales/_locales.json or via {EXTRA_LOCALES_ENV_VAR})."
         )
     return spec

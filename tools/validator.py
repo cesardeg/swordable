@@ -38,7 +38,7 @@ def load_locale_glyph_codepoints(
     data_root: Path = DATA_DIR,
 ) -> set[int]:
     """Collects all Unicode codepoints (`<char id="..."/>`) supported by `locale`'s bitmap fonts."""
-    font_map = resolve_mobile_font_sources(locale, data_root=data_root)
+    font_map = resolve_mobile_font_sources(locale, data_root=data_root, include_originals=True)
     codepoints: set[int] = {9, 10, 13}  # tab, LF, CR
 
     for fname, path in font_map.items():
