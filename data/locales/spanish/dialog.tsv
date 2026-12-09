@@ -106,7 +106,7 @@ INFO_CABINCHIMNEY	The Scythian			Junto a un estanque profundo, descubrimos una r
 INFO_CABINWOODPILE	The Scythian			Vimos una pila de leña, nada del otro mundo.					
 INFO_SPUME	The Scythian			Localizamos las sutiles y susurrantes espumas de un espíritu silvano sumido en el sueño. Y ahora... ¿cómo lo despertamos?					
 INFO_NESTBOX	The Scythian			Avistamos una curiosa casita de pájaros que ahora era hogar de una colmena de escoria y villanía.			13	015.jpg	B1C5F
-INFO_NESTBOXWEATHERED	The Scythian			Avistamos una casita de pájaros desgastada con un inquietante parecido a un rostro.					
+INFO_NESTBOXWEATHERED	The Scythian			Avistamos una desgastada casita de pájaros con un inquietante parecido a un rostro.					
 INFO_FLAGPOLELOGBRIDGE	The Scythian			Sobre un puente de troncos en el antiguo camino, se erguía un lúgubre mástil decorado con cráneos toscos y angulosos.					
 INFO_GOLDTRIGONALTAR	The Scythian			Más allá de la cueva cavernosa del prado, en un claro oculto, avistamos un extraño conjunto de estructuras de piedra.					
 			Archetype/trifecta	... ¿Era este el Claro Trigónico? #clarotrigonico			93	016.jpg	B1D6J
@@ -182,12 +182,12 @@ GRAVE_HOLLOWGHOST	The Scythian			Dentro de un árbol hueco titánico, junto a un
 				"""Y que conste que no pretendo asustarte por tener este aspecto tan impresionante."""					
 GRAVE_HOLLOWGHOSTSPRITES	The Scythian			Dentro de un árbol hueco titánico, junto a una tumba solitaria, un fantasma genial se echó una rima bien loca.			117	028.jpg	E2A80
 				"""Busca a los espíritus silvanos en el sendero recorrido; halla sus susurrantes espumas con vista y oído."""					
-				"""Los cinco espíritus silvanos envía al cielo, sin temor; obrarán un milagro revelador, y el Trigón que buscas acudirá con su fulgor."""					
+				"""Envía a los cinco espíritus silvanos al cielo, sin temor; obrarán un milagro revelador y el Trigón que buscas acudirá con su fulgor."""					
 GRAVE_HOLLOWGHOSTTRIGON	The Scythian			Dentro de un árbol hueco titánico, junto a una tumba solitaria, un fantasma genial nos contó algunas cosas.			117	028.jpg	E2A80
 				"""Busca una señal de los espíritus silvanos y entona allí la Canción de Espadancia para revelar un Trigón oculto."""					
 GRAVE_HOLLOWGHOSTTRIGONCOMPLETE	The Scythian			Dentro de un árbol hueco titánico, junto a una tumba solitaria, apareció un fantasma genial y nos contó algunas cosas.			117	028.jpg	E2A80
 				"""La Canción del Trigón ha terminado por ahora. Me pregunto cuándo volveré a escucharla."""					
-LOGFELLA_LOSTKEY	The Scythian			Tronquero, el afligido leñador, estaba hecho un manojo de nervios.					
+LOGFELLA_LOSTKEY	The Scythian			Tronquero, el angustiado leñador, estaba hecho un manojo de nervios.					
 			AdventureUI/keyItem	Al parecer, había perdido la llave de la puerta del muro de piedra que bloqueaba el antiguo camino hacia Mingi Taw.					
 				Y nosotros, tipo... uf. ¿Otra misión de búsqueda? ¿En serio?					
 				Nos contó que estaba sentado justo allí, junto al fuego, cuando cayó en un profundo sueño.					
@@ -219,7 +219,7 @@ GIRL_FOUNDKEY	The Scythian			En un sendero junto al camino encontramos a Samae, 
 			gourd/gourd	Mencionó unos tenues arcoíris que se formaban al borde del Precipicio Peligroso.					
 			adventureUI/megatomeItem	... y luego, angustiada, nos sugirió consultar el Megatomo si llegábamos a sentirnos perdidos o desorientados.					
 LOGFELLA_FOUNDKEYTHOUGHTS	Logfella			Por mí, genial que la Escita se quede con la llave si con eso disipa la tormenta.					
-				Debí de quedarme dormido en algún momento de la historia superépica de la Escita. No soy mucho de historias.					
+				Debí de quedarme dormido en algún momento del relato superépico de la Escita. No soy mucho de historias.					
 				Le pregunté sin rodeos a la Escita sobre su funesto cometido... y me salió con todo un cuento sobre las estepas y el dedo de Dios.					
 GIRL_FOUNDKEYTHOUGHTS	Girl			Enviar uno o dos espíritus silvanos más al cielo disipará la incesante tormenta... ¡y entonces será tiempo de milagros! #milagros			129	034.jpg	33A44
 GIRL_SUPERMOTHERTREE	Girl			Al caminar en sueños, hay una calma emocionante cuando la luna brilla más... y cuando está oscura, los bosques se vuelven salvajes.					
@@ -493,7 +493,7 @@ GIRL_FOUNDBOORKEY	The Scythian		AdventureUI/keyItem	Samae vio la llave que habí
 ARCHETYPE_GROTTOPARADOX	The Archetype								
 				Una vez que el humor de la luna ha sido alterado en la Gruta Lunar, la					
 ARCHETYPE_KILLBOOR	The Archetype			Ahora, me imagino que te preguntarás para qué sirve esa llave. Si te soy sincero, no tengo ni idea.			119	075.jpg	87C5S
-				No es que insinúe que tengas tendencias sociópatas violentas... je, je... Seguro que tenías tus razones, ¿o me equivoco? #elpatancanoso					
+				No es que insinúe que tengas tendencias sociopáticas violentas... je, je... Seguro que tenías tus razones, ¿o me equivoco? #elpatancanoso					
 				Incluimos al Patán Canoso en S:S&SEP para tentar a los participantes a identificarse como sociópatas violentos.					
 				Me acaban de informar que asesinaron al Patán Canoso... ¿Sabes algo al respecto? #masacre					
 ARCHETYPE_SPAREBOOR	The Archetype			Ahora, me imagino que te preguntarás para qué sirve esa llave. Si te soy sincero, no tengo ni idea.			119	075.jpg	87C5S
@@ -644,9 +644,9 @@ ARCHETYPE_CREDITS	The Archetype
 				La primera versión jugable de S:S&SEP se presentó a asistentes y amigos en la GDC 2010 en San Francisco del 9 al 13 de marzo de 2010.					
 				Las primeras imágenes de jugabilidad sin editar de la versión GDC 2010 aparecieron simultáneamente en línea.					
 				'Less Talk, More Rock: The Native Language of Videogames' se publicó en línea en Boing Boing en marzo de 2010. Puedes buscarlo en Google.					
-				'The Intoxication of Mythology' fue presentada por un representante de Superbrothers el 22 de septiembre de 2010 en el Fantastic Arcade de Austin.					
-				'Aiming for Audiovisual Alchemy' fue presentada por Jim Guthrie, Kris Piotrowski y un representante de Superbrothers en el Gamercamp de Toronto.					
-				Un nuevo clip, 'Audience Calibration Procedure', se publicó el 24 de febrero de 2011 para iniciar el lanzamiento.					
+				La charla 'The Intoxication of Mythology' fue presentada por un representante de Superbrothers el 22 de septiembre de 2010 en el Fantastic Arcade de Austin.					
+				La charla 'Aiming for Audiovisual Alchemy' fue presentada por Jim Guthrie, Kris Piotrowski y un representante de Superbrothers en el Gamercamp de Toronto.					
+				Un nuevo clip, 'Audience Calibration Procedure', se publicó el jueves 24 de febrero de 2011 para iniciar el lanzamiento.					
 				S:S&SEP se lanzó para iPad, iPhone y iPod Touch cerca del equinoccio de primavera de 2011.					
 				Organizamos el MIDSUMMER ROCKSHOWCASE en el TIFF Lightbox de Toronto, con material de S&S en vivo por Jim Guthrie. Estuvo muy bien.					
 				* * * SIETE AÑOS DESPUÉS * * *					

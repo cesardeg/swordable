@@ -3,7 +3,7 @@ GIRL_TONGUES	Girl			Longe das estepes da Cítia, assoladas pela guerra, encontra
 				Os montanheses do Cáucaso a chamavam de Samae e ela parecia simpática. #obvio					
 SIGN_TADPOL	The Scythian			"""O lar é onde a lareira arde."" #threegutrecordsprasempre"					
 SIGN_WALL	The Scythian			"""Cítia, Ciméria, Assíria e Pérsia, todos são reinos dos homens. Mingi Taw é o Reino da Nuvem."""					
-SIGN_CHASM	The Scythian			À beira do Precipício Perigoso erguia-se uma pedra talhada com o glifo de uma espada apontada ao céu, sob as cores do arco-íris.					
+SIGN_CHASM	The Scythian			À beira do Precipício Perigoso erguia-se uma pedra talhada com o glifo de uma espada apontada para o céu, sob as cores do arco-íris.					
 				Nós, citas, abominamos os arco-íris. #odiososarcoiris			21	002.jpg	40C27
 SIGN_BIRDTREE	The Scythian			Em uma trilha junto ao antigo caminho, encontramos uma pedra talhada com uma série de glifos indecifráveis.					
 				Em meio aos glifos indecifráveis, distinguimos alguns pictogramas lunares.					
@@ -35,7 +35,7 @@ LOGFELLA_BEFOREWALL	The Scythian		AdventureUI/keyItem	O lenhador confirmou 100% 
 				Estávamos prontíssimos para manter pressionado sobre o caminho e nos remexer, remexer, remexer!					
 LOGFELLA_POSTTONGUE	The Scythian		adventureUI/megatomeItem	Troncadeiro ficaria aqui, esperando até que voltássemos com o Megatomo.					
 LOGFELLA_HINT_SITTINGDOWN	The Scythian	AdventureUI/tweetIconBabelBook		Troncadeiro escolheu passar o tempo em um abrigo de pedra perto do Precipício Perigoso.					
-				Parecia saber tudo sobre o odioso arco-íris e o glifo que representava uma espada apontada ao céu.					
+				Parecia saber tudo sobre o odioso arco-íris e o glifo que representava uma espada apontada para o céu.					
 				E mesmo assim, não deu nenhuma pista sobre o que fazer, o que, pra falar a verdade, nos deixou meio irritados.					
 LOGFELLA_WOLF_HINT	The Scythian	AdventureUI/tweetIconBabelBook		O lenhador tinha visto algum tipo de monstro assustador e decidiu deixar que nós cuidássemos disso.			26	010.jpg	Q1B00
 LOGFELLA_DOWNSLOPE	The Scythian		adventureUI/megatomeItem	Tínhamos recuperado o Megatomo e Troncadeiro estava 100% pronto para dar no pé até seu refúgio seguro.					
@@ -74,7 +74,7 @@ LOGFELLA_STORM	The Scythian			Troncadeiro parou de cortar lenha devido à sinist
 				Será que ele estava insinuando sem muita sutileza que devíamos tentar dissipar a tempestade? #sim #nao #talvez					
 GIRL_STORM	The Scythian			Samae, a garota de cabelos escuros, sentia a angústia. #angustia					
 			gourd/gourd	Desde que a tempestade estourou, ela observava as sussurrantes espumas dos espíritos silvanos adormecidos nas florestas próximas.					
-			gourd/gourd	Se perguntava se os três espíritos poderiam ajudar a dissipar a tempestade. #sim					
+			gourd/gourd	Ela se perguntava se os três espíritos poderiam ajudar a dissipar a tempestade. #sim					
 			gourd/gourd	Ela nos pediu que investigássemos as sussurrantes espumas que brotavam da lagoa profunda em frente à cabana.					
 			gourd/gourd	Mencionou um espírito em uma campina próxima e outro em uma casa de passarinho, lar de três aves cantoras encharcadas.					
 			gourd/gourd	Ela nos pediu que buscássemos as sussurrantes espumas desses três espíritos e os enviássemos ao céu com a Canção da Espadância.					
@@ -106,7 +106,7 @@ INFO_CABINCHIMNEY	The Scythian			Ao lado de uma lagoa profunda, descobrimos uma 
 INFO_CABINWOODPILE	The Scythian			Encontramos uma pilha de lenha, nada de mais.					
 INFO_SPUME	The Scythian			Localizamos as sutis e sussurrantes espumas de um espírito silvano imerso em sono. E agora... como vamos despertá-lo?					
 INFO_NESTBOX	The Scythian			Vimos uma curiosa casa de passarinho, agora lar de uma colmeia de escória e vilania.			13	015.jpg	B1C5F
-INFO_NESTBOXWEATHERED	The Scythian			Vimos uma casa de passarinho desgastada com uma inquietante semelhança a um rosto.					
+INFO_NESTBOXWEATHERED	The Scythian			Vimos uma desgastada casa de passarinho que tinha uma inquietante semelhança com um rosto.					
 INFO_FLAGPOLELOGBRIDGE	The Scythian			Sobre uma ponte de toras no antigo caminho, erguia-se um lúgubre mastro decorado com crânios toscos e angulosos.					
 INFO_GOLDTRIGONALTAR	The Scythian			Além da caverna cavernosa na campina, em uma clareira isolada, avistamos um estranho conjunto de estruturas de pedra.					
 			Archetype/trifecta	... Era esta a Clareira Trigônica? #clareiratrigonica			93	016.jpg	B1D6J
@@ -182,12 +182,12 @@ GRAVE_HOLLOWGHOST	The Scythian			Dentro de uma árvore oca titânica, junto a um
 				"""E não se assuste, não quero apavorar ninguém; é que brilhar assim faz parte de quem sou também."""					
 GRAVE_HOLLOWGHOSTSPRITES	The Scythian			Dentro de uma árvore oca titânica, junto a uma tumba solitária, um fantasma incrível mandou uma rima maluca.			117	028.jpg	E2A80
 				"""Busque os espíritos silvanos no caminho percorrido; siga suas sussurrantes espumas com olhar e ouvido."""					
-				"""Os cinco espíritos silvanos envie ao céu em ascensão; farão um milagre de fulgor e amplidão, e o Trígono buscado virá em revelação."""					
+				"""Envie os cinco espíritos silvanos ao céu em ascensão; operarão um milagre e o Trígono que busca virá em revelação."""					
 GRAVE_HOLLOWGHOSTTRIGON	The Scythian			Dentro de uma árvore oca titânica, junto a uma tumba solitária, um fantasma incrível nos contou umas coisas.			117	028.jpg	E2A80
 				"""Busque um sinal dos espíritos silvanos e entoe a Canção da Espadância no local para revelar um Trígono oculto."""					
 GRAVE_HOLLOWGHOSTTRIGONCOMPLETE	The Scythian			Dentro de uma árvore oca titânica, ao nos aproximarmos de uma tumba solitária, um fantasma incrível apareceu e contou umas coisas.			117	028.jpg	E2A80
 				"""A Canção do Trígono terminou por enquanto. Quando será que voltarei a ouvi-la?"""					
-LOGFELLA_LOSTKEY	The Scythian			Troncadeiro, o lenhador desolado, estava surtando totalmente.					
+LOGFELLA_LOSTKEY	The Scythian			Troncadeiro, o lenhador angustiado, estava surtando totalmente.					
 			AdventureUI/keyItem	Ao que parecia, ele havia perdido a chave da porta do muro de pedra que bloqueava o antigo caminho para Mingi Taw.					
 				E nós tipo... aff. Outra missão de busca? Fala sério, né?					
 				Ele nos contou que estava sentado bem ali, perto do fogo, quando caiu em um profundo sono.					
@@ -219,7 +219,7 @@ GIRL_FOUNDKEY	The Scythian			Em uma trilha junto ao caminho, encontramos Samae, 
 			gourd/gourd	Mencionou uns tênues arco-íris que surgiam à beira do Precipício Perigoso.					
 			adventureUI/megatomeItem	... e então, angustiada, sugeriu que consultássemos o Megatomo caso nos sentíssemos perdidos ou desorientados.					
 LOGFELLA_FOUNDKEYTHOUGHTS	Logfella			Tô super de boa com a Citiana ficar com a chave se isso significa que ela vai dissipar a tempestade.					
-				Devo ter dado uma cochilada em algum momento da história superépica da Citiana. Não sou muito de histórias.					
+				Devo ter dado uma cochilada em algum momento do relato superépico da Citiana. Não sou muito de histórias.					
 				Perguntei na lata para a Citiana sobre sua funesta missão... e ela veio com um papo sobre estepes e o dedo de Deus.					
 GIRL_FOUNDKEYTHOUGHTS	Girl			Enviar mais um ou dois espíritos silvanos ao céu dissipará a incessante tempestade... e então será tempo de milagres! #milagres			129	034.jpg	33A44
 GIRL_SUPERMOTHERTREE	Girl			Ao caminhar em sonhos, há uma calma emocionante quando a lua brilha mais... e quando está escura, as florestas se tornam selvagens.					
@@ -318,7 +318,7 @@ END_HONEST_PSYCHO	The Scythian			No topo de Mingi Taw subimos o Megatomo para a 
 END_HONEST_LOVE	The Scythian			No topo de Mingi Taw subimos o Megatomo para a segurança eterna do Infinito Remoinhado. #honestidade #amor			177	052.jpg	55E2B
 END_HONEST_NOBOOR	The Scythian			No topo de Mingi Taw subimos o Megatomo para a segurança eterna do Infinito Remoinhado. #honestidade #sempatife			178	053.jpg	75G3V
 GIRL_GHOULTHOUGHTS	Girl			Será que a Citiana sabe que é possível deter a Massa Gogolítica tocando seu crânio com espadância? Provavelmente não.					
-				Espero que a Citiana saiba que deve manter pressionado sobre o caminho para dar no pé... se não o fizer, estará frita.					
+				Espero que a Citiana saiba que deve manter pressionado sobre o caminho para dar no pé... se não fizer isso, estará frita.					
 				Onde estou? O que houve? A última coisa de que me lembro é caminhar em sonhos pela floresta quando vi uma perturbadora luz rosa.					
 LOGFELLA_GHOULTHOUGHTS	Logfella			A Citiana continua falando sobre sua funesta missão de abrir uma entrada para o Infinito Remoinhado no topo de Mingi Taw.					
 				Tudo tem sido uma loucura lunática desde que a Citiana apareceu há muitas luas.					
@@ -493,7 +493,7 @@ GIRL_FOUNDBOORKEY	The Scythian		AdventureUI/keyItem	Samae viu a chave que tínha
 ARCHETYPE_GROTTOPARADOX	The Archetype								
 				Uma vez que o humor da lua foi alterado na Gruta Lunar, o					
 ARCHETYPE_KILLBOOR	The Archetype			Agora, imagino que você esteja se perguntando para que serve essa chave. Para ser sincero, não faço a menor ideia.			119	075.jpg	87C5S
-				Não que eu sugira que você tenha tendências sociopatas violentas... hehe... Sei que você tinha suas razões, não é mesmo? #opatifegrisalho					
+				Não que eu sugira que você tenha tendências sociopáticas violentas... hehe... Certamente tinha suas razões, não é mesmo? #opatifegrisalho					
 				Incluímos o Patife Grisalho em S:S&SEP para tentar os participantes a se identificarem como sociopatas violentos.					
 				Fui informado de que o Patife Grisalho foi assassinado... Você sabe algo a respeito? #matanca					
 ARCHETYPE_SPAREBOOR	The Archetype			Agora, imagino que você esteja se perguntando para que serve essa chave. Para ser sincero, não faço a menor ideia.			119	075.jpg	87C5S
@@ -559,7 +559,7 @@ LOGFELLA_CRESCENTWANE	The Scythian			O lenhador não era muito de histórias e a
 				Ele falou de seres imortais do espaço que despertaram na humanidade uma forma rudimentar de transmissão de pensamento linguístico.					
 				Esses imortais deram à humanidade o dom da civilização e, com isso, a condenação de uma inevitável extinção.					
 				Os citas tentaram reprimir a insidiosa propagação da civilização e por isso isolaram o Megatomo com seu protetor imortal.					
-				O imortal tem espreitado nas trevas desde então, até se degenerar no espectro conhecido como a Massa Gogolítica.					
+				O imortal permaneceu nas trevas desde então, degenerando-se até se tornar o espectro conhecido como a Massa Gogolítica.					
 				Provavelmente teria continuado sem parar com esses disparates se não o tivéssemos interrompido respeitosamente.					
 GIRL_CRESCENTWANE	The Scythian			Samae observou a lua minguante. Disse que em breve ela desapareceria e a Lua Sombria reinaria.					
 ARCHETYPE_CRESCENTWANE	The Archetype			O ciclo lunar está quase completo. A Lua Sombria está muito próxima.					
@@ -646,7 +646,7 @@ ARCHETYPE_CREDITS	The Archetype
 				'Less Talk, More Rock: The Native Language of Videogames' foi publicado online no Boing Boing em março de 2010. Você pode procurar no Google.					
 				'The Intoxication of Mythology' foi apresentado por um representante da Superbrothers em 22 de setembro de 2010 no Fantastic Arcade de Austin.					
 				'Aiming for Audiovisual Alchemy' foi apresentado por Jim Guthrie, Kris Piotrowski e um representante da Superbrothers no Gamercamp de Toronto.					
-				Um novo clipe, 'Audience Calibration Procedure', foi publicado em 24 de fevereiro de 2011 para iniciar o lançamento.					
+				Um novo clipe, 'Audience Calibration Procedure', foi publicado na quinta-feira, 24 de fevereiro de 2011, para iniciar o lançamento.					
 				S:S&SEP foi lançado para iPad, iPhone e iPod Touch perto do equinócio da primavera de 2011.					
 				Organizamos o MIDSUMMER ROCKSHOWCASE no TIFF Lightbox de Toronto, com material de S&S ao vivo por Jim Guthrie. Foi muito bacana.					
 				* * * SETE ANOS DEPOIS * * *					
