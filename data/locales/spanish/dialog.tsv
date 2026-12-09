@@ -231,7 +231,7 @@ ARCHETYPE_TREEHINT	The Archetype			Recuerda que ingerir hongos del bosque puede 
 ARCHETYPE_TREEHINT_NINSWITCH	The Archetype			Recuerda que ingerir hongos del bosque puede brindarte una visión oblicua sobre fenómenos criptozoológicos y cosas por el estilo.					
 				Busca las susurrantes espumas de los espíritus silvanos e investiga su entorno.					
 				Una vez que hayas entonado la Canción de Espadancia, quizá te convenga mirar a tu alrededor y observar todo con atención.					
-ARCHETYPE_MUSHROOMHINT	The Archetype			Incluso se ha postulado que los hongos adivinatorios pudieron haber tenido un papel clave en el desarrollo de la psique humana.					
+ARCHETYPE_MUSHROOMHINT	The Archetype			Incluso se ha postulado que los hongos adivinatorios pudieron haber desempeñado un papel clave en el desarrollo de la psique humana.					
 				La evidencia arqueológica indica que el uso chamánico de hongos para la comunión religiosa, adivinación y curación es muy antiguo.					
 				Fisiológicamente, puedes notar sensación de bienestar, percepción agudizada, menos estrés y pérdida de apetito.					
 				Los hongos del bosque podrían ofrecerte una visión oblicua sobre el paradero de un espíritu silvano y sus peculiares detonantes.			60	035.jpg	53A5Y
@@ -317,7 +317,7 @@ END_MOONGROTTO_LOVE	The Scythian			En la cima de Mingi Taw subimos el Megatomo a
 END_HONEST_PSYCHO	The Scythian			En la cima de Mingi Taw subimos el Megatomo a la eterna seguridad del Infinito Arremolinado. #honestidad #psicopata			179	051.jpg	M5C1H
 END_HONEST_LOVE	The Scythian			En la cima de Mingi Taw subimos el Megatomo a la eterna seguridad del Infinito Arremolinado. #honestidad #amor			177	052.jpg	55E2B
 END_HONEST_NOBOOR	The Scythian			En la cima de Mingi Taw subimos el Megatomo a la eterna seguridad del Infinito Arremolinado. #honestidad #sinpatan			178	053.jpg	75G3V
-GIRL_GHOULTHOUGHTS	Girl			¿Sabrá la Escita que es posible detener a la Masa Gogolítica tocando su cráneo con espadancia? Probablemente no.					
+GIRL_GHOULTHOUGHTS	Girl			¿Sabrá la Escita que es posible detener a la Masa Gogolítica tocando su cráneo con espadancia? Supongo que no.					
 				Espero que la Escita sepa que debe mantener presionado sobre el camino para apretar el paso... si no, estará frita.					
 				¿Dónde estoy? ¿Qué pasó? Lo último que recuerdo es que caminaba en sueños por el bosque cuando vi una inquietante luz rosada.					
 LOGFELLA_GHOULTHOUGHTS	Logfella			La Escita sigue hablando sobre su funesto cometido de abrir una entrada al Infinito Arremolinado en la cima de Mingi Taw.					
@@ -634,7 +634,7 @@ ARCHETYPE_CREDITS	The Archetype
 			Logos/DolbyDigital	Dolby y el símbolo de doble D son marcas comerciales de Dolby Laboratories.					
 			Logos/DolbyDigital	Se requiere una solución de audio para PC que contenga Dolby® Digital Live para audio Dolby Digital.					
 			Logos/DigitalSurround	DTS® y DTS Digital Surround® son marcas comerciales registradas de DTS, Inc.					
-				Código programado en C++ y scripts en Lua con tolua++. Mapas y elementos del mundo con herramientas propias de Capy.					
+				Código escrito en C++ y scripts en Lua con tolua++. Mapas y elementos del mundo con herramientas propias de Capy.					
 				Cálculo de fases lunares y algorritmos astronómicos: voidware.com/moon_phase.htm					
 				Entre las API utilizadas en la creación de S:S&SEP están tinyxml, libpng/zlib, SDL, cmake y minizip.					
 				Una versión absurdamente temprana se envió al Independent Games Festival el 1 de noviembre de 2009.					
@@ -644,8 +644,8 @@ ARCHETYPE_CREDITS	The Archetype
 				La primera versión jugable de S:S&SEP se presentó a asistentes y amigos en la GDC 2010 en San Francisco del 9 al 13 de marzo de 2010.					
 				Las primeras imágenes de jugabilidad sin editar de la versión GDC 2010 aparecieron simultáneamente en línea.					
 				'Less Talk, More Rock: The Native Language of Videogames' se publicó en línea en Boing Boing en marzo de 2010. Puedes buscarlo en Google.					
-				La charla 'The Intoxication of Mythology' fue presentada por un representante de Superbrothers el 22 de septiembre de 2010 en el Fantastic Arcade de Austin.					
-				La charla 'Aiming for Audiovisual Alchemy' fue presentada por Jim Guthrie, Kris Piotrowski y un representante de Superbrothers en el Gamercamp de Toronto.					
+				Un representante de Superbrothers presentó 'The Intoxication of Mythology' el 22 de septiembre de 2010 en el Fantastic Arcade de Austin.					
+				Jim Guthrie, Kris Piotrowski y un representante de Superbrothers presentaron 'Aiming for Audiovisual Alchemy' en el Gamercamp de Toronto.					
 				Un nuevo clip, 'Audience Calibration Procedure', se publicó el jueves 24 de febrero de 2011 para iniciar el lanzamiento.					
 				S:S&SEP se lanzó para iPad, iPhone y iPod Touch cerca del equinoccio de primavera de 2011.					
 				Organizamos el MIDSUMMER ROCKSHOWCASE en el TIFF Lightbox de Toronto, con material de S&S en vivo por Jim Guthrie. Estuvo muy bien.					

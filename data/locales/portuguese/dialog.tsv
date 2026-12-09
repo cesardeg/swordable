@@ -231,7 +231,7 @@ ARCHETYPE_TREEHINT	The Archetype			Lembre-se de que o consumo de cogumelos flore
 ARCHETYPE_TREEHINT_NINSWITCH	The Archetype			Lembre-se de que o consumo de cogumelos florestais pode oferecer uma visão oblíqua dos fenômenos criptozoológicos e coisas do tipo.					
 				Busque as sussurrantes espumas dos espíritos silvanos e investigue seu entorno.					
 				Depois de entoar a Canção da Espadância, talvez seja bom olhar ao redor e observar o ambiente.					
-ARCHETYPE_MUSHROOMHINT	The Archetype			Chegou-se a afirmar que cogumelos adivinhatórios podem ter tido um papel importante no desenvolvimento da psique humana.					
+ARCHETYPE_MUSHROOMHINT	The Archetype			Até já se afirmou que os cogumelos adivinhatórios podem ter desempenhado um papel importante no desenvolvimento da psique humana.					
 				Evidências arqueológicas indicam que o uso xamânico de cogumelos para comunhão religiosa, adivinhação e cura é bastante antigo.					
 				Fisiologicamente, você pode notar sensação de bem-estar, percepção aguçada, menos estresse e perda de apetite.					
 				Os cogumelos da floresta podem oferecer uma visão oblíqua sobre o paradeiro de um espírito silvano e seus peculiares gatilhos.			60	035.jpg	53A5Y
@@ -317,7 +317,7 @@ END_MOONGROTTO_LOVE	The Scythian			No topo de Mingi Taw subimos o Megatomo para 
 END_HONEST_PSYCHO	The Scythian			No topo de Mingi Taw subimos o Megatomo para a segurança eterna do Infinito Remoinhado. #honestidade #psicopata			179	051.jpg	M5C1H
 END_HONEST_LOVE	The Scythian			No topo de Mingi Taw subimos o Megatomo para a segurança eterna do Infinito Remoinhado. #honestidade #amor			177	052.jpg	55E2B
 END_HONEST_NOBOOR	The Scythian			No topo de Mingi Taw subimos o Megatomo para a segurança eterna do Infinito Remoinhado. #honestidade #sempatife			178	053.jpg	75G3V
-GIRL_GHOULTHOUGHTS	Girl			Será que a Citiana sabe que é possível deter a Massa Gogolítica tocando seu crânio com espadância? Provavelmente não.					
+GIRL_GHOULTHOUGHTS	Girl			Será que a Citiana sabe que é possível deter a Massa Gogolítica tocando seu crânio com espadância? Acho que não.					
 				Espero que a Citiana saiba que deve manter pressionado sobre o caminho para dar no pé... se não fizer isso, estará frita.					
 				Onde estou? O que houve? A última coisa de que me lembro é caminhar em sonhos pela floresta quando vi uma perturbadora luz rosa.					
 LOGFELLA_GHOULTHOUGHTS	Logfella			A Citiana continua falando sobre sua funesta missão de abrir uma entrada para o Infinito Remoinhado no topo de Mingi Taw.					
@@ -390,7 +390,7 @@ GCLUE_WATERFALLS	Girl			Já reparou que às vezes as palavras soam só como ruí
 GCLUE_HUGETREE	Logfella	AdventureUI/tweetIconGourd		Existem muitos ditados estranhos aqui entre os montanheses do Cáucaso.					
 				Conta-se aqui no Cáucaso que uma floresta precisa do fogo assim como o fogo precisa da árvore.					
 YELLOWTRIGON_COLLECTED	The Scythian			Domamos o Trígono Dourado. Somos os maiores.			85	067.jpg	36G7U
-PINKTRIGON_COLLECTED	The Scythian			Conseguimos o Trígono da Lua Radiante. Contra todas as probabilidades.			155	068.jpg	56F8U
+PINKTRIGON_COLLECTED	The Scythian			Conseguimos o Trígono da Lua Radiante. Contra todas as expectativas.			155	068.jpg	56F8U
 BLUETRIGON_COLLECTED	The Scythian			Conquistamos o Trígono da Lua Sombria. Contra tudo e contra todos.			112	069.jpg	T6G94
 GCLUE_BLUECOLLECTED	Girl	AdventureUI/tweetIconGourd		Parece que todos os espíritos da Lua Sombria foram enviados ao céu, então volta a ser tempo de milagres! Eu amo milagres!					
 JIM_HINT1_OFF	The Scythian			Em uma clareira isolada, encontramos um misterioso músico ao lado de uma fogueira crepitante.					
@@ -494,7 +494,7 @@ ARCHETYPE_GROTTOPARADOX	The Archetype
 				Uma vez que o humor da lua foi alterado na Gruta Lunar, o					
 ARCHETYPE_KILLBOOR	The Archetype			Agora, imagino que você esteja se perguntando para que serve essa chave. Para ser sincero, não faço a menor ideia.			119	075.jpg	87C5S
 				Não que eu sugira que você tenha tendências sociopáticas violentas... hehe... Certamente tinha suas razões, não é mesmo? #opatifegrisalho					
-				Incluímos o Patife Grisalho em S:S&SEP para tentar os participantes a se identificarem como sociopatas violentos.					
+				Incluímos o Patife Grisalho em S:S&SEP para instigar os participantes a se identificarem como sociopatas violentos.					
 				Fui informado de que o Patife Grisalho foi assassinado... Você sabe algo a respeito? #matanca					
 ARCHETYPE_SPAREBOOR	The Archetype			Agora, imagino que você esteja se perguntando para que serve essa chave. Para ser sincero, não faço a menor ideia.			119	075.jpg	87C5S
 				Sim, isso mesmo, é incrível e amamos você demais por isso!					
@@ -554,7 +554,7 @@ LOGFELLA_HALFWANE	The Scythian			O lenhador não era muito de histórias e admit
 GIRL_HALFWANE	The Scythian			Samae disse ter caminhado além do muro de pedra e sentido a terrível presença da Massa Gogolítica.			30	080.jpg	V8B04
 ARCHETYPE_HALFWANE	The Archetype			O ciclo lunar está chegando ao fim e falta menos de uma semana para a Lua Sombria.					
 LOGFELLA_CRESCENTWANE	The Scythian			O lenhador não era muito de histórias e admitiu que elas costumavam lhe dar sono, mas, apesar de tudo, sabia bastante do assunto.					
-				Conhecia a lenda da Massa Gogolítica, o espectro imortal que espreitava nas trevas sob Mingi Taw.					
+				Conhecia a Massa Gogolítica, o espectro imortal que espreitava nas trevas sob Mingi Taw.					
 				Ele nos falou sobre o Infinito Remoinhado, além de nossa compreensão, de onde o Megatomo veio em uma remota Idade da Pedra.					
 				Ele falou de seres imortais do espaço que despertaram na humanidade uma forma rudimentar de transmissão de pensamento linguístico.					
 				Esses imortais deram à humanidade o dom da civilização e, com isso, a condenação de uma inevitável extinção.					
@@ -634,7 +634,7 @@ ARCHETYPE_CREDITS	The Archetype
 			Logos/DolbyDigital	Dolby e o símbolo de duplo D são marcas comerciais da Dolby Laboratories.					
 			Logos/DolbyDigital	É necessária uma solução de áudio para PC contendo Dolby® Digital Live para áudio Dolby Digital.					
 			Logos/DigitalSurround	DTS® e DTS Digital Surround® são marcas comerciais registradas da DTS, Inc.					
-				Código programado em C++ e scripts em Lua com tolua++. Mapas e elementos do mundo com ferramentas próprias da Capy.					
+				Código escrito em C++ e scripts em Lua com tolua++. Mapas e elementos do mundo com ferramentas próprias da Capy.					
 				Cálculo de fases lunares e algorritmos astronômicos: voidware.com/moon_phase.htm					
 				Entre as APIs utilizadas na criação de S:S&SEP estão tinyxml, libpng/zlib, SDL, cmake e minizip.					
 				Uma versão absurdamente inicial foi enviada ao Independent Games Festival em 1º de novembro de 2009.					

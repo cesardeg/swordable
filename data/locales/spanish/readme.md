@@ -511,7 +511,7 @@ Unlike [§12](#spanish-technical-implementations--lqa-reference), the entries be
 | Row & ID | English Source | Reference | Spanish (`es-419`) Adaptation |
 |---|---|---|---|
 | `D101–D102` (`INFO_UNWELLWELL`, `INFO_WELLNESS`) | `The well seemed unwell.` / `All's well that ends well.` | Shakespeare (c. 1604) | `El pozo soltó un sollozo. #pozo #sollozo` / `Bien está lo que bien acaba.` |
-| `D234` (`ARCHETYPE_MUSHROOMHINT`) | `It has even been asserted that divinatory mushrooms...` | Terence McKenna (*Stoned Ape*) | `Incluso se ha postulado que los hongos adivinatorios pudieron haber tenido un papel clave en el desarrollo de la psique humana.` |
+| `D234` (`ARCHETYPE_MUSHROOMHINT`) | `It has even been asserted that divinatory mushrooms...` | Terence McKenna (*Stoned Ape*) | `Incluso se ha postulado que los hongos adivinatorios pudieron haber desempeñado un papel clave en el desarrollo de la psique humana.` |
 | `D283` (`ARCHETYPE_GOLDMASTERINTRO`) | `Confused? Excellent. Keep calm & carry on.` | British poster → *El Chapulín Colorado* | `¿Confusión? Calma, calma, ¡que no panda el cúnico!` |
 | `D372–D373`, `D383` (`GCLUE_*`) | `...known unknowns & the unknown unknowns.` / `unknown nouns` | Donald Rumsfeld (2002) | `Hay dos tipos de incógnitas: las incógnitas conocidas y las incógnitas desconocidas.` / `... los sustantivos incógnitos...` |
 | `D599` (`ARCHETYPE_CREDITS`) | `...leadership & strategery...` | *SNL* / Will Ferrell (2000) | `... liderazgo y estrategería...` |
@@ -572,6 +572,7 @@ Unlike [§12](#spanish-technical-implementations--lqa-reference), the entries be
 - **v2.0** (2026) — Split the monolithic `data/locales/readme.md` into dedicated per-language documentation (`spanish/readme.md` and `portuguese/readme.md`) paired with the global technical and cultural reference in [`../readme.md`](../readme.md).
 - **v2.1** (2026) — Coordinated `es-419` & `pt-BR` grammar and naturalness polish: fixed `D338` participle agreement (`rodeada`), `D050`/`D687` non-personal `presionar estos dos...`, `D145`/`D496` gender-neutral phrasing (`alguien que andaba de turista`, `tendencias sociopáticas violentas`), `D018`/`D529`/`D455` tense and collective agreement, `S175` clinical phrasing (`Ciertas afecciones`), `D466` (`examen médico`), `D406` (`Llevo una eternidad...`), `D175` neutral `es-419` (`desentrañaba`), `D185` tightened couplet rhyme, and `D099`/`D241`/`D424`/`D477` idiomatic phrasing.
 - **v2.2** (2026) — Final LQA & editorial polish pass: smoothed `D185` word order and personal `a` (`Envía a los cinco espíritus silvanos al cielo...`), removed lexical repetition in `D222` (`relato superépico`), refined `D496` adjective (`tendencias sociopáticas violentas`), restored credit details and explicit noun agreement in `D647–D649` and `D663`/`D666–D667`, aligned `S141` spacing and `S161` modal phrasing (`PUEDES PRESIONAR`), and synchronized documentation references (`#guiñoguiño`, `LOGFELLA_HINT_SITTINGDOWN`, `fiestas de Yule`).
+- **v2.3** (2026) — Coordinated naturalness pass: elevated `D234` (`desempeñado un papel clave`), warmed Samae's voice in `D320` (`Supongo que no.`), removed pleonasm in `D637` (`Código escrito`), and rewrote `D647–D648` in concise active voice (`presentó` / `presentaron`).
 
 ---
 
