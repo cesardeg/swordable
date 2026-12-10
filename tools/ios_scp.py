@@ -28,6 +28,7 @@ IOS_APP_SEARCH_ROOTS: tuple[str, ...] = (
     "/var/mobile/Applications",  # Legacy iOS 4–7
 )
 IOS_APP_NAME = "SwordAndSworcery-Uni.app"
+SSH_PASSWORD_ENV_VAR = "SWORCERY_SSH_PASSWORD"
 
 
 def resolve_mobile_font_sources(
@@ -128,22 +129,34 @@ def _common_ssh_options() -> list[str]:
         "ConnectTimeout=10",
         "-o",
         "NumberOfPasswordPrompts=1",
+        # Append legacy SHA-1 algorithms as fallbacks for older jailbroken iOS OpenSSH servers
+        # (e.g. iOS 6–10 Cydia/Telesphoreo) while keeping modern algorithms preferred first.
         "-o",
-        "LogLevel=ERROR",
+        "HostKeyAlgorithms=+ssh-rsa",
+        "-o",
+        "PubkeyAcceptedAlgorithms=+ssh-rsa",
+        "-o",
+        "KexAlgorithms=+diffie-hellman-group14-sha1,diffie-hellman-group1-sha1,diffie-hellman-group-exchange-sha1",
     ]
 
 
-def _run_openssh(cmd: list[str], *, env: dict[str, str]) -> subprocess.CompletedProcess[str]:
+def _run_openssh(
+    cmd: list[str],
+    *,
+    env: dict[str, str],
+    use_askpass: bool,
+) -> subprocess.CompletedProcess[str]:
     run_kwargs: dict[str, object] = {
         "env": env,
-        "stdin": subprocess.DEVNULL,
         "capture_output": True,
         "text": True,
         "check": False,
     }
-    # Detach from controlling TTY on POSIX so OpenSSH always invokes SSH_ASKPASS non-interactively
-    if sys.platform != "win32":
-        run_kwargs["start_new_session"] = True
+    if use_askpass:
+        run_kwargs["stdin"] = subprocess.DEVNULL
+        # Detach from controlling TTY on POSIX so OpenSSH always invokes SSH_ASKPASS non-interactively
+        if sys.platform != "win32":
+            run_kwargs["start_new_session"] = True
 
     return subprocess.run(cmd, **run_kwargs)  # type: ignore[arg-type]
 
@@ -173,10 +186,11 @@ def _discover_remote_app_dir(
     port: int,
     *,
     env: dict[str, str],
+    use_askpass: bool,
 ) -> str:
     probe_cmd = _build_app_probe_command()
     cmd = [ssh_bin, *_common_ssh_options(), "-p", str(port), target, probe_cmd]
-    result = _run_openssh(cmd, env=env)
+    result = _run_openssh(cmd, env=env, use_askpass=use_askpass)
     if result.returncode != 0:
         detail = (result.stderr or result.stdout or "").strip()
         raise SworceryToolError(f"SSH connection to {target}:{port} failed: {detail}")
@@ -196,11 +210,17 @@ def deploy_ios_sftp(
     *,
     port: int = 22,
     username: str = "root",
-    password: str = "alpine",
+    password: Optional[str] = None,
     data_root: Path = DATA_DIR,
     restore_originals: bool = False,
 ) -> None:
-    """Uploads localized TSVs and required fonts to a jailbroken iOS device over OpenSSH/SFTP."""
+    """Uploads localized TSVs and required fonts to a jailbroken iOS device over OpenSSH/SFTP.
+
+    Authentication order:
+      1. Explicit `password` argument (`--ssh-password`).
+      2. `SWORCERY_SSH_PASSWORD` environment variable.
+      3. Standard OpenSSH authentication (SSH keys / `ssh-agent`, or interactive TTY prompt).
+    """
     ssh_bin, sftp_bin = _find_openssh_binaries()
 
     locale = get_locale(locale_code)
@@ -214,14 +234,22 @@ def deploy_ios_sftp(
         include_originals=restore_originals,
     )
     target = f"{username}@{host}"
+    resolved_password = password if password is not None else os.getenv(SSH_PASSWORD_ENV_VAR)
+    use_askpass = bool(resolved_password)
 
     with tempfile.TemporaryDirectory(prefix="sworcery-scp-") as tmp:
         tmp_dir = Path(tmp)
         askpass_script = _create_askpass_script(tmp_dir)
-        ssh_env = _build_ssh_env(askpass_script, password)
+        ssh_env = _build_ssh_env(askpass_script, resolved_password)
 
         logger.info("Connecting to %s:%d via native OpenSSH...", target, port)
-        remote_app_dir = _discover_remote_app_dir(ssh_bin, target, port, env=ssh_env)
+        remote_app_dir = _discover_remote_app_dir(
+            ssh_bin,
+            target,
+            port,
+            env=ssh_env,
+            use_askpass=use_askpass,
+        )
         logger.info("Found remote app bundle: %s", remote_app_dir)
 
         batch_lines: list[str] = []
@@ -262,7 +290,7 @@ def deploy_ios_sftp(
             len(font_sources),
             len(locale.tsv_files),
         )
-        upload_result = _run_openssh(sftp_cmd, env=ssh_env)
+        upload_result = _run_openssh(sftp_cmd, env=ssh_env, use_askpass=use_askpass)
         if upload_result.returncode != 0:
             detail = (upload_result.stderr or upload_result.stdout or "").strip()
             raise SworceryToolError(f"SFTP upload to {target}:{port} failed: {detail}")

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 import tempfile
@@ -8,7 +9,12 @@ from pathlib import Path
 from unittest.mock import patch
 
 from tools.exceptions import MissingDependencyError, SworceryToolError
-from tools.ios_scp import _build_app_probe_command, _sftp_quote, deploy_ios_sftp
+from tools.ios_scp import (
+    SSH_PASSWORD_ENV_VAR,
+    _build_app_probe_command,
+    _sftp_quote,
+    deploy_ios_sftp,
+)
 
 
 class IosScpTests(unittest.TestCase):
@@ -109,6 +115,7 @@ class IosScpTests(unittest.TestCase):
             self.assertEqual(ssh_cmd[0], "/usr/bin/ssh")
             self.assertIn("-p", ssh_cmd)
             self.assertIn("2222", ssh_cmd)
+            self.assertIn("HostKeyAlgorithms=+ssh-rsa", ssh_cmd)
             self.assertNotIn("secret_ios_password", " ".join(ssh_cmd))
             self.assertEqual(ssh_env["SSH_ASKPASS_REQUIRE"], "force")
             self.assertEqual(ssh_env["_SWORCERY_SSH_PASS"], "secret_ios_password")
@@ -148,6 +155,68 @@ class IosScpTests(unittest.TestCase):
                 with self.assertRaises(SworceryToolError) as ctx:
                     deploy_ios_sftp("192.168.1.32", "es", data_root=data_root)
                 self.assertIn("Could not locate SwordAndSworcery-Uni.app", str(ctx.exception))
+
+    def test_deploy_ios_sftp_reads_password_from_env_and_omits_askpass_when_unset(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            data_root = Path(tmp) / "data"
+            (data_root / "locales" / "spanish").mkdir(parents=True)
+            (data_root / "fonts" / "latin").mkdir(parents=True)
+            (data_root / "locales" / "spanish" / "dialog.tsv").write_text(
+                "id\tuser\ticon\tportrait\tEnglish\nD1\tGirl\tico\tLogos/capy\tHola\n",
+                encoding="utf-8",
+            )
+            (data_root / "locales" / "spanish" / "strings.tsv").write_text(
+                "id\tEnglish\nPLAY\tJugar\n",
+                encoding="utf-8",
+            )
+            for fname in ("conduit_itc.fnt", "conduit_itc_2x.fnt", "conduit_itc_4x.fnt"):
+                (data_root / "fonts" / "latin" / fname).write_text("<font/>", encoding="utf-8")
+
+            captured_kwargs: list[dict[str, object]] = []
+
+            def fake_run(cmd: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+                captured_kwargs.append(kwargs)
+                if cmd[0].endswith("ssh"):
+                    return subprocess.CompletedProcess(
+                        cmd,
+                        0,
+                        stdout="/var/containers/Bundle/Application/UUID/SwordAndSworcery-Uni.app\n",
+                        stderr="",
+                    )
+                return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+            # 1. Password unset in both args and env -> no SSH_ASKPASS, no start_new_session
+            with (
+                patch.dict(os.environ, {}, clear=False),
+                patch("tools.ios_scp.shutil.which", side_effect=lambda name: f"/usr/bin/{name}"),
+                patch("tools.ios_scp.subprocess.run", side_effect=fake_run),
+            ):
+                for key in (
+                    SSH_PASSWORD_ENV_VAR,
+                    "SSH_ASKPASS",
+                    "SSH_ASKPASS_REQUIRE",
+                    "_SWORCERY_SSH_PASS",
+                ):
+                    os.environ.pop(key, None)
+                deploy_ios_sftp("192.168.1.32", "es", data_root=data_root)
+                first_env = captured_kwargs[0]["env"]
+                assert isinstance(first_env, dict)
+                self.assertNotIn("SSH_ASKPASS_REQUIRE", first_env)
+                self.assertNotIn("_SWORCERY_SSH_PASS", first_env)
+                self.assertNotIn("start_new_session", captured_kwargs[0])
+
+            # 2. Password provided via SWORCERY_SSH_PASSWORD -> uses SSH_ASKPASS
+            captured_kwargs.clear()
+            with (
+                patch.dict(os.environ, {SSH_PASSWORD_ENV_VAR: "env_secret"}, clear=False),
+                patch("tools.ios_scp.shutil.which", side_effect=lambda name: f"/usr/bin/{name}"),
+                patch("tools.ios_scp.subprocess.run", side_effect=fake_run),
+            ):
+                deploy_ios_sftp("192.168.1.32", "es", data_root=data_root)
+                first_env = captured_kwargs[0]["env"]
+                assert isinstance(first_env, dict)
+                self.assertEqual(first_env["SSH_ASKPASS_REQUIRE"], "force")
+                self.assertEqual(first_env["_SWORCERY_SSH_PASS"], "env_secret")
 
 
 if __name__ == "__main__":

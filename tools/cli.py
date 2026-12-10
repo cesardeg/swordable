@@ -208,8 +208,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_scp.add_argument("--user", default="root", help="SSH username (default: root).")
     p_scp.add_argument(
         "--ssh-password",
-        default="alpine",
-        help="SSH password (default: alpine).",
+        default=None,
+        help="SSH password (defaults to SWORCERY_SSH_PASSWORD env var, or native SSH keys / TTY prompt).",
     )
     p_scp.add_argument(
         "--restore-originals",
