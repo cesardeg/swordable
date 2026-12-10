@@ -401,7 +401,7 @@ The Portuguese localization is written in **Brazilian Portuguese (`pt-BR`)**, wh
 - **Lexicon & Orthography:**
   - Follows PT-BR orthography (AO-1990) and circumflex/acute accentuation (`Trígono`, `psicocosmologia mitopoética`, `fenômenos`, `superépico`, `cocriar`, `20º`, `100%`) and standard Brazilian gaming/everyday vocabulary (`videogame`, `show de rock`, `controle`, `tela`, `cachoeira`, `cogumelo`, `legal`, `galera`).
 - **Cross-Variant Semantic Safety (No *Portunholismos* or Unintended Innuendo):**
-  - **No scatological or anatomical double meanings:** Uses **`operar milagres`** (never `obrar milagres`, which connotes defecation in Portuguese); **`estrela do rock em tempo integral`** (never `pau pra toda obra`, avoiding vulgar connotations of *pau* across the Lusophony); and **`Que desânimo!`** / **`é um fardo`** (instead of scrotal slang `Que saco!` / `é um saco`).
+  - **No scatological or anatomical double meanings:** Uses **`operar milagres`** (never `obrar milagres`, which connotes defecation in Portuguese); **`estrela do rock em tempo integral`** (never `pau pra toda obra`, avoiding vulgar connotations of *pau* across the Lusophony); and **`Que angústia!`** / **`é um fardo`** (instead of scrotal slang `Que saco!` / `é um saco`).
   - **No Spanish calques (*portunholismos*):** Uses idiomatic Portuguese expressions such as `estados de espírito` (not `estados de ânimo`), `sem parar` (not `uma e outra vez`), `Contra todas as expectativas` (not `Contra ventos e marés`), `nos deixou meio irritados` (not `atravessados`), and `em breve ela desapareceria` (not `se iria`).
 
 ---

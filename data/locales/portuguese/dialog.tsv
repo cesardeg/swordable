@@ -201,8 +201,8 @@ ARCHETYPE_LOSTKEYCLUE	The Archetype		AdventureUI/keyItem	Que tal sentar-se junto
 GIRL_LOSTKEYTHOUGHTS	Girl	AdventureUI/tweetIconGourd		Nossa, o Troncadeiro está surtando... O que será que ele tem? Melhor eu sair e deixá-lo em paz.					
 				Vi a Citiana entoar a Canção da Espadância e enviar três espíritos silvanos ao céu. Será que vão ajudar a dissipar a tempestade?					
 LOGFELLA_MORELOSTKEYTHOUGHTS	Logfella			Espero que, caminhando em sonhos, a Citiana encontre minha chave... eu a perdi na margem arenosa de um plácido lago.			62	032.jpg	U3A20
-LOGFELLA_LOSTKEYTHOUGHTS	Logfella			Que desânimo! Queria que não estivesse chovendo... Queria não estar com as botas tão molhadas... Queria poder voltar a cortar lenha.					
-				Era só o que me faltava! Onde foi parar minha chave? Estou com uma raiva e uma vergonha que nem eu me aguento!					
+LOGFELLA_LOSTKEYTHOUGHTS	Logfella			Que angústia! Queria que não estivesse chovendo... Queria não estar com as botas tão molhadas... Queria poder voltar a cortar lenha.					
+				Era só o que me faltava! Onde foi parar minha chave? Que raiva e que vergonha! Estou surtando de vez!					
 LOGFELLA_FOUNDKEY	The Scythian		AdventureUI/keyItem	Troncadeiro estava aliviado de verdade por termos recuperado sua chave perdida do reino crepuscular dos sonhos.					
 				O lenhador se perguntava como tínhamos nos tornado tão espertos e perguntou sobre nossa funesta missão.					
 				Contamos a ele como crescemos nas estepes ao lado de nossas valentes irmãs e irmãos citas.					
@@ -391,7 +391,7 @@ GCLUE_HUGETREE	Logfella	AdventureUI/tweetIconGourd		Existem muitos ditados estra
 				Dizem aqui no Cáucaso que uma floresta precisa do fogo assim como o fogo precisa da árvore.					
 YELLOWTRIGON_COLLECTED	The Scythian			Domamos o Trígono Dourado. Somos os maiores.			85	067.jpg	36G7U
 PINKTRIGON_COLLECTED	The Scythian			Conseguimos o Trígono da Lua Radiante. Contra todas as expectativas.			155	068.jpg	56F8U
-BLUETRIGON_COLLECTED	The Scythian			Conquistamos o Trígono da Lua Sombria. Contra tudo e contra todos.			112	069.jpg	T6G94
+BLUETRIGON_COLLECTED	The Scythian			Conquistamos o Trígono da Lua Sombria. Apesar de tudo.			112	069.jpg	T6G94
 GCLUE_BLUECOLLECTED	Girl	AdventureUI/tweetIconGourd		Parece que todos os espíritos da Lua Sombria foram enviados ao céu, então volta a ser tempo de milagres! Eu amo milagres!					
 JIM_HINT1_OFF	The Scythian			Em uma clareira isolada, encontramos um misterioso músico ao lado de uma fogueira crepitante.					
 JIM_PINKDAWN	The Scythian			Em uma clareira isolada, encontramos um misterioso músico ao lado de uma fogueira crepitante. #jimguthrie					
@@ -674,7 +674,7 @@ ARCHETYPE_CREDITS	The Archetype
 				S:S&SEP foi concebido a partir da psicocosmologia mitopoética das histórias de espada e feitiçaria de Robert E. Howard.					
 				S:S&SEP é um 'Link' com o passado.			167	083.jpg	18E3V
 				S:S&SEP é um primeiro esforço e, sim, é um pouco experimental.					
-				O conceito estético de S:S&SEP é 'a aventura arquetípica de videogame'.					
+				S:S&SEP tem como conceito estético 'a aventura arquetípica de videogame'.					
 				S:S&SEP alude obliquamente a Carl G. Jung e seu fascinante 'Livro Vermelho' em cada maldito canto.					
 				S:S&SEP é uma coisinha engenhosa que não entendo muito bem, mas que acho que todos deveriam jogar.					
 				S:S&SEP é um haiku rudimentar de videogame sobre a vida, o amor e a morte.					

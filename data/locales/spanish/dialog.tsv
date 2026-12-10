@@ -201,7 +201,7 @@ ARCHETYPE_LOSTKEYCLUE	The Archetype		AdventureUI/keyItem	¿Qué tal si te sienta
 GIRL_LOSTKEYTHOUGHTS	Girl	AdventureUI/tweetIconGourd		Vaya, Tronquero está hecho un manojo de nervios... ¿Qué le pasa? Mejor salgo un rato y lo dejo tranquilo.					
 				Vi a la Escita entonar la Canción de Espadancia y enviar tres espíritus silvanos al cielo. ¿Ayudarán a disipar la tormenta?					
 LOGFELLA_MORELOSTKEYTHOUGHTS	Logfella			Espero que, caminando en sueños, la Escita encuentre mi llave... la perdí en la orilla arenosa de un apacible lago.			62	032.jpg	U3A20
-LOGFELLA_LOSTKEYTHOUGHTS	Logfella			¡Qué desdicha! Ojalá no estuviera lloviendo... Ojalá no tuviera las botas tan mojadas... Ojalá pudiera volver a cortar leña.					
+LOGFELLA_LOSTKEYTHOUGHTS	Logfella			¡Qué angustia! Ojalá no estuviera lloviendo... Ojalá no tuviera las botas tan mojadas... Ojalá pudiera volver a cortar leña.					
 				¡Lo que me faltaba! ¿Adónde fue a parar mi llave? ¡Qué rabia y qué vergüenza! ¡Estoy hecho un manojo de nervios!					
 LOGFELLA_FOUNDKEY	The Scythian		AdventureUI/keyItem	Tronquero estaba enormemente aliviado de que hubiéramos recuperado su llave perdida del reino crepuscular de los sueños.					
 				El leñador se preguntaba cómo nos habíamos vuelto tan listos y nos preguntó por nuestro funesto cometido.					
@@ -391,7 +391,7 @@ GCLUE_HUGETREE	Logfella	AdventureUI/tweetIconGourd		Hay un montón de dichos ext
 				Cuentan aquí en el Cáucaso que un bosque necesita un fuego tanto como el fuego necesita al árbol.					
 YELLOWTRIGON_COLLECTED	The Scythian			Domamos el Trigón Dorado. Somos lo máximo.			85	067.jpg	36G7U
 PINKTRIGON_COLLECTED	The Scythian			Conseguimos el Trigón de la Luna Radiante. Contra todo pronóstico.			155	068.jpg	56F8U
-BLUETRIGON_COLLECTED	The Scythian			Conquistamos el Trigón de la Luna Sombría. Contra todo y contra todos.			112	069.jpg	T6G94
+BLUETRIGON_COLLECTED	The Scythian			Conquistamos el Trigón de la Luna Sombría. A pesar de todo.			112	069.jpg	T6G94
 GCLUE_BLUECOLLECTED	Girl	AdventureUI/tweetIconGourd		Parece que todos los espíritus de la Luna Sombría fueron enviados al cielo: ¡vuelve a ser tiempo de milagros! ¡Adoro los milagros!					
 JIM_HINT1_OFF	The Scythian			En un claro oculto, nos encontramos con un misterioso músico junto a un fuego crepitante.					
 JIM_PINKDAWN	The Scythian			En un claro oculto, nos encontramos con un misterioso músico junto a un fuego crepitante. #jimguthrie					
@@ -674,7 +674,7 @@ ARCHETYPE_CREDITS	The Archetype
 				S:S&SEP se concibió a partir de la psicocosmología mitopoética de las historias de espada y hechicería de Robert E. Howard.					
 				S:S&SEP es un 'Link' al pasado.			167	083.jpg	18E3V
 				S:S&SEP es un primer esfuerzo y, sí, es un poco experimental.					
-				El concepto estético de S:S&SEP es 'la aventura arquetípica de videojuego'.					
+				S:S&SEP tiene como concepto estético 'la aventura arquetípica de videojuego'.					
 				S:S&SEP alude oblicuamente a Carl G. Jung y su fascinante 'Libro Rojo' en cada maldito rincón.					
 				S:S&SEP es una cosita ingeniosa que no entiendo del todo, pero que creo que todos deberían jugar.					
 				S:S&SEP es un rudimentario haiku de videojuego sobre la vida, el amor y la muerte.					
