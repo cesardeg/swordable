@@ -230,7 +230,7 @@ ARCHETYPE_TREEHINT	The Archetype			Lembre-se de que o consumo de cogumelos flore
 				Ao entoar a Canção da Espadância, deslize muito suavemente a aura para olhar ao redor (ou leve o cursor à borda da tela ou use as setas).					
 ARCHETYPE_TREEHINT_NINSWITCH	The Archetype			Lembre-se de que o consumo de cogumelos florestais pode oferecer uma visão oblíqua dos fenômenos criptozoológicos e coisas do tipo.					
 				Busque as sussurrantes espumas dos espíritos silvanos e investigue seu entorno.					
-				Depois de entoar a Canção da Espadância, talvez seja bom olhar ao redor e observar o ambiente.					
+				Ao começar a entoar a Canção da Espadância, talvez seja bom olhar ao redor e observar o ambiente.					
 ARCHETYPE_MUSHROOMHINT	The Archetype			Até já se afirmou que os cogumelos adivinhatórios podem ter desempenhado um papel importante no desenvolvimento da psique humana.					
 				Evidências arqueológicas indicam que o uso xamânico de cogumelos para comunhão religiosa, adivinhação e cura é bastante antigo.					
 				Fisiologicamente, você pode notar sensação de bem-estar, percepção aguçada, menos estresse e perda de apetite.					
@@ -240,7 +240,7 @@ ARCHETYPE_TRIGONGROVE	The Archetype			Sente? Começa a entender? Os símbolos es
 				Fui informado de que você ativou o primeiro feixe celestial na Clareira Trigônica.					
 GIRL_CABINSHEEP	The Scythian			Perguntamos a Samae sobre as ovelhas inúteis que ficavam à toa ao redor da cabana e ela comentou que se assustaram há um tempo.					
 			gourd/gourd	Contamos que havíamos enviado cinco espíritos silvanos ao céu e ela nos disse que talvez um tempo de milagres estivesse próximo.					
-				Supusemos que talvez devêssemos investigar a campina onde as ovelhas costumavam ficar à toa.					
+				Achamos que talvez devêssemos ir investigar a campina onde as ovelhas costumavam ficar à toa.					
 LOGFELLA_CABINSHEEP	The Scythian			Troncadeiro sentia que era tempo de milagres e se perguntava se algo incrível estava prestes a acontecer.			79	036.jpg	V3G62
 GIRL_CABINSHEEPTHOUGHTS	Girl			Gente do céu... A chuva parou! Será que a tempestade está começando a se dissipar? Tomara que sim.					
 				Essa tempestade toda está me deixando tão pra baixo. Tem sido tudo tão lúgubre!					
@@ -293,7 +293,7 @@ ARCHETYPE_TRIFECTAINTRO	The Archetype
 				O espectro imortal ainda espreita nas trevas sob Mingi Taw.					
 			Archetype/trifecta	Considere a geometria cósmica da Tríade Trigônica.					
 			MoonCrescent/moonCrescent	Observe o humor da lua.			118	045.jpg	Y4E5Q
-				Nossa pesquisa mostra que os poucos que perseveram na loucura oblíqua que se segue podem se tornar amigos cósmicos para sempre.					
+				Nossa pesquisa mostra que os poucos que resistem à loucura oblíqua que se segue podem se tornar amigos cósmicos para sempre.					
 				Advertimos que, daqui em diante, estaremos monitorando suas ações em relativo silêncio.					
 ARCHETYPE_TRIFECTAOUTRO	The Archetype		Archetype/trifecta	Então você conseguiu domar os dois Trígonos restantes e reconstruiu a Tríade Trigônica?			165	046.jpg	P4B6A
 			Archetype/trifecta	Você é especial e é exatamente por isso que adoro tanto você.					
@@ -305,7 +305,7 @@ ARCHETYPE_GHOULINTRO	The Archetype
 				Bem, aqui estamos. Esta breve sessão marcará o fim do tratamento de S:S&SEP.					
 				A funesta missão da Citiana está quase cumprida.					
 				Infelizmente, o corpo e a psique da Citiana foram gravemente exauridos pela espadância... ela está às portas da morte.			162	047.jpg	J4F7B
-			Archetype/trifecta	Tudo o que resta é revelar os segredos da Clareira Trigônica e subir o Megatomo para o Infinito Remoinhado no topo de Mingi Taw.					
+			Archetype/trifecta	Tudo o que resta é desvendar os segredos da Clareira Trigônica e subir o Megatomo para o Infinito Remoinhado no topo de Mingi Taw.					
 				Pressione 'Jogar' apenas se tiver a coragem de testemunhar o atroz tormento do martírio.					
 END	The Scythian			No topo de Mingi Taw detonamos o Megatomo e o ejetamos no Infinito Remoinhado.					
 END_CHEAT	The Scythian			No topo de Mingi Taw subimos o Megatomo para a segurança eterna do Infinito Remoinhado. #trapaca					
@@ -319,7 +319,7 @@ END_HONEST_LOVE	The Scythian			No topo de Mingi Taw subimos o Megatomo para a se
 END_HONEST_NOBOOR	The Scythian			No topo de Mingi Taw subimos o Megatomo para a segurança eterna do Infinito Remoinhado. #honestidade #sempatife			178	053.jpg	75G3V
 GIRL_GHOULTHOUGHTS	Girl			Será que a Citiana sabe que é possível deter a Massa Gogolítica tocando seu crânio com espadância? Acho que não.					
 				Espero que a Citiana saiba que deve manter pressionado sobre o caminho para dar no pé... se não fizer isso, estará frita.					
-				Onde estou? O que houve? A última coisa de que me lembro é caminhar em sonhos pela floresta quando vi uma perturbadora luz rosa.					
+				Onde estou? O que houve? A última coisa de que me lembro é que estava caminhando em sonhos pela floresta quando vi uma luz rosa arrepiante.					
 LOGFELLA_GHOULTHOUGHTS	Logfella			A Citiana continua falando sobre sua funesta missão de abrir uma entrada para o Infinito Remoinhado no topo de Mingi Taw.					
 				Tudo tem sido uma loucura lunática desde que a Citiana apareceu há muitas luas.					
 LOGFELLA_GHOUL	The Scythian			Perto da Clareira Trigônica, acordamos atordoados de um profundo sono, com Troncadeiro ao nosso lado.			88	054.jpg	J5D44
@@ -403,7 +403,7 @@ JIM_POSTSONG	The Scythian			Jim Guthrie nos ensinou que não se pode negar pensa
 			Archetype/trifecta	Ele nos revelou que tinha um show de rock programado do outro lado do lago em duas semanas.					
 JIM_LOGFELLATHOUGHTS	Logfella			A música soa tão familiar... Onde será que já ouvi isso antes? #1000songs					
 				De repente, uma musiquinha superesquisita, mas genial, me veio à cabeça. #andwegotolder					
-LOGFELLA_JIMTHOUGHTS	Logfella			Tenho essa cançãozinha na cabeça há anos... apenas algumas notas que se repetem sem parar. Eu me pergunto por que será.					
+LOGFELLA_JIMTHOUGHTS	Logfella			Tenho essa cançãozinha na cabeça há anos... apenas algumas notas que se repetem sem parar. O que será que isso quer dizer?					
 ARCHETYPE_OTHERSIDEOFLAKE	The Archetype			Voltar a atravessar o limiar da liminaridade em segurança é simples: procure por lugares familiares e pelo calor do lar.					
 				Se você conseguir estabilizar sua lucidez, poderá cocriar com ela... em vez de combatê-la, resistir a ela e amaldiçoá-la.					
 				Quando há lucidez em um sonho, você percebe quem imaginou ser... mas, se você se identificar com o sonho, cairá no feitiço.					
@@ -420,7 +420,7 @@ MIRACLE1_YELLOWTRIGONCOLLECTED	The Scythian			Em uma campina ensolarada, ficamos
 LOGFELLA_YELLOWTRIGONCOLLECTED	The Scythian			Atordoados e sem uma lembrança clara, acordamos de um profundo sono.					
 			triangle/Triangle	Nós nos lembramos do milagre da campina e do nosso encontro com o Trígono Dourado...					
 			triangle/Triangle	... Que novos poderes teríamos recebido?					
-			triangle/Triangle	Troncadeiro ficou totalmente impressionado com o quão incrível e estranha a luta contra o Trígono Dourado soava.			81	071.jpg	R7C14
+			triangle/Triangle	Troncadeiro ficou de queixo caído com o nosso relato da luta incrível e maluca contra o Trígono Dourado.			81	071.jpg	R7C14
 			triangle/Triangle	Ele se perguntava se talvez o Trígono pudesse estar relacionado aos lúgubres mistérios além do portão de ferro da campina...					
 				Mas Troncadeiro não era fã de lúgubres mistérios, então preferiu ir para casa cortar lenha. #lenhando					
 LOGFELLA_BEFOREYELLOWBEAM	The Scythian			Troncadeiro estava muito feliz porque a tempestade havia se dissipado e louco para voltar a cortar lenha.					
@@ -480,7 +480,7 @@ MIRACLE3_DARKMOONTRIGONCOLLECTED	The Scythian			Além disso... carregar o Megato
 				Quando amainaram a luz e o som, aparecemos encharcados pela chuva fria no meio de um parlamento de árvores.					
 GIRL_DARKMOONTRIGONCOLLECTED	The Scythian		Archetype/trifecta	Falamos com Samae sobre nosso encontro onírico com o Trígono da Lua Sombria e nossa intenção de reconstruir a Tríade Trigônica.					
 				Contamos como destroçamos o odioso ataque de arco-íris do Trígono da Lua Sombria e ela mandou um 'que incrível'.					
-				Não pareceu se importar em ouvir nossas histórias alucinantes.					
+				Não pareceu se importar em ouvir nossas histórias malucas.					
 LOGFELLA_DARKMOONTRIGONCOLLECTED	The Scythian			O lenhador notava que tantas caminhadas oníricas e milagres haviam cobrado um preço alto da nossa saúde física.					
 			Archetype/trifecta	Troncadeiro nos perguntou se tínhamos visitado o Cachorreiro na Clareira Trigônica... Talvez pudéssemos ativar outro feixe celestial?					
 ARCHETYPE_DARKMOONTRIGONCOLLECTED	The Archetype			Agora a pergunta é... o que vem a seguir?					
@@ -506,7 +506,7 @@ LOGFELLA_FOUNDATION	Logfella			...
 SCYTHIAN_FOUNDATION	The Scythian			Despertamos um espírito silvano em uma lagoa profunda com lírios ao lado da cabana de pedra. Não sabemos o que significa.					
 				Sob uma incessante tempestade, aprendemos a entoar a Canção da Espadância e a despertar um espírito silvano adormecido.					
 				Espera... por que estou falando no singular? Não era para a história ser no plural? #erratadeedicao					
-				Meus pensamentos estão em ordem cronológica? Será que pensei isso há poucos segundos...?					
+				Meus pensamentos estão em ordem cronológica, conforme os pensei? Então isso deve ser o que eu pensava há alguns segundos?					
 				Isso é o Megatomo? Ele absorve 'transmissões de pensamento linguístico'? Estou lendo meus pensamentos enquanto os penso? Hmm...					
 GIRL_FOUNDATION	Girl			...					
 				...					
@@ -554,7 +554,7 @@ LOGFELLA_HALFWANE	The Scythian			O lenhador não era muito de histórias e admit
 GIRL_HALFWANE	The Scythian			Samae disse ter caminhado além do muro de pedra e sentido a terrível presença da Massa Gogolítica.			30	080.jpg	V8B04
 ARCHETYPE_HALFWANE	The Archetype			O ciclo lunar está chegando ao fim e falta menos de uma semana para a Lua Sombria.					
 LOGFELLA_CRESCENTWANE	The Scythian			O lenhador não era muito de histórias e admitiu que elas costumavam lhe dar sono, mas, apesar de tudo, sabia bastante do assunto.					
-				Conhecia a Massa Gogolítica, o espectro imortal que espreitava nas trevas sob Mingi Taw.					
+				Sabia da Massa Gogolítica, o espectro imortal que espreitava nas trevas sob Mingi Taw.					
 				Ele nos falou sobre o Infinito Remoinhado, além de nossa compreensão, de onde o Megatomo veio em uma remota Idade da Pedra.					
 				Ele falou de seres imortais do espaço que despertaram na humanidade uma forma rudimentar de transmissão de pensamento linguístico.					
 				Esses imortais deram à humanidade o dom da civilização e, com isso, a condenação de uma inevitável extinção.					
@@ -566,7 +566,7 @@ ARCHETYPE_CRESCENTWANE	The Archetype			O ciclo lunar está quase completo. A Lua
 DARKMOONLOOMS_ARCHETYPE	The Archetype			A Lua Sombria se aproxima. O fim do ciclo lunar está muito perto.					
 DARKMOONBEGINS_ARCHETYPE	The Archetype			Contemple: a Lua Sombria!			94	076.jpg	I7F69
 DARKMOON_GIRLTHOUGHTS	Girl			Ao caminhar em sonhos, encontrei um parlamento de árvores atingido por um raio e senti a presença de algo profundamente sagrado.					
-DARKMOON_LOGFELLATHOUGHTS	Logfella			Ontem à noite, ouvi o som de uma música vibrante que se filtrava pelos bosques atrás da minha cabana. Que diabos é isso?					
+DARKMOON_LOGFELLATHOUGHTS	Logfella			Ontem à noite, ouvi o som de uma música pulsante que se filtrava pelos bosques atrás da minha cabana de pedra. Que diabos é isso?					
 DARKMOON_DOGFELLATHOUGHTS	Dogfella			Au Au Au. Em meu estado de sono, só vislumbrei as sutis e sussurrantes espumas dos espíritos silvanos.					
 AMPHITHEATRE_OUTRO	The Scythian			Reconstruímos a Tríade Trigônica e agora somos heróis.			164	081.jpg	48G1Q
 RABBITS_3MURDERS	The Scythian			Inexplicavelmente, assassinamos 3 coelhos indefesos.					
@@ -647,7 +647,7 @@ ARCHETYPE_CREDITS	The Archetype
 				'The Intoxication of Mythology' foi apresentado por um representante da Superbrothers em 22 de setembro de 2010 no Fantastic Arcade de Austin.					
 				'Aiming for Audiovisual Alchemy' foi apresentado por Jim Guthrie, Kris Piotrowski e um representante da Superbrothers no Gamercamp de Toronto.					
 				Um novo clipe, 'Audience Calibration Procedure', foi publicado na quinta-feira, 24 de fevereiro de 2011, para iniciar o lançamento.					
-				S:S&SEP foi lançado para iPad, iPhone e iPod Touch perto do equinócio da primavera de 2011.					
+				S:S&SEP foi lançado para iPad, iPhone e iPod Touch perto do equinócio de março de 2011.					
 				Organizamos o MIDSUMMER ROCKSHOWCASE no TIFF Lightbox de Toronto, com material de S&S ao vivo por Jim Guthrie. Foi muito bacana.					
 				* * * SETE ANOS DEPOIS * * *					
 				Desde então, Jim Guthrie forneceu música para vários videogames e filmes, além de lançar alguns discos.					
@@ -659,7 +659,7 @@ ARCHETYPE_CREDITS	The Archetype
 				* * * DOZE ANOS DEPOIS * * *					
 				S:S&SEP foi desempoeirado e atualizado para garantir que o jogo continuasse funcionando nos sistemas operacionais mais recentes.					
 				A Superbrothers continua sendo um pequeno estúdio de arte e design de videogames em seu 20º ano, operando dos bosques do Quebec e da costa oeste do Canadá.					
-				Desde S:S&SEP, Superbrothers e Jim Guthrie contribuíram para Sound Shapes (2012) (Queasy Games) (PlayStation + PC).					
+				Após S:S&SEP, Superbrothers e Jim Guthrie contribuíram para Sound Shapes (2012) (Queasy Games) (PlayStation + PC).					
 				A Superbrothers lançou JETT: The Far Shore + Given Time (2021/2023) (PlayStation + PC), uma saga sci-fi de estilo soviético com músicas de scntfc.					
 				Em 2023, um novo projeto de pixels está sendo gestado na Superbrothers.					
 				A Capy Games lançou o hiperativo rebobinador de tempo Super Time Force Ultra (2014) (PlayStation + PC + Xbox).					
@@ -676,7 +676,7 @@ ARCHETYPE_CREDITS	The Archetype
 				S:S&SEP é um primeiro esforço e, sim, é um pouco experimental.					
 				O conceito estético de S:S&SEP é 'a aventura arquetípica de videogame'.					
 				S:S&SEP alude obliquamente a Carl G. Jung e seu fascinante 'Livro Vermelho' em cada maldito canto.					
-				S:S&SEP é uma coisinha engenhosa que realmente não entendo, mas que acho que todos deveriam jogar.					
+				S:S&SEP é uma coisinha engenhosa que não entendo muito bem, mas que acho que todos deveriam jogar.					
 				S:S&SEP é um haiku rudimentar de videogame sobre a vida, o amor e a morte.					
 				S:S&SEP é um corte seleto de mitos e sonhos.					
 				S:S&SEP foi criado tendo em mente um público amplo e culto.					

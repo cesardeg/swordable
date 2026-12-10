@@ -1,7 +1,7 @@
 id	user	icon	portrait	English	Japanese	Final Notes	pic	Filenames	Codes
 GIRL_TONGUES	Girl			Lejos de las estepas de Escitia, asoladas por la guerra, conocimos a una chica de cabello oscuro en un prado soleado. #holamundo			72	001.jpg	Z0E1Q
 				Los montañeses del Cáucaso la llamaban Samae, y parecía muy simpática. #obvio					
-SIGN_TADPOL	The Scythian			"""El hogar está donde el fuego arde."" #threegutrecordsx100pre"					
+SIGN_TADPOL	The Scythian			"""Hogar es donde arde el fuego."" #threegutrecordsx100pre"					
 SIGN_WALL	The Scythian			"""Escitia, Cimeria, Asiria y Persia: todos son reinos de los hombres. Mingi Taw es el Reino de la Nube."""					
 SIGN_CHASM	The Scythian			Al borde del Precipicio Peligroso se erguía una piedra tallada con el glifo de una espada alzada al cielo bajo los colores del arcoíris.					
 				Los escitas aborrecemos los arcoíris. #odiososarcoiris			21	002.jpg	40C27
@@ -157,7 +157,7 @@ GRAVE_LOGBRIDGEGHOST	The Scythian			En un matorral cercano al antiguo camino, ju
 				"""Habíamos oído hablar de la entrada al Infinito Arremolinado en la cima de Mingi Taw y pensamos que sería genial verlo."""					
 			triangle/Triangle	"""Así que bueno, domamos el Trigón Dorado y le echamos un vistazo al Claro Trigónico antes de ir por el Trigón de la Luna Radiante."""					
 				"""Lo de encontrar el Trigón de la Luna Radiante no fue muy bien... nos perdimos por completo, la verdad."""					
-				"""Poco a poco comprendimos el valor del ciclo lunar y su influencia en los espíritus que duermen en los reinos del crepúsculo."""					
+				"""Poco a poco comprendimos la importancia del ciclo lunar y su influencia en los espíritus que duermen en los reinos del crepúsculo."""					
 				"""Así que nos sentamos aquí a observar el humor de la luna para aprender cuándo, dónde y cómo actuar."""			7	026.jpg	Q2D6P
 				"""Morimos de aburrimiento esperando que cambiara el humor de la luna."""					
 				"""Bueno... en realidad, morimos por una discusión que tuvimos por puro aburrimiento."""					
@@ -202,7 +202,7 @@ GIRL_LOSTKEYTHOUGHTS	Girl	AdventureUI/tweetIconGourd		Vaya, Tronquero está hech
 				Vi a la Escita entonar la Canción de Espadancia y enviar tres espíritus silvanos al cielo. ¿Ayudarán a disipar la tormenta?					
 LOGFELLA_MORELOSTKEYTHOUGHTS	Logfella			Espero que, caminando en sueños, la Escita encuentre mi llave... la perdí en la orilla arenosa de un apacible lago.			62	032.jpg	U3A20
 LOGFELLA_LOSTKEYTHOUGHTS	Logfella			¡Qué desdicha! Ojalá no estuviera lloviendo... Ojalá no tuviera las botas tan mojadas... Ojalá pudiera volver a cortar leña.					
-				¡Lo que me faltaba! ¿Adónde fue a parar mi llave? ¡Estoy tan molesto y avergonzado que ya ni me aguanto!					
+				¡Lo que me faltaba! ¿Adónde fue a parar mi llave? ¡Qué rabia y qué vergüenza! ¡Estoy hecho un manojo de nervios!					
 LOGFELLA_FOUNDKEY	The Scythian		AdventureUI/keyItem	Tronquero estaba enormemente aliviado de que hubiéramos recuperado su llave perdida del reino crepuscular de los sueños.					
 				El leñador se preguntaba cómo nos habíamos vuelto tan listos y nos preguntó por nuestro funesto cometido.					
 				Le contamos cómo crecimos en las estepas junto a nuestras valientes hermanas y hermanos escitas.					
@@ -230,7 +230,7 @@ ARCHETYPE_TREEHINT	The Archetype			Recuerda que ingerir hongos del bosque puede 
 				Al entonar la Canción de Espadancia, desliza con suma suavidad el aura para mirar alrededor (o acerca el cursor al borde o usa las flechas).					
 ARCHETYPE_TREEHINT_NINSWITCH	The Archetype			Recuerda que ingerir hongos del bosque puede brindarte una visión oblicua sobre fenómenos criptozoológicos y cosas por el estilo.					
 				Busca las susurrantes espumas de los espíritus silvanos e investiga su entorno.					
-				Una vez que hayas entonado la Canción de Espadancia, quizá te convenga mirar a tu alrededor y observar todo con atención.					
+				Una vez que empieces a entonar la Canción de Espadancia, quizá te convenga mirar a tu alrededor y observar todo con atención.					
 ARCHETYPE_MUSHROOMHINT	The Archetype			Incluso se ha postulado que los hongos adivinatorios pudieron haber desempeñado un papel clave en el desarrollo de la psique humana.					
 				La evidencia arqueológica indica que el uso chamánico de hongos para la comunión religiosa, adivinación y curación es muy antiguo.					
 				Fisiológicamente, puedes notar sensación de bienestar, percepción agudizada, menos estrés y pérdida de apetito.					
@@ -260,7 +260,7 @@ ARCHETYPE_GOLDTRIGONHINTTWO	The Archetype			Golpea los proyectiles psiónicos de
 				La inescrutable lógica del Trigón Dorado se ha cobrado las almas de quienes te precedieron... todos ellos carecían de tenacidad y coraje.					
 ARCHETYPE_GOLDTRIGONHINTTHREE	The Archetype			El Trigón Dorado debe ser domado. No hay otra opción.					
 				En el tercer patrón, golpea los pequeños proyectiles triangulares con la espada y esquiva los ataques de rayo.					
-				En el segundo patrón, espera su ataque de rayo y presiona el botón del escudo en el momento adecuado para esquivarlo.					
+				En el segundo patrón, espera un ataque de rayo y presiona el botón del escudo en el momento adecuado para esquivarlo.					
 				En el primer patrón, blande la espada para devolver la bola de energía.					
 ARCHETYPE_BRIGHTTRIGONHINTONE	The Archetype			Quizá notaste que el Trigón de la Luna Radiante fulmina desde lo alto... Espera el momento justo y presiona el escudo para esquivar.			144	041.jpg	84E11
 ARCHETYPE_BRIGHTTRIGONHINTTWO	The Archetype			El patrón final del Trigón de la Luna Radiante requerirá que golpees los proyectiles con la espada y esquives sus ataques de rayo cargados.					
@@ -293,7 +293,7 @@ ARCHETYPE_TRIFECTAINTRO	The Archetype
 				El espectro inmortal aún acecha en la oscuridad bajo Mingi Taw.					
 			Archetype/trifecta	Considera la geometría cósmica de la Tríada Trigónica.					
 			MoonCrescent/moonCrescent	Observa el humor de la luna.			118	045.jpg	Y4E5Q
-				Nuestra investigación muestra que los pocos que perseveran en la locura oblicua que sigue pueden volverse amigos cósmicos para siempre.					
+				Nuestra investigación muestra que los pocos que resisten la locura oblicua que sigue pueden volverse amigos cósmicos para siempre.					
 				Se advierte que de aquí en adelante estaremos monitoreando tus acciones en relativo silencio.					
 ARCHETYPE_TRIFECTAOUTRO	The Archetype		Archetype/trifecta	Entonces, ¿domaste los dos Trigones restantes y reconstruiste la Tríada Trigónica?			165	046.jpg	P4B6A
 			Archetype/trifecta	Eres especial y por eso mismo te quiero tanto.					
@@ -336,7 +336,7 @@ AMPHITHEATRE_RIGHT	The Scythian	AdventureUI/tweetIconInfo		Estos dos bromistas a
 GOURD_MOUNTAINMEADOW	The Scythian	AdventureUI/tweetIconGourd	gourd/gourd	Despertamos a un espíritu silvano en la fértil tierra de un prado donde pastaban cuatro pares de ovejas inútiles.			52	056.jpg	15B63
 GOURD_CABIN	The Scythian	AdventureUI/tweetIconGourd	gourd/gourd	Entonamos la Canción de Espadancia y despertamos a un espíritu silvano de las frescas aguas de un estanque profundo. ¡Qué raro!			50	057.jpg	G5F78
 GOURD_UPSLOPEWOODSONE	The Scythian	AdventureUI/tweetIconGourd	gourd/gourd	Despertamos a un espíritu silvano en una curiosa casita de pájaros rodeada de tres aves cantoras empapadas.					
-GOURD_UPSLOPEWOODSTWO	The Scythian	AdventureUI/tweetIconGourd	gourd/gourd	Despertamos a un espíritu silvano junto a un sólido puente de troncos, donde cuatro pares de árboles se alzan sobre un impetuoso río.					
+GOURD_UPSLOPEWOODSTWO	The Scythian	AdventureUI/tweetIconGourd	gourd/gourd	Despertamos a un espíritu silvano junto a un sólido puente de troncos, donde cuatro pares de árboles se alzan sobre un río.					
 GOURD_UPSLOPEWOODSFOUR	The Scythian	AdventureUI/tweetIconGourd	gourd/gourd	Despertamos a un espíritu silvano entre dos odiosos arcoíris al borde del Precipicio Peligroso.					
 GOURD_WATERFALLS	The Scythian	AdventureUI/tweetIconGourd	gourd/gourd	Mientras la Luna Sombría reina, despertamos a un espíritu silvano rodeado por cinco cascadas.					
 GOURD_MOUNTAINTOP	The Scythian	AdventureUI/tweetIconGourd	gourd/gourd	Mientras la Luna Sombría reina, despertamos a un espíritu silvano entre la maleza en lo alto de un peñasco rocoso.					
@@ -403,9 +403,9 @@ JIM_POSTSONG	The Scythian			Jim Guthrie nos enseñó que no se pueden negar los 
 			Archetype/trifecta	Nos habló de un concierto de rock que tenía programado al otro lado del lago dentro de dos semanas.					
 JIM_LOGFELLATHOUGHTS	Logfella			La canción suena tan familiar... ¿Dónde la habré escuchado antes? #1000songs					
 				De repente, tengo una cancioncita rarísima pero genial en la cabeza. #andwegotolder					
-LOGFELLA_JIMTHOUGHTS	Logfella			Llevo una eternidad con esta cancioncita en la cabeza... solo unas pocas notas que se repiten una y otra vez. Me pregunto por qué será.					
+LOGFELLA_JIMTHOUGHTS	Logfella			Llevo una eternidad con esta cancioncita en la cabeza... solo unas pocas notas que se repiten una y otra vez. ¿Qué querrá decir?					
 ARCHETYPE_OTHERSIDEOFLAKE	The Archetype			Volver a cruzar sin riesgo el umbral de la liminalidad es sencillo: busca los lugares familiares y el calor del hogar.					
-				Si logras estabilizar tu lucidez, podrás cocrear con ella... en lugar de combatirla, resistirla y maldecirla.					
+				Si logras estabilizar tu lucidez, podrás cocrear con ella... en lugar de combatirla, resistirte a ella y maldecirla.					
 				Cuando hay lucidez en un sueño, notas quién has imaginado ser... pero si te identificas con el sueño, caerás bajo el embrujo.					
 				Incluso en un sueño conocido hay nuevos lugares que explorar y nuevas conexiones que descubrir... si sigues confiando.					
 GIRL_MOONGROTTOCOMMENT	Girl			Siento como si el cosmos se hubiera saltado un latido y ahora todo estuviera un poquito... desfasado.					
@@ -420,11 +420,11 @@ MIRACLE1_YELLOWTRIGONCOLLECTED	The Scythian			En un prado soleado, quedamos conf
 LOGFELLA_YELLOWTRIGONCOLLECTED	The Scythian			Aturdidos y sin un recuerdo claro, despertamos de un profundo sueño.					
 			triangle/Triangle	Recordamos el milagro del prado y nuestro encuentro con el Trigón Dorado...					
 			triangle/Triangle	... ¿Qué nuevos poderes se nos habrían concedido?					
-			triangle/Triangle	Tronquero quedó impresionado por lo increíble y extraño que sonaba el combate contra el Trigón Dorado.			81	071.jpg	R7C14
+			triangle/Triangle	Tronquero quedó boquiabierto con nuestro relato del combate increíble y alocado contra el Trigón Dorado.			81	071.jpg	R7C14
 			triangle/Triangle	Se preguntaba si el Trigón Dorado tendría algo que ver con los lúgubres misterios más allá del portón de hierro del prado.					
 				Pero a Tronquero no le gustaban los lúgubres misterios, así que prefirió irse a casa y cortar leña. #leñando					
 LOGFELLA_BEFOREYELLOWBEAM	The Scythian			Tronquero estaba muy contento de que la tormenta se hubiera disipado y con muchas ganas de volver a cortar leña.					
-				Nos preguntó si teníamos idea sobre el portón de hierro que bloqueaba la cueva cavernosa del prado... ¿Qué podría haber detrás?					
+				Nos preguntó si teníamos idea sobre el portón de hierro que bloqueaba la cueva cavernosa del prado... ¿Qué sería aquello?					
 LOGFELLA_YELLOWTRIGONTHOUGHTS	Logfella			Qué raro... Veo un haz celestial dorado tras el prado... ¿Alguien habrá descubierto los secretos del Claro Trigónico?			89	072.jpg	67F24
 LOGFELLA_URSULAMEADOW	Logfella			Estoy realmente preocupado por la Escita; parece estar hecha pedazos.					
 SCYTHIAN_YELLOWTRIGONCOLLECTED_OFF	The Scythian			El leñador y su hija velaron por nosotros mientras recuperábamos el conocimiento.					
@@ -480,7 +480,7 @@ MIRACLE3_DARKMOONTRIGONCOLLECTED	The Scythian			Además... cargar con el Megatom
 				Cuando amainaron la luz y el sonido, aparecimos empapados por la fría lluvia en medio de un parlamento de árboles.					
 GIRL_DARKMOONTRIGONCOLLECTED	The Scythian		Archetype/trifecta	Hablamos con Samae del encuentro onírico con el Trigón de la Luna Sombría y de reconstruir la Tríada Trigónica.					
 				Le contamos cómo habíamos destrozado el odioso ataque de arcoíris del Trigón de la Luna Sombría y nos soltó un 'qué genial'.					
-				No parecía molestarle escuchar nuestras historias alucinantes.					
+				No parecía molestarle escuchar nuestras historias disparatadas.					
 LOGFELLA_DARKMOONTRIGONCOLLECTED	The Scythian			El leñador notaba que tantos paseos oníricos y milagros habían pasado factura a nuestra salud física.					
 			Archetype/trifecta	Tronquero nos preguntó si habíamos visitado a Perrero en el Claro Trigónico... ¿Quizá podríamos activar otro haz celestial?					
 ARCHETYPE_DARKMOONTRIGONCOLLECTED	The Archetype			Ahora la pregunta es... ¿qué sigue?					
@@ -506,7 +506,7 @@ LOGFELLA_FOUNDATION	Logfella			...
 SCYTHIAN_FOUNDATION	The Scythian			Despertamos a un espíritu silvano en un estanque profundo con lirios junto a una choza de piedra. No sabemos qué significa.					
 				Bajo una incesante tormenta, aprendimos a entonar la Canción de Espadancia y a despertar a un espíritu silvano dormido.					
 				Espera... ¿por qué hablo en singular? ¿No se supone que la historia va en plural? #erratadeedicion					
-				¿Mis pensamientos van en orden cronológico? ¿Esto es lo que pensaba hace unos segundos...?					
+				¿Mis pensamientos están en orden cronológico, tal como los pensé? Entonces, ¿esto era lo que pensaba hace unos segundos?					
 				¿Esto es el Megatomo? ¿Absorbe 'transmisiones de pensamiento lingüístico'? ¿Estoy leyendo mis pensamientos mientras los pienso? Hmm...					
 GIRL_FOUNDATION	Girl			...					
 				...					
@@ -526,7 +526,7 @@ LOGFELLA_CRESCENTWAX	The Scythian			El leñador habló de sus paseos oníricos p
 GIRL_CRESCENTWAX	The Scythian			Samae estaba emocionada. ¡Hoy comenzaba un nuevo mes lunar! Ansiaba pasar largos días sentada sobre rocas.					
 ARCHETYPE_CRESCENTWAX	The Archetype			Apareció un fino gajo de luna creciente, marcando el inicio de un nuevo ciclo lunar de veintiocho días.			118	045.jpg	Y4E5Q
 LOGFELLA_HALFWAX	The Scythian			El leñador admitió que sí, de hecho, había cortado una buena cantidad de leña en su vida.					
-				Habló de inviernos gélidos y nevadas profundas aquí, en las majestuosas montañas del Cáucaso, que se alzan sobre las estepas de Escitia.					
+				Habló de inviernos gélidos y nieves profundas aquí, en las majestuosas montañas del Cáucaso, que se alzan sobre las estepas de Escitia.					
 				Esperaba tener suficiente comida y leña para sobrevivir a los largos y fríos meses venideros.					
 GIRL_HALFWAX	The Scythian			"""Anoche soñé que caminaba por el bosque y moría de antojo de un pastelito, pero no había ni uno solo."""			108	078.jpg	07D87
 ARCHETYPE_HALFWAX	The Archetype			Algunos folcloristas lunáticos afirman que no existe una relación causal entre la locura y el humor de la luna.					
@@ -554,7 +554,7 @@ LOGFELLA_HALFWANE	The Scythian			El leñador no era mucho de historias y admiti�
 GIRL_HALFWANE	The Scythian			Samae dijo haber caminado más allá del muro de piedra y sentido la terrible presencia de la Masa Gogolítica.			30	080.jpg	V8B04
 ARCHETYPE_HALFWANE	The Archetype			El ciclo lunar está llegando a su fin y falta menos de una semana para la Luna Sombría.					
 LOGFELLA_CRESCENTWANE	The Scythian			El leñador no era mucho de historias y admitió que solían darle sueño, pero, pese a todo, sabía bastante del tema.					
-				Conocía a la Masa Gogolítica, el espectro inmortal que acechaba en la oscuridad bajo Mingi Taw.					
+				Sabía de la Masa Gogolítica, el espectro inmortal que acechaba en la oscuridad bajo Mingi Taw.					
 				Nos habló del Infinito Arremolinado, más allá de nuestra comprensión, de donde provino el Megatomo en una remota Edad de Piedra.					
 				Habló de seres inmortales del espacio que despertaron en la humanidad una forma rudimentaria de transmisión de pensamiento lingüístico.					
 				Estos inmortales dieron a la humanidad el don de la civilización y, con ello, la condena de una inevitable extinción.					
@@ -566,7 +566,7 @@ ARCHETYPE_CRESCENTWANE	The Archetype			El ciclo lunar está casi completo. La Lu
 DARKMOONLOOMS_ARCHETYPE	The Archetype			La Luna Sombría se avecina. El final del ciclo lunar está muy cerca.					
 DARKMOONBEGINS_ARCHETYPE	The Archetype			¡Contempla! Es la Luna Sombría.			94	076.jpg	I7F69
 DARKMOON_GIRLTHOUGHTS	Girl			Al caminar en sueños, me encontré con un parlamento de árboles azotado por un rayo y sentí la presencia de algo profundamente sagrado.					
-DARKMOON_LOGFELLATHOUGHTS	Logfella			Anoche escuché el sonido de una música vibrante que se filtraba por los bosques detrás de mi choza. ¿Qué rayos es eso?					
+DARKMOON_LOGFELLATHOUGHTS	Logfella			Anoche escuché el sonido de una música palpitante que se filtraba por los bosques detrás de mi choza de piedra. ¿Qué rayos es eso?					
 DARKMOON_DOGFELLATHOUGHTS	Dogfella			Guau Guau Guau. En mi estado de sueño solo vislumbré las sutiles y susurrantes espumas de los espíritus silvanos.					
 AMPHITHEATRE_OUTRO	The Scythian			Reconstruimos la Tríada Trigónica y ahora somos héroes.			164	081.jpg	48G1Q
 RABBITS_3MURDERS	The Scythian			Inexplicablemente, hemos asesinado a 3 conejos indefensos.					
@@ -647,7 +647,7 @@ ARCHETYPE_CREDITS	The Archetype
 				Un representante de Superbrothers presentó 'The Intoxication of Mythology' el 22 de septiembre de 2010 en el Fantastic Arcade de Austin.					
 				Jim Guthrie, Kris Piotrowski y un representante de Superbrothers presentaron 'Aiming for Audiovisual Alchemy' en el Gamercamp de Toronto.					
 				Un nuevo clip, 'Audience Calibration Procedure', se publicó el jueves 24 de febrero de 2011 para iniciar el lanzamiento.					
-				S:S&SEP se lanzó para iPad, iPhone y iPod Touch cerca del equinoccio de primavera de 2011.					
+				S:S&SEP se lanzó para iPad, iPhone y iPod Touch cerca del equinoccio de marzo de 2011.					
 				Organizamos el MIDSUMMER ROCKSHOWCASE en el TIFF Lightbox de Toronto, con material de S&S en vivo por Jim Guthrie. Estuvo muy bien.					
 				* * * SIETE AÑOS DESPUÉS * * *					
 				Desde entonces, Jim Guthrie ha proporcionado música para varios videojuegos y películas, además de lanzar algunos discos.					
@@ -659,7 +659,7 @@ ARCHETYPE_CREDITS	The Archetype
 				* * * DOCE AÑOS DESPUÉS * * *					
 				S:S&SEP fue desempolvado y actualizado para asegurar que el juego siguiera funcionando en los últimos sistemas operativos.					
 				Superbrothers sigue siendo un pequeño estudio de arte y diseño de videojuegos en su 20.º año; opera desde los bosques de Quebec y la costa oeste de Canadá.					
-				Desde S:S&SEP, Superbrothers y Jim Guthrie contribuyeron a Sound Shapes (2012) (Queasy Games) (PlayStation + PC).					
+				Después de S:S&SEP, Superbrothers y Jim Guthrie contribuyeron a Sound Shapes (2012) (Queasy Games) (PlayStation + PC).					
 				Superbrothers lanzó JETT: The Far Shore + Given Time (2021/2023) (PlayStation + PC), una saga de ciencia ficción de estilo soviético con música de scntfc.					
 				En 2023, un nuevo proyecto de píxeles se gesta en Superbrothers.					
 				Capy Games lanzó el hiperactivo rebobinador de tiempo Super Time Force Ultra (2014) (PlayStation + PC + Xbox).					
@@ -676,7 +676,7 @@ ARCHETYPE_CREDITS	The Archetype
 				S:S&SEP es un primer esfuerzo y, sí, es un poco experimental.					
 				El concepto estético de S:S&SEP es 'la aventura arquetípica de videojuego'.					
 				S:S&SEP alude oblicuamente a Carl G. Jung y su fascinante 'Libro Rojo' en cada maldito rincón.					
-				S:S&SEP es una cosita ingeniosa que realmente no entiendo, pero que creo que todos deberían jugar.					
+				S:S&SEP es una cosita ingeniosa que no entiendo del todo, pero que creo que todos deberían jugar.					
 				S:S&SEP es un rudimentario haiku de videojuego sobre la vida, el amor y la muerte.					
 				S:S&SEP es un corte selecto de mitos y sueños.					
 				S:S&SEP se creó pensando en un público amplio y culto.					

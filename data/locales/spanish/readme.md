@@ -429,7 +429,7 @@ The Spanish localization is anchored in **Neutral Latin American Spanish (`es-41
 | **231** | `TWITTER_SELECT_MSG` | `PLEASE SELECT A TWITTER ACCOUNT` | `"POR FAVOR, SELECCIONA UNA CUENTA DE TWITTER"` | iOS Twitter dialog prompt |
 | **232** | `TWITTER_NO_ACCOUNTS` | `There are no Twitter accounts configured on this device.` | `No hay cuentas de Twitter configuradas en este dispositivo.` | iOS system account check message |
 | **233** | `TWITTER_REQUESTING` | `REQUESTING ACCESS...` | `SOLICITANDO ACCESO...` | iOS OAuth/permission modal status |
-| **234** | `TAP_QUESTION` | `TAP?` | `¿PRESIONAR?` | iOS/Mobile touch tutorial prompt |
+| **234** | `TAP_QUESTION` | `TAP?` | `¿TOCAR?` | iOS/Mobile touch tutorial prompt |
 | **235** | `EXIT_TITLE` | `Exit #sworcery?` | `¿Salir de #espadancia?` | PC / Steam exit confirmation dialog title |
 | **236** | `EXIT_PROMPT` | `Are you sure you want to exit?` | `¿De verdad quieres salir?` | PC / Steam exit confirmation dialog body |
 
@@ -486,7 +486,7 @@ Unlike [§12](#spanish-technical-implementations--lqa-reference), the entries be
 
 | Row & ID | English Source | Reference | Spanish (`es-419`) Adaptation |
 |---|---|---|---|
-| `D004` (`SIGN_TADPOL`) | `"""Home is where the hearth is."" #threegutrecords4ever"` | Three Gut Records + *heart/hearth* pun | `"""El hogar está donde arde el fuego."" #threegutrecordsx100pre"` |
+| `D004` (`SIGN_TADPOL`) | `"""Home is where the hearth is."" #threegutrecords4ever"` | Three Gut Records + *heart/hearth* pun | `"""Hogar es donde arde el fuego."" #threegutrecordsx100pre"` |
 | `D035` | `...to move it move it move it.` | *"I Like to Move It"* / *Madagascar* (2005) | `¡y a mover, mover el bote!` *(Note: `D041` & `D321` use natural haste idiom `apretar el paso`.)* |
 | `D127` (`INFO_CABINRECORD`) | `#theballadofthespacebabies` | Jim Guthrie OST flagship track | Kept as `#theballadofthespacebabies` |
 | `D170` (`GRAVE_CHASMGHOST`) | `...Andre The Giant assembled a posse...` | André the Giant / Shepard Fairey | `André 'El Gigante' juntó a su gente...` |

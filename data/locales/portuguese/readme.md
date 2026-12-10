@@ -436,7 +436,7 @@ The Portuguese localization is written in **Brazilian Portuguese (`pt-BR`)**, wh
 | **231** | `TWITTER_SELECT_MSG` | `PLEASE SELECT A TWITTER ACCOUNT` | `"POR FAVOR, SELECIONE UMA CONTA DO TWITTER"` | iOS Twitter dialog prompt |
 | **232** | `TWITTER_NO_ACCOUNTS` | `There are no Twitter accounts configured on this device.` | `Não há contas do Twitter configuradas neste dispositivo.` | iOS system account check message |
 | **233** | `TWITTER_REQUESTING` | `REQUESTING ACCESS...` | `SOLICITANDO ACESSO...` | iOS OAuth/permission modal status |
-| **234** | `TAP_QUESTION` | `TAP?` | `PRESSIONAR?` | iOS/Mobile touch tutorial prompt |
+| **234** | `TAP_QUESTION` | `TAP?` | `TOCAR?` | iOS/Mobile touch tutorial prompt |
 | **235** | `EXIT_TITLE` | `Exit #sworcery?` | `Sair de #espadancia?` | PC / Steam exit confirmation dialog title |
 | **236** | `EXIT_PROMPT` | `Are you sure you want to exit?` | `Você realmente deseja sair?` | PC / Steam exit confirmation dialog body |
 
