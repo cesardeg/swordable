@@ -1,0 +1,55 @@
+// =============================================================================
+// Design Tokens — Sworcery Caucasus Dusk Theme
+// =============================================================================
+
+// Palette — Backgrounds
+$color-bg-deep: #19242b;
+$color-bg-sky-top: #4f6b71;
+$color-bg-sky-mid: #374f55;
+$color-bg-mid: #25383c;
+$color-bg-panel: #202e35;
+
+// Palette — Borders
+$color-border: #364c53;
+$color-border-bright: #58757b;
+
+// Palette — Accents
+$color-accent: #d4dab4;
+$color-accent-dim: #89916f;
+$color-accent-soft: rgb(212 218 180 / 12%);
+$color-accent-hover: rgb(212 218 180 / 20%);
+$color-accent-glow: rgb(212 218 180 / 18%);
+
+// Palette — Foreground & Sky
+$color-text-main: #daedf4;
+$color-text-dim: #a3bcc2;
+$color-text-muted: #769399;
+$color-moon: #ddf0f7;
+
+// Palette — Semantic Danger
+$color-danger: #d47669;
+$color-danger-dim: #7d3e36;
+$color-danger-glow: rgb(192 57 43 / 20%);
+
+// Typography
+$font-mono: 'Share Tech Mono', monospace;
+$font-display: 'Cinzel', serif;
+
+// Sizing & Radii
+$control-height: 42px;
+$radius-xs: 2px;
+$radius-sm: 3px;
+$radius-md: 5px;
+$radius-lg: 8px;
+$radius-window: 10px;
+
+// Z-index scale
+$z-overlay-texture: 0;
+$z-atmosphere: 1;
+$z-content: 2;
+$z-floating: 10;
+$z-modal: 100;
+
+// Transitions
+$transition-fast: 0.2s ease;
+$transition-normal: 0.25s ease;

@@ -1,0 +1,70 @@
+@use '@/styles/tokens' as tokens;
+@use '@/styles/mixins' as mixins;
+
+.body {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 28px 20px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgb(192 57 43 / 12%);
+  border: 1px solid var(--danger-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+  color: var(--danger);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  @include mixins.font-mono(10px, 0.2em);
+
+  color: var(--danger);
+  text-transform: uppercase;
+}
+
+.message {
+  @include mixins.font-mono(11px, 0.02em);
+
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  @include mixins.font-mono(10px, 0.03em);
+
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  max-height: 140px;
+  overflow-y: auto;
+  user-select: text;
+}
+
+.okButton {
+  @include mixins.modal-button(
+    rgb(192 57 43 / 8%),
+    var(--danger-dim),
+    var(--danger),
+    rgb(192 57 43 / 16%),
+    0 0 16px tokens.$color-danger-glow
+  );
+}

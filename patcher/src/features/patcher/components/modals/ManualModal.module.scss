@@ -1,0 +1,67 @@
+@use '@/styles/tokens' as tokens;
+@use '@/styles/mixins' as mixins;
+
+.body {
+  padding: 20px 36px 14px;
+  overflow-y: auto;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.stepNum {
+  @include mixins.font-display(13px, 400, 0.06em);
+
+  color: var(--accent-dim);
+  flex-shrink: 0;
+  padding-top: 1px;
+  min-width: 24px;
+}
+
+.stepContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stepTitle {
+  @include mixins.font-mono(11px, 0.1em);
+
+  color: var(--text-main);
+  text-transform: uppercase;
+}
+
+.stepDesc {
+  @include mixins.font-mono(10.5px, 0.04em);
+
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+.understoodButton {
+  @include mixins.modal-button(
+    var(--accent-soft),
+    var(--accent-dim),
+    var(--accent),
+    var(--accent-hover),
+    0 0 16px var(--accent-glow)
+  );
+
+  &:hover {
+    border-color: var(--accent);
+  }
+}

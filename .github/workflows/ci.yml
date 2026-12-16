@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_call:
+    inputs:
+      locales:
+        type: string
+        required: false
+        default: 'all'
+      release_tag:
+        type: string
+        required: false
+        default: ''
+    outputs:
+      locales:
+        description: 'JSON array of target locale codes'
+        value: ${{ jobs.validate.outputs.locales }}
+      release_include:
+        description: 'JSON array of per-locale release metadata objects'
+        value: ${{ jobs.validate.outputs.release_include }}
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Locales, Frontend & Rust
+    runs-on: ubuntu-latest
+    outputs:
+      locales: ${{ steps.matrix.outputs.locales }}
+      release_include: ${{ steps.matrix.outputs.release_include }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install system dependencies (7-Zip & Tauri Linux libs)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full libgtk-3-dev libwebkit2gtk-4.1-dev librsvg2-dev patchelf
+          sudo apt-get install -y libayatana-appindicator3-dev || sudo apt-get install -y libappindicator3-dev
+
+      - name: Validate locale TSVs & run Python tests
+        run: |
+          python -m tools validate
+          python -m unittest discover -s tools/tests -v
+
+      - name: Compute dynamic locale build & release matrix
+        id: matrix
+        env:
+          INPUT_LOCALES: ${{ inputs.locales }}
+          INPUT_TAG: ${{ inputs.release_tag }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from tools.release import build_release_matrix
+
+          matrix = build_release_matrix(
+              os.environ.get("INPUT_LOCALES") or "all",
+              os.environ.get("INPUT_TAG") or "",
+          )
+          release_include = [
+              {
+                  "locale": item["locale"],
+                  "release_tag": item["release_tag"],
+                  "release_name": item["release_name"],
+              }
+              for item in matrix["include"]
+          ]
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"locales={json.dumps(matrix['locales'])}\n")
+              out.write(f"release_include={json.dumps(release_include)}\n")
+          PY
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: patcher/package-lock.json
+
+      - name: Lint, typecheck, test & build React frontend
+        working-directory: ./patcher
+        run: |
+          npm ci
+          npm run check
+          npm run build
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: patcher/src-tauri
+
+      - name: Lint & test Rust backend
+        run: |
+          cargo clippy --manifest-path patcher/src-tauri/Cargo.toml --all-targets -- -D warnings
+          cargo test --manifest-path patcher/src-tauri/Cargo.toml

@@ -1,0 +1,15 @@
+{
+    "productName": "Sworcery Español",
+    "identifier": "com.cesardeg.sworcery-patcher-es",
+    "app": {
+        "windows": [
+            {
+                "title": "Sworcery — Traducción al español",
+                "width": 520,
+                "height": 620,
+                "decorations": true,
+                "resizable": false
+            }
+        ]
+    }
+}

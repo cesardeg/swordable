@@ -1,0 +1,50 @@
+@use '@/styles/tokens' as tokens;
+@use '@/styles/mixins' as mixins;
+
+@keyframes moon-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 14px rgb(221 240 247 / 45%));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 26px rgb(221 240 247 / 78%));
+  }
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 28px;
+  width: 100%;
+  justify-content: center;
+}
+
+.moonPixel {
+  width: 48px;
+  height: 48px;
+  position: relative;
+  flex-shrink: 0;
+  animation: moon-glow 4s ease-in-out infinite;
+}
+
+.titles {
+  text-align: left;
+}
+
+.gameTitle {
+  @include mixins.font-display(18px, 600, 0.06em);
+
+  color: var(--moon);
+  line-height: 1.3;
+  text-shadow: 0 0 20px rgb(200 232 240 / 30%);
+}
+
+.gameSubtitle {
+  @include mixins.font-display(10.5px, 400, 0.2em);
+
+  color: var(--text-dim);
+  margin-top: 6px;
+  text-transform: uppercase;
+}

@@ -1,0 +1,84 @@
+@use 'tokens' as tokens;
+
+@mixin font-mono($size: 11px, $tracking: 0.04em) {
+  font-family: tokens.$font-mono;
+  font-size: $size;
+  letter-spacing: $tracking;
+}
+
+@mixin font-display($size: 18px, $weight: 600, $tracking: 0.06em) {
+  font-family: tokens.$font-display;
+  font-size: $size;
+  font-weight: $weight;
+  letter-spacing: $tracking;
+}
+
+@mixin field-label {
+  @include font-mono(10px, 0.18em);
+
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+@mixin control-container {
+  height: var(--control-height);
+  border: 1px solid var(--border-bright);
+  border-radius: tokens.$radius-md;
+  background: rgb(20 30 36 / 62%);
+  transition:
+    border-color tokens.$transition-normal,
+    box-shadow tokens.$transition-normal;
+}
+
+@mixin primary-action-surface {
+  background: rgb(25 36 43 / 72%);
+  border: 1px solid var(--accent-dim);
+  border-radius: tokens.$radius-md;
+  color: var(--accent);
+  box-shadow: 0 0 12px var(--accent-soft);
+  cursor: pointer;
+  transition:
+    background tokens.$transition-fast,
+    border-color tokens.$transition-fast,
+    box-shadow tokens.$transition-fast,
+    transform 0.1s ease,
+    opacity tokens.$transition-fast;
+
+  &:disabled {
+    opacity: 0.5;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  &:hover:not(:disabled) {
+    background: rgb(45 62 58 / 85%);
+    border-color: var(--accent);
+    box-shadow: 0 0 20px var(--accent-glow);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+}
+
+@mixin modal-button($bg, $border-color, $text-color, $hover-bg, $hover-shadow) {
+  @include font-mono(11px, 0.18em);
+
+  height: var(--control-height);
+  padding: 0 44px;
+  background: $bg;
+  border: 1px solid $border-color;
+  border-radius: tokens.$radius-md;
+  color: $text-color;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition:
+    background tokens.$transition-fast,
+    box-shadow tokens.$transition-fast,
+    border-color tokens.$transition-fast;
+
+  &:hover {
+    background: $hover-bg;
+    box-shadow: $hover-shadow;
+  }
+}
