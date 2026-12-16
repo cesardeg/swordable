@@ -131,6 +131,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     strategy:
       fail-fast: false
       matrix:
@@ -151,6 +153,11 @@ jobs:
 
       - name: Generate SHA256 checksums for ${{ matrix.locale }}
         run: python -m tools checksums release-artifacts
+
+      - name: Generate artifact attestations for ${{ matrix.locale }}
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: release-artifacts/*
 
       - name: Publish draft GitHub Release (${{ matrix.release_tag }})
         uses: softprops/action-gh-release@v2
