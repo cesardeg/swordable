@@ -185,7 +185,11 @@ def package_release_assets(
     dest_dir = output_dir.resolve()
     dest_dir.mkdir(parents=True, exist_ok=True)
 
-    release_dir = patcher_dir / "src-tauri" / "target" / "release"
+    target_root = patcher_dir / "src-tauri" / "target"
+    if resolved_os == "macos" and resolved_arch == "universal":
+        release_dir = target_root / "universal-apple-darwin" / "release"
+    else:
+        release_dir = target_root / "release"
     bundle_dir = release_dir / "bundle"
     created: list[Path] = []
 

@@ -203,6 +203,32 @@ class ReleasePackagingTests(unittest.TestCase):
             with zipfile.ZipFile(assets[0], "r") as zf:
                 self.assertTrue(any(name.endswith("MacOS/sworcery-patcher") for name in zf.namelist()))
 
+    def test_packages_macos_universal_app_bundle_zip(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            patcher_dir = root / "patcher"
+            app_dir = (
+                patcher_dir
+                / "src-tauri/target/universal-apple-darwin/release/bundle/macos"
+                / "Sworcery Português.app/Contents/MacOS"
+            )
+            app_dir.mkdir(parents=True)
+            (app_dir / "sworcery-patcher").write_bytes(b"FAT_UNIVERSAL_BIN")
+
+            out_dir = root / "final-assets"
+            assets = package_release_assets(
+                "pt",
+                out_dir,
+                tag="v1.0.0",
+                target_os="macos",
+                arch="universal",
+                patcher_dir=patcher_dir,
+            )
+
+            self.assertEqual([p.name for p in assets], ["Sworcery-PT-v1.0.0-macOS-universal.zip"])
+            with zipfile.ZipFile(assets[0], "r") as zf:
+                self.assertTrue(any(name.endswith("MacOS/sworcery-patcher") for name in zf.namelist()))
+
     def test_missing_artifact_raises_validation_error(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(ValidationError):
