@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import type { DetectedInstallation, PatcherGateway } from '@/features/patcher';
+import type { DetectedInstallation, PatcherGateway, PatchStatusReport } from '@/features/patcher';
 
 export function createMockPatcherGateway(overrides: Partial<PatcherGateway> = {}): PatcherGateway {
   return {
@@ -9,7 +9,9 @@ export function createMockPatcherGateway(overrides: Partial<PatcherGateway> = {}
     resolveCanonicalPath: vi.fn<(path: string) => Promise<string | null>>(() =>
       Promise.resolve(null),
     ),
-    checkPatchStatus: vi.fn<(path: string) => Promise<boolean>>(() => Promise.resolve(false)),
+    checkPatchStatus: vi.fn<(path: string) => Promise<PatchStatusReport | boolean>>(() =>
+      Promise.resolve(false),
+    ),
     installPatch: vi.fn<(path: string) => Promise<void>>(() => Promise.resolve()),
     removePatch: vi.fn<(path: string) => Promise<void>>(() => Promise.resolve()),
     pickDirectory: vi.fn<(defaultPath?: string) => Promise<string | null>>(() =>

@@ -93,7 +93,7 @@ describe('PatcherWindow & GamePathCombobox integration', () => {
     expect(combobox.value).toBe('D:\\Epic Games\\Sworcery\\res');
     expect(screen.getByTestId('detected-store-badge')).toHaveTextContent('● Epic Games');
     expect(
-      await screen.findByRole('button', { name: 'Actualizar traducción' }),
+      await screen.findByRole('button', { name: 'Reinstalar traducción' }),
     ).toBeInTheDocument();
 
     // Pick a custom folder via the highlighted Folder Picker button (passes full current path as defaultPath)
@@ -177,13 +177,15 @@ describe('PatcherWindow & GamePathCombobox integration', () => {
 
     const dialog = await screen.findByRole('dialog');
     expect(
-      within(dialog).getByText('¡Listo! La traducción al español ya está instalada.'),
+      within(dialog).getByText(
+        /¡Listo! Traducción instalada\.\s*Abre o reinicia el juego para que surta efecto\./,
+      ),
     ).toBeInTheDocument();
 
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
-    expect(screen.getByRole('button', { name: 'Actualizar traducción' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Reinstalar traducción' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Quitar traducción' })).toBeInTheDocument();
   });
 
@@ -283,7 +285,9 @@ describe('PatcherWindow & GamePathCombobox integration', () => {
     await user.click(screen.getByRole('button', { name: 'Quitar traducción' }));
     const statusDialog = await screen.findByRole('dialog');
     expect(
-      within(statusDialog).getByText('¡Listo! Tu juego volvió a su idioma original.'),
+      within(statusDialog).getByText(
+        /¡Listo! Idioma original restaurado\.\s*Abre o reinicia el juego para que surta efecto\./,
+      ),
     ).toBeInTheDocument();
 
     await user.click(within(statusDialog).getByRole('button', { name: 'Aceptar' }));
@@ -337,7 +341,7 @@ describe('PatcherWindow & GamePathCombobox integration', () => {
         await vi.advanceTimersByTimeAsync(1100);
       });
 
-      expect(screen.getByRole('button', { name: 'Actualizar traducción' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Reinstalar traducción' })).toBeInTheDocument();
     } finally {
       vi.useRealTimers();
     }
@@ -368,7 +372,7 @@ describe('PatcherWindow & GamePathCombobox integration', () => {
 
     // Cross-locale (`es` on disk, `pt` patcher): shows "Instalar tradução" as a brand-new install
     const installPtBtn = await screen.findByRole('button', { name: 'Instalar tradução' });
-    expect(screen.queryByRole('button', { name: 'Atualizar tradução' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Reinstalar tradução' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Remover tradução' })).not.toBeInTheDocument();
 
     await user.click(installPtBtn);
@@ -376,11 +380,13 @@ describe('PatcherWindow & GamePathCombobox integration', () => {
 
     const dialog = await screen.findByRole('dialog');
     expect(
-      within(dialog).getByText('Pronto! A tradução para o português já está instalada.'),
+      within(dialog).getByText(
+        /Pronto! Tradução instalada\.\s*Abra ou reinicie o jogo para aplicar as alterações\./,
+      ),
     ).toBeInTheDocument();
 
     await user.keyboard('{Escape}');
-    expect(screen.getByRole('button', { name: 'Atualizar tradução' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Reinstalar tradução' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Remover tradução' })).toBeInTheDocument();
   });
 
@@ -433,5 +439,50 @@ describe('PatcherWindow & GamePathCombobox integration', () => {
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(helpBtn).toHaveFocus();
+  });
+
+  it('shows versioned update CTA when a newer patch version is available and transitions to reinstall after updating', async () => {
+    const user = userEvent.setup();
+    let installedVersion = '1.0.0';
+
+    const gateway = createMockPatcherGateway({
+      detectAllInstallations: vi.fn(() =>
+        Promise.resolve([
+          {
+            path: '/Games/Steam/Sworcery/res',
+            canonical_path: '/Games/Steam/Sworcery/res',
+            store: 'Steam',
+          },
+        ]),
+      ),
+      checkPatchStatus: vi.fn(() =>
+        Promise.resolve({
+          installed: true,
+          installed_locale: 'es',
+          target_locale: 'es',
+          installed_version: installedVersion,
+          target_version: '1.1.0',
+          update_available: installedVersion !== '1.1.0',
+          has_any_patch: true,
+          has_backup: true,
+        }),
+      ),
+      installPatch: vi.fn(() => {
+        installedVersion = '1.1.0';
+        return Promise.resolve();
+      }),
+    });
+
+    renderWithProviders(<PatcherWindow pollIntervalMs={0} />, { gateway, locale: 'es' });
+
+    const updateBtn = await screen.findByRole('button', { name: 'Actualizar a v1.1.0' });
+    expect(screen.getByText('Traducción · Español · v1.1.0')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Quitar traducción' })).toBeInTheDocument();
+
+    await user.click(updateBtn);
+    await user.keyboard('{Escape}');
+
+    expect(screen.getByRole('button', { name: 'Reinstalar traducción' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Actualizar a v1.1.0' })).not.toBeInTheDocument();
   });
 });

@@ -80,7 +80,7 @@
   border: none;
   outline: none;
   padding: 0 10px 0 14px;
-  color: var(--accent);
+  color: var(--text-main);
   transition: color tokens.$transition-normal;
 
   &::placeholder {
@@ -89,8 +89,8 @@
 }
 
 .isDetected {
-  border-color: var(--accent-dim);
-  box-shadow: 0 0 12px var(--accent-soft);
+  border-color: var(--border-bright);
+  box-shadow: inset 0 1px 4px rgb(0 0 0 / 45%);
 }
 
 .error {
@@ -113,7 +113,7 @@
   padding: 0;
   background: transparent;
   border: none;
-  color: var(--accent-dim);
+  color: var(--text-dim);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -123,8 +123,8 @@
     background tokens.$transition-fast;
 
   &:hover {
-    color: var(--accent);
-    background: rgb(212 218 180 / 8%);
+    color: var(--text-main);
+    background: rgb(218 237 244 / 8%);
   }
 }
 
@@ -139,7 +139,7 @@
 }
 
 .browseBtn {
-  @include mixins.primary-action-surface;
+  @include mixins.secondary-utility-surface;
 
   width: var(--control-height);
   height: 100%;

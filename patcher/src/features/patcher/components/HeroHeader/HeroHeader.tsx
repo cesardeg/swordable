@@ -1,8 +1,13 @@
 import { useI18n } from '@/shared/i18n/I18nContext';
 import styles from './HeroHeader.module.scss';
 
-export function HeroHeader() {
+export interface HeroHeaderProps {
+  readonly version?: string | null;
+}
+
+export function HeroHeader({ version }: HeroHeaderProps) {
   const { t } = useI18n();
+  const subtitle = version ? `${t('app.subtitle')} · v${version}` : t('app.subtitle');
 
   return (
     <header className={styles.hero}>
@@ -27,7 +32,7 @@ export function HeroHeader() {
 
       <div className={styles.titles}>
         <h1 className={styles.gameTitle}>{t('app.hero_title')}</h1>
-        <p className={styles.gameSubtitle}>{t('app.subtitle')}</p>
+        <p className={styles.gameSubtitle}>{subtitle}</p>
       </div>
     </header>
   );

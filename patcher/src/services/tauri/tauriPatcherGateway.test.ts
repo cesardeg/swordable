@@ -43,8 +43,18 @@ describe('tauriPatcherGateway', () => {
   });
 
   it('invokes check_patch_status, install_patch, and remove_patch with expected arguments', async () => {
-    invokeMock.mockResolvedValueOnce(true);
-    await expect(gateway.checkPatchStatus('/games/sworcery')).resolves.toBe(true);
+    const sampleReport = {
+      installed: true,
+      installed_locale: 'es',
+      target_locale: 'es',
+      installed_version: '1.0.0',
+      target_version: '1.1.0',
+      update_available: true,
+      has_any_patch: true,
+      has_backup: true,
+    };
+    invokeMock.mockResolvedValueOnce(sampleReport);
+    await expect(gateway.checkPatchStatus('/games/sworcery')).resolves.toEqual(sampleReport);
     expect(invokeMock).toHaveBeenCalledWith('check_patch_status', { path: '/games/sworcery' });
 
     invokeMock.mockResolvedValueOnce(undefined);

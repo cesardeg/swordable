@@ -9,6 +9,17 @@ import { CaucasusBackdrop } from './CaucasusBackdrop';
 import { useI18n } from '@/shared/i18n/I18nContext';
 import styles from './PatcherWindow.module.scss';
 
+function normalizeDisplayVersion(raw?: string | null): string | null {
+  const trimmed = raw?.trim() ?? '';
+  if (!trimmed) {
+    return null;
+  }
+  const stripped = trimmed.replace(/^[vV](?=\S)/, '');
+  return stripped.length > 0 ? stripped : null;
+}
+
+const BUILD_APP_VERSION = normalizeDisplayVersion(import.meta.env.VITE_APP_VERSION);
+
 export interface PatcherWindowProps {
   readonly pollIntervalMs?: number;
 }
@@ -16,6 +27,7 @@ export interface PatcherWindowProps {
 export function PatcherWindow({ pollIntervalMs }: PatcherWindowProps) {
   const { t } = useI18n();
   const controller = usePatcherController(pollIntervalMs !== undefined ? { pollIntervalMs } : {});
+  const displayVersion = controller.targetVersion ?? BUILD_APP_VERSION;
 
   return (
     <>
@@ -33,7 +45,7 @@ export function PatcherWindow({ pollIntervalMs }: PatcherWindowProps) {
         </button>
 
         <div className={styles.body}>
-          <HeroHeader />
+          <HeroHeader version={displayVersion} />
 
           <div className={styles.divider} role="separator" />
 
@@ -54,6 +66,7 @@ export function PatcherWindow({ pollIntervalMs }: PatcherWindowProps) {
 
           <PatchActions
             validationStatus={controller.validationStatus}
+            targetVersion={displayVersion}
             isMutating={controller.isMutating}
             onInstall={() => {
               void controller.installPatch();

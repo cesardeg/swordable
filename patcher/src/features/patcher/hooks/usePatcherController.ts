@@ -19,6 +19,8 @@ export interface PatcherControllerState {
   readonly activeDetectedIndex: number;
   readonly activeDetectedStore: string | null;
   readonly validationStatus: PatchValidationStatus;
+  readonly installedVersion: string | null;
+  readonly targetVersion: string | null;
   readonly isMutating: boolean;
   readonly modal: PatcherModalState;
   readonly errorTriggerCount: number;
@@ -29,6 +31,12 @@ export interface PatcherControllerState {
   readonly removePatch: () => Promise<void>;
   readonly openManualModal: () => void;
   readonly closeModal: () => void;
+}
+
+interface PatchEvaluation {
+  readonly status: PatchValidationStatus;
+  readonly installedVersion: string | null;
+  readonly targetVersion: string | null;
 }
 
 const DEFAULT_POLL_INTERVAL_MS = 2000;
@@ -47,6 +55,8 @@ export function usePatcherController(
   >([]);
   const [activeDetectedIndex, setActiveDetectedIndex] = useState<number>(-1);
   const [validationStatus, setValidationStatus] = useState<PatchValidationStatus>('loading');
+  const [installedVersion, setInstalledVersion] = useState<string | null>(null);
+  const [targetVersion, setTargetVersion] = useState<string | null>(null);
   const [isMutating, setIsMutating] = useState<boolean>(false);
   const [modal, setModal] = useState<PatcherModalState>({ kind: 'closed' });
   const [errorTriggerCount, setErrorTriggerCount] = useState<number>(0);
@@ -74,17 +84,39 @@ export function usePatcherController(
     };
   }, [clearInputDebounceTimer]);
 
+  const applyEvaluation = useCallback((evaluation: PatchEvaluation) => {
+    setValidationStatus(evaluation.status);
+    setInstalledVersion(evaluation.installedVersion);
+    setTargetVersion(evaluation.targetVersion);
+  }, []);
+
   const evaluatePatchStatus = useCallback(
-    async (rawPath: string): Promise<PatchValidationStatus> => {
+    async (rawPath: string): Promise<PatchEvaluation> => {
       const trimmed = rawPath.trim();
       if (!trimmed) {
-        return 'empty';
+        return { status: 'empty', installedVersion: null, targetVersion: null };
       }
       try {
-        const isInstalled = await gateway.checkPatchStatus(trimmed);
-        return isInstalled ? 'installed' : 'ready_to_install';
+        const result = await gateway.checkPatchStatus(trimmed);
+        if (typeof result === 'boolean') {
+          return {
+            status: result ? 'installed' : 'ready_to_install',
+            installedVersion: null,
+            targetVersion: null,
+          };
+        }
+        const status: PatchValidationStatus = !result.installed
+          ? 'ready_to_install'
+          : result.update_available
+            ? 'update_available'
+            : 'installed';
+        return {
+          status,
+          installedVersion: result.installed_version,
+          targetVersion: result.target_version,
+        };
       } catch {
-        return 'invalid';
+        return { status: 'invalid', installedVersion: null, targetVersion: null };
       }
     },
     [gateway],
@@ -120,7 +152,7 @@ export function usePatcherController(
       const seq = ++syncSeqRef.current;
       const list = installationsOverride ?? installationsRef.current;
 
-      const [matchedIdx, nextStatus] = await Promise.all([
+      const [matchedIdx, nextEvaluation] = await Promise.all([
         resolveMatchingIndex(rawPath, list),
         evaluatePatchStatus(rawPath),
       ]);
@@ -130,9 +162,9 @@ export function usePatcherController(
       }
 
       setActiveDetectedIndex(matchedIdx);
-      setValidationStatus(nextStatus);
+      applyEvaluation(nextEvaluation);
     },
-    [evaluatePatchStatus, resolveMatchingIndex],
+    [applyEvaluation, evaluatePatchStatus, resolveMatchingIndex],
   );
 
   // Initial storefront auto-detection on mount
@@ -165,15 +197,15 @@ export function usePatcherController(
         pathRef.current = initialPath;
         setActiveDetectedIndex(0);
 
-        const initialStatus = await evaluatePatchStatus(initialPath);
+        const initialEvaluation = await evaluatePatchStatus(initialPath);
         if (isCurrent()) {
-          setValidationStatus(initialStatus);
+          applyEvaluation(initialEvaluation);
         }
       } else {
         setPath('');
         pathRef.current = '';
         setActiveDetectedIndex(-1);
-        setValidationStatus('empty');
+        applyEvaluation({ status: 'empty', installedVersion: null, targetVersion: null });
       }
     }
 
@@ -182,7 +214,7 @@ export function usePatcherController(
     return () => {
       abortController.abort();
     };
-  }, [evaluatePatchStatus, gateway]);
+  }, [applyEvaluation, evaluatePatchStatus, gateway]);
 
   // Poll for external file-system changes while visible (pauses when window is hidden/minimized)
   useEffect(() => {
@@ -199,9 +231,9 @@ export function usePatcherController(
         return;
       }
       const snapshotSeq = syncSeqRef.current;
-      void evaluatePatchStatus(currentPath).then((nextStatus) => {
+      void evaluatePatchStatus(currentPath).then((nextEvaluation) => {
         if (snapshotSeq === syncSeqRef.current && !isMutatingRef.current) {
-          setValidationStatus(nextStatus);
+          applyEvaluation(nextEvaluation);
         }
       });
     };
@@ -219,7 +251,7 @@ export function usePatcherController(
       window.clearInterval(intervalId);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
-  }, [evaluatePatchStatus, pollIntervalMs]);
+  }, [applyEvaluation, evaluatePatchStatus, pollIntervalMs]);
 
   const setPathInput = useCallback(
     (nextPath: string) => {
@@ -230,7 +262,7 @@ export function usePatcherController(
       if (!nextPath.trim()) {
         syncSeqRef.current += 1;
         setActiveDetectedIndex(-1);
-        setValidationStatus('empty');
+        applyEvaluation({ status: 'empty', installedVersion: null, targetVersion: null });
         return;
       }
 
@@ -251,7 +283,7 @@ export function usePatcherController(
         void syncPathState(nextPath);
       }, inputDebounceMs);
     },
-    [clearInputDebounceTimer, inputDebounceMs, syncPathState],
+    [applyEvaluation, clearInputDebounceTimer, inputDebounceMs, syncPathState],
   );
 
   const browseFolder = useCallback(async () => {
@@ -285,12 +317,12 @@ export function usePatcherController(
       pathRef.current = targetPath;
       setActiveDetectedIndex(index);
 
-      const nextStatus = await evaluatePatchStatus(targetPath);
+      const nextEvaluation = await evaluatePatchStatus(targetPath);
       if (seq === syncSeqRef.current) {
-        setValidationStatus(nextStatus);
+        applyEvaluation(nextEvaluation);
       }
     },
-    [clearInputDebounceTimer, evaluatePatchStatus],
+    [applyEvaluation, clearInputDebounceTimer, evaluatePatchStatus],
   );
 
   const installPatch = useCallback(async () => {
@@ -304,8 +336,8 @@ export function usePatcherController(
 
     try {
       await gateway.installPatch(targetPath);
-      const nextStatus = await evaluatePatchStatus(targetPath);
-      setValidationStatus(nextStatus);
+      const nextEvaluation = await evaluatePatchStatus(targetPath);
+      applyEvaluation(nextEvaluation);
       setModal({ kind: 'status', messageKey: 'patcher.install_success' });
     } catch (rawError) {
       const classified = classifyPatchOperationError('install', rawError);
@@ -315,7 +347,7 @@ export function usePatcherController(
       setIsMutating(false);
       isMutatingRef.current = false;
     }
-  }, [evaluatePatchStatus, gateway]);
+  }, [applyEvaluation, evaluatePatchStatus, gateway]);
 
   const removePatch = useCallback(async () => {
     const targetPath = pathRef.current.trim();
@@ -328,8 +360,8 @@ export function usePatcherController(
 
     try {
       await gateway.removePatch(targetPath);
-      const nextStatus = await evaluatePatchStatus(targetPath);
-      setValidationStatus(nextStatus);
+      const nextEvaluation = await evaluatePatchStatus(targetPath);
+      applyEvaluation(nextEvaluation);
       setModal({ kind: 'status', messageKey: 'patcher.remove_success' });
     } catch (rawError) {
       const classified = classifyPatchOperationError('remove', rawError);
@@ -339,7 +371,7 @@ export function usePatcherController(
       setIsMutating(false);
       isMutatingRef.current = false;
     }
-  }, [evaluatePatchStatus, gateway]);
+  }, [applyEvaluation, evaluatePatchStatus, gateway]);
 
   const openManualModal = useCallback(() => {
     setModal({ kind: 'manual' });
@@ -362,6 +394,8 @@ export function usePatcherController(
     activeDetectedIndex,
     activeDetectedStore,
     validationStatus,
+    installedVersion,
+    targetVersion,
     isMutating,
     modal,
     errorTriggerCount,

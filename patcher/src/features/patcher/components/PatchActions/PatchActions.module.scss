@@ -38,6 +38,10 @@
   @include mixins.primary-action-surface;
 }
 
+.reinstall {
+  @include mixins.secondary-utility-surface;
+}
+
 .secondary {
   background: rgb(20 30 36 / 48%);
   border-color: var(--border-bright);

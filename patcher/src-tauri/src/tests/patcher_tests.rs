@@ -7,7 +7,10 @@ use crate::patcher::{
     inspect_patch_status_with, install_patch_from_bundle, remove_patch_at, PatchBackendErrorCode,
 };
 use crate::pkzip_merge::{build_catalog_bytes, extract_archive_locale};
-use crate::tests::support::{build_synthetic_locale_bundle, build_synthetic_pkzip, TempDir};
+use crate::tests::support::{
+    build_synthetic_locale_bundle, build_synthetic_pkzip, build_synthetic_versioned_bundle,
+    TempDir,
+};
 
 #[test]
 fn computes_expected_backup_filenames() {
@@ -337,4 +340,47 @@ fn detects_steam_verify_integrity_or_game_update_even_when_stale_backup_exists()
     assert!(patched_v2
         .windows(b"SPANISH_DIALOG".len())
         .any(|w| w == b"SPANISH_DIALOG"));
+}
+
+#[test]
+fn tracks_patch_version_in_eocd_metadata_and_distinguishes_reinstall_from_update() {
+    let tmp = TempDir::new("version_tracking");
+    let res_dir = tmp.path().join("Sworcery/res");
+    fs::create_dir_all(&res_dir).unwrap();
+
+    let vanilla = build_synthetic_pkzip(&[("locales/dialog.tsv", b"ENGLISH_V1", 0x1111_0001)]);
+    fs::write(res_dir.join("sworcery.dat"), &vanilla).unwrap();
+
+    let es_v1 = build_synthetic_versioned_bundle(
+        "es",
+        Some("v1.0.0"),
+        &[("locales/dialog.tsv", b"SPANISH_V1", 0xAAAA_0001)],
+    );
+    let es_v2 = build_synthetic_versioned_bundle(
+        "es",
+        Some("1.1.0"),
+        &[("locales/dialog.tsv", b"SPANISH_V2", 0xAAAA_0002)],
+    );
+
+    // Install v1.0.0 and inspect with the SAME v1.0.0 bundle -> installed, update_available = false
+    install_patch_from_bundle(&res_dir, &es_v1).unwrap();
+    let same_ver = inspect_patch_status_with(&res_dir, Some(&es_v1), Some("es")).unwrap();
+    assert!(same_ver.installed);
+    assert!(!same_ver.update_available);
+    assert_eq!(same_ver.installed_version.as_deref(), Some("1.0.0"));
+    assert_eq!(same_ver.target_version.as_deref(), Some("1.0.0"));
+
+    // Inspect the v1.0.0 installation with a newer v1.1.0 bundle -> installed, update_available = true
+    let newer_ver = inspect_patch_status_with(&res_dir, Some(&es_v2), Some("es")).unwrap();
+    assert!(newer_ver.installed);
+    assert!(newer_ver.update_available);
+    assert_eq!(newer_ver.installed_version.as_deref(), Some("1.0.0"));
+    assert_eq!(newer_ver.target_version.as_deref(), Some("1.1.0"));
+
+    // After applying v1.1.0, update_available clears back to false
+    install_patch_from_bundle(&res_dir, &es_v2).unwrap();
+    let after_update = inspect_patch_status_with(&res_dir, Some(&es_v2), Some("es")).unwrap();
+    assert!(after_update.installed);
+    assert!(!after_update.update_available);
+    assert_eq!(after_update.installed_version.as_deref(), Some("1.1.0"));
 }

@@ -40,7 +40,7 @@ impl Drop for TempDir {
     }
 }
 
-use crate::pkzip_merge::encode_patch_locale_comment;
+use crate::pkzip_merge::{encode_patch_locale_comment, encode_patch_metadata_comment};
 
 /// Builds a minimal valid PKZIP archive in memory from `(path, raw_payload, crc32)` tuples
 /// for deterministic unit testing without external binary dependencies.
@@ -54,6 +54,16 @@ pub(super) fn build_synthetic_locale_bundle(
     entries: &[(&str, &[u8], u32)],
 ) -> Vec<u8> {
     let comment = encode_patch_locale_comment(locale);
+    build_synthetic_pkzip_with_comment(entries, &comment)
+}
+
+/// Builds a minimal valid PKZIP archive stamped with `sworcery-l10n:locale=<locale>[;version=<ver>]`.
+pub(super) fn build_synthetic_versioned_bundle(
+    locale: &str,
+    version: Option<&str>,
+    entries: &[(&str, &[u8], u32)],
+) -> Vec<u8> {
+    let comment = encode_patch_metadata_comment(locale, version);
     build_synthetic_pkzip_with_comment(entries, &comment)
 }
 

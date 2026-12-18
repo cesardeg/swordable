@@ -11,6 +11,7 @@ from tools.catalog import (
     build_catalog_from_file,
     parse_catalog,
     read_zip_locale_comment,
+    read_zip_patch_metadata,
     set_zip_locale_comment,
 )
 from tools.exceptions import ArchiveError, ValidationError
@@ -64,8 +65,17 @@ class CatalogTests(unittest.TestCase):
 
             set_zip_locale_comment(zip_path, "pt")
             self.assertEqual(read_zip_locale_comment(zip_path), "pt")
+            self.assertEqual(read_zip_patch_metadata(zip_path), ("pt", None))
             self.assertEqual(build_catalog_bytes(zip_path.read_bytes()), cat_before)
             self.assertEqual(build_catalog_from_file(zip_path), cat_before)
+
+            set_zip_locale_comment(zip_path, "es", version="v1.2.3")
+            self.assertEqual(read_zip_locale_comment(zip_path), "es")
+            self.assertEqual(read_zip_patch_metadata(zip_path), ("es", "1.2.3"))
+            self.assertEqual(build_catalog_bytes(zip_path.read_bytes()), cat_before)
+
+            with self.assertRaises(ValidationError):
+                set_zip_locale_comment(zip_path, "es", version="1.0;bad")
 
             # Embedded `PK\x05\x06` bytes inside a ZIP comment must not confuse EOCD detection
             with zipfile.ZipFile(zip_path, "a") as zf:

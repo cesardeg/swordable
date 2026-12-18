@@ -4,6 +4,7 @@ import styles from './PatchActions.module.scss';
 
 export interface PatchActionsProps {
   readonly validationStatus: PatchValidationStatus;
+  readonly targetVersion?: string | null;
   readonly isMutating: boolean;
   readonly onInstall: () => void;
   readonly onRemove: () => void;
@@ -11,6 +12,7 @@ export interface PatchActionsProps {
 
 export function PatchActions({
   validationStatus,
+  targetVersion,
   isMutating,
   onInstall,
   onRemove,
@@ -21,12 +23,38 @@ export function PatchActions({
     return null;
   }
 
-  if (validationStatus === 'installed') {
+  if (validationStatus === 'update_available') {
+    const updateLabel = targetVersion
+      ? t('patcher.update_to_version').replace('{version}', targetVersion)
+      : t('patcher.update');
     return (
       <div className={styles.btnGroup}>
         <button
           type="button"
           className={`${styles.btn ?? ''} ${styles.primary ?? ''}`}
+          disabled={isMutating}
+          onClick={onInstall}
+        >
+          {updateLabel}
+        </button>
+        <button
+          type="button"
+          className={`${styles.btn ?? ''} ${styles.secondary ?? ''}`}
+          disabled={isMutating}
+          onClick={onRemove}
+        >
+          {t('patcher.remove')}
+        </button>
+      </div>
+    );
+  }
+
+  if (validationStatus === 'installed') {
+    return (
+      <div className={styles.btnGroup}>
+        <button
+          type="button"
+          className={`${styles.btn ?? ''} ${styles.reinstall ?? ''}`}
           disabled={isMutating}
           onClick={onInstall}
         >

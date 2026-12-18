@@ -22,6 +22,7 @@ export type {
   DetectedInstallation,
   PatcherGateway,
   PatcherModalState,
+  PatchStatusReport,
   PatchValidationStatus,
   StatusMessageKey,
 } from './types/patcher.types';

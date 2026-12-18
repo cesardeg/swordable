@@ -64,6 +64,13 @@ pub struct PatchStatusReport {
     pub installed_locale: Option<String>,
     /// Target locale code of this patcher build / bundle (e.g. `"es"`, `"pt"`), if known.
     pub target_locale: Option<String>,
+    /// Translation version currently stamped in `sworcery.dat` (e.g. `"1.0.0"`), if present.
+    pub installed_version: Option<String>,
+    /// Translation version carried by this patcher build / bundle (e.g. `"1.1.0"`), if known.
+    pub target_version: Option<String>,
+    /// True when the same target locale is already installed but with a different/unknown version
+    /// compared to `target_version`.
+    pub update_available: bool,
     /// True if `sworcery.dat` currently contains any localization patch rather than vanilla assets.
     pub has_any_patch: bool,
     /// True if `sworcery.dat.bak` exists on disk.
@@ -226,6 +233,15 @@ pub(crate) fn inspect_patch_status_with(
     active_bundle: Option<&[u8]>,
     target_locale_hint: Option<&str>,
 ) -> Result<PatchStatusReport, PatchBackendError> {
+    inspect_patch_status_full(game_path, active_bundle, target_locale_hint, None)
+}
+
+pub(crate) fn inspect_patch_status_full(
+    game_path: &Path,
+    active_bundle: Option<&[u8]>,
+    target_locale_hint: Option<&str>,
+    target_version_hint: Option<&str>,
+) -> Result<PatchStatusReport, PatchBackendError> {
     let game_dir = validate_game_path(game_path)?;
     let dat_dest = game_dir.join(DATA_FILE);
     let dat_backup = backup_path_for(&dat_dest);
@@ -251,6 +267,13 @@ pub(crate) fn inspect_patch_status_with(
                 .map(|s| s.trim().to_lowercase())
                 .filter(|s| !s.is_empty())
         });
+
+    let target_version = bundle_summary
+        .as_ref()
+        .and_then(|s| s.version.clone())
+        .or_else(|| target_version_hint.and_then(pkzip_merge::normalize_patch_version));
+
+    let installed_version = dat_summary.version.clone();
 
     let (installed_locale, has_any_patch) = if let Some(ref loc) = dat_summary.locale {
         (Some(loc.clone()), true)
@@ -285,10 +308,23 @@ pub(crate) fn inspect_patch_status_with(
         (None, None) => has_any_patch,
     };
 
+    let update_available = if installed {
+        match (&installed_version, &target_version) {
+            (Some(inst), Some(target)) => !inst.eq_ignore_ascii_case(target),
+            (None, Some(_)) => true,
+            _ => false,
+        }
+    } else {
+        false
+    };
+
     Ok(PatchStatusReport {
         installed,
         installed_locale,
         target_locale,
+        installed_version,
+        target_version,
+        update_available,
         has_any_patch,
         has_backup,
     })
@@ -444,14 +480,18 @@ pub(crate) fn embedded_build_locale() -> Option<&'static str> {
     embedded::EMBEDDED_BUILD_LOCALE
 }
 
+pub(crate) fn embedded_build_version() -> Option<&'static str> {
+    embedded::EMBEDDED_BUILD_VERSION
+}
+
 #[tauri::command]
-pub fn check_patch_status(path: String) -> Result<bool, PatchBackendError> {
-    inspect_patch_status_with(
+pub fn check_patch_status(path: String) -> Result<PatchStatusReport, PatchBackendError> {
+    inspect_patch_status_full(
         Path::new(&path),
         embedded_patch_bundle(),
         embedded_build_locale(),
+        embedded_build_version(),
     )
-    .map(|report| report.installed)
 }
 
 #[tauri::command]

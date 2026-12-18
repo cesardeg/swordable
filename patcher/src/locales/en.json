@@ -12,11 +12,13 @@
   "patcher.browse_other_option": "Choose another folder...",
   "patcher.detected_folder": "Game folder",
   "patcher.install": "Install translation",
-  "patcher.reinstall": "Update translation",
+  "patcher.update": "Update translation",
+  "patcher.update_to_version": "Update to v{version}",
+  "patcher.reinstall": "Reinstall translation",
   "patcher.remove": "Remove translation",
   "patcher.not_found": "Game not found",
-  "patcher.install_success": "Done! The translation is now installed.",
-  "patcher.remove_success": "Done! Your game is back to its original language.",
+  "patcher.install_success": "Done! Translation installed.<br>Launch or restart the game for it to take effect.",
+  "patcher.remove_success": "Done! Original language restored.<br>Launch or restart the game for it to take effect.",
   "patcher.placeholder": "Select the game folder...",
   "modal.status": "STATUS",
   "modal.error": "ERROR",
@@ -39,7 +41,7 @@
   "error.install_failed.title": "Could not install",
   "error.install_failed.msg": "Close the game if it is running and try again.",
   "error.permission_denied.title": "No permission in this folder",
-  "error.permission_denied.msg": "This installation is inside a system-protected folder and cannot be modified directly.",
+  "error.permission_denied.msg": "This installation is inside a system-protected folder.<br>Run the installer as administrator or move the game to another folder.",
   "error.remove_failed.title": "Could not restore",
-  "error.remove_failed.msg": "We could not find the saved original backup.<br>The translation may not be installed."
+  "error.remove_failed.msg": "Could not find the saved original backup.<br>The translation may not be installed."
 }

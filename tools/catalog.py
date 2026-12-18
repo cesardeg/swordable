@@ -40,24 +40,59 @@ class CatalogEntry:
     index: int
 
 
-def encode_locale_comment(locale_code: str) -> bytes:
+def normalize_patch_version(version: Optional[str]) -> Optional[str]:
+    """Normalizes an optional patch version (e.g. `v1.0.0` -> `1.0.0`) for EOCD metadata."""
+    if version is None:
+        return None
+    cleaned = version.strip()
+    if not cleaned:
+        return None
+    if cleaned[0] in ("v", "V") and len(cleaned) > 1:
+        cleaned = cleaned[1:].strip()
+    if not cleaned or any(ch.isspace() or ch == ";" or ord(ch) >= 128 for ch in cleaned):
+        raise ValidationError(f"Invalid patch version for PKZIP metadata stamp: {version!r}")
+    return cleaned
+
+
+def encode_locale_comment(locale_code: str, version: Optional[str] = None) -> bytes:
     """Formats the canonical ASCII PKZIP EOCD comment identifying a localized archive."""
     normalized = locale_code.strip().lower()
-    if not normalized or any(ch.isspace() or ord(ch) >= 128 for ch in normalized):
+    if not normalized or any(ch.isspace() or ch == ";" or ord(ch) >= 128 for ch in normalized):
         raise ValidationError(f"Invalid locale code for PKZIP metadata stamp: {locale_code!r}")
+    normalized_version = normalize_patch_version(version)
+    if normalized_version is not None:
+        return f"{PATCH_COMMENT_PREFIX}{normalized};version={normalized_version}".encode("ascii")
     return f"{PATCH_COMMENT_PREFIX}{normalized}".encode("ascii")
+
+
+def parse_patch_comment(comment: bytes) -> tuple[Optional[str], Optional[str]]:
+    """Extracts `(locale, version)` from a `sworcery-l10n:locale=<code>[;version=<ver>]` comment."""
+    try:
+        decoded = comment.decode("utf-8").strip()
+    except UnicodeDecodeError:
+        return None, None
+    if not decoded.startswith(PATCH_COMMENT_PREFIX):
+        return None, None
+    parts = decoded[len(PATCH_COMMENT_PREFIX) :].split(";")
+    raw_locale = parts[0].strip().lower()
+    if not raw_locale or any(ch.isspace() or ord(ch) >= 128 for ch in raw_locale):
+        return None, None
+
+    parsed_version: Optional[str] = None
+    for part in parts[1:]:
+        token = part.strip()
+        if token.lower().startswith("version="):
+            raw_ver = token[len("version=") :].strip()
+            if raw_ver and not any(ch.isspace() or ord(ch) >= 128 for ch in raw_ver):
+                parsed_version = raw_ver
+            break
+
+    return raw_locale, parsed_version
 
 
 def parse_locale_comment(comment: bytes) -> Optional[str]:
     """Extracts the locale code from a `sworcery-l10n:locale=<code>` PKZIP EOCD comment, if present."""
-    try:
-        decoded = comment.decode("utf-8").strip()
-    except UnicodeDecodeError:
-        return None
-    if not decoded.startswith(PATCH_COMMENT_PREFIX):
-        return None
-    raw_locale = decoded[len(PATCH_COMMENT_PREFIX) :].split(";", 1)[0].strip().lower()
-    return raw_locale or None
+    return parse_patch_comment(comment)[0]
 
 
 def find_eocd_offset(dat_bytes: bytes) -> int:
@@ -113,12 +148,17 @@ def _atomic_write_bytes(target_path: Path, payload: bytes) -> None:
         raise
 
 
-def set_zip_locale_comment(zip_path: Path, locale_code: str) -> None:
-    """Stamps `sworcery-l10n:locale=<code>` onto the PKZIP EOCD comment of `zip_path` atomically."""
+def set_zip_locale_comment(
+    zip_path: Path,
+    locale_code: str,
+    *,
+    version: Optional[str] = None,
+) -> None:
+    """Stamps `sworcery-l10n:locale=<code>[;version=<ver>]` onto the PKZIP EOCD comment atomically."""
     if not zip_path.is_file():
         raise ArchiveError(f"Archive file not found: {zip_path}")
 
-    comment = encode_locale_comment(locale_code)
+    comment = encode_locale_comment(locale_code, version=version)
     if len(comment) > 0xFFFF:
         raise ValidationError("PKZIP archive comment exceeds 65535-byte limit.")
 
@@ -132,8 +172,8 @@ def set_zip_locale_comment(zip_path: Path, locale_code: str) -> None:
     _atomic_write_bytes(zip_path, updated)
 
 
-def read_zip_locale_comment(zip_path: Path) -> Optional[str]:
-    """Reads only the tail of `zip_path` and returns its stamped locale code, if any."""
+def read_zip_patch_metadata(zip_path: Path) -> tuple[Optional[str], Optional[str]]:
+    """Reads only the tail of `zip_path` and returns its stamped `(locale, version)` metadata."""
     if not zip_path.is_file():
         raise ArchiveError(f"Archive file not found: {zip_path}")
 
@@ -147,7 +187,12 @@ def read_zip_locale_comment(zip_path: Path) -> Optional[str]:
     eocd_rel = find_eocd_offset(tail)
     comment_len: int = struct.unpack_from("<H", tail, eocd_rel + 20)[0]
     comment = tail[eocd_rel + EOCD_FIXED_SIZE : eocd_rel + EOCD_FIXED_SIZE + comment_len]
-    return parse_locale_comment(comment)
+    return parse_patch_comment(comment)
+
+
+def read_zip_locale_comment(zip_path: Path) -> Optional[str]:
+    """Reads only the tail of `zip_path` and returns its stamped locale code, if any."""
+    return read_zip_patch_metadata(zip_path)[0]
 
 
 def _encode_catalog_from_central_directory(cd_bytes: bytes, *, cd_offset: int) -> bytes:

@@ -108,6 +108,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional directory to also copy sworcery.patch.zip into (e.g. patcher/src-tauri/assets).",
     )
+    p_bundle.add_argument(
+        "--patch-version",
+        default=None,
+        help="Optional translation version stamped into PKZIP metadata (e.g. 1.0.0 or v1.0.0).",
+    )
 
     # 2. ios
     p_ios = subparsers.add_parser(
@@ -371,6 +376,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 password=args.password,
                 output_dir=args.output_dir,
                 copy_to=args.copy_to,
+                patch_version=args.patch_version,
             )
         elif args.command == "ios":
             build_ios(args.ipa_path, args.locale, output_dir=args.output_dir)

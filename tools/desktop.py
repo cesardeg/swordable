@@ -281,6 +281,7 @@ def build_patch_bundle(
     password: Optional[str] = None,
     output_dir: Optional[Path] = None,
     copy_to: Optional[Path] = None,
+    patch_version: Optional[str] = None,
     data_root: Path = DATA_DIR,
     seven_zip_binary: Optional[str] = None,
 ) -> PatchBundleResult:
@@ -319,7 +320,7 @@ def build_patch_bundle(
 
         work_bundle = work_dir / "sworcery.patch.zip"
         archive.create_from_directory(staging_dir, work_bundle, password=password)
-        set_zip_locale_comment(work_bundle, locale.code)
+        set_zip_locale_comment(work_bundle, locale.code, version=patch_version)
 
         dest_dir.mkdir(parents=True, exist_ok=True)
         final_bundle = dest_dir / "sworcery.patch.zip"

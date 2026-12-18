@@ -1,5 +1,5 @@
 {
-  "app.title": "Sworcery — Tradução em português",
+  "app.title": "Sworcery — Tradução para português",
   "app.hero_title": "Sword & Sworcery EP",
   "app.subtitle": "Tradução · Português",
   "app.footer": "Tradução comunitária  //  @cesardeg  //  2026",
@@ -12,11 +12,13 @@
   "patcher.browse_other_option": "Escolher outra pasta...",
   "patcher.detected_folder": "Pasta do jogo",
   "patcher.install": "Instalar tradução",
-  "patcher.reinstall": "Atualizar tradução",
+  "patcher.update": "Atualizar tradução",
+  "patcher.update_to_version": "Atualizar para v{version}",
+  "patcher.reinstall": "Reinstalar tradução",
   "patcher.remove": "Remover tradução",
   "patcher.not_found": "Jogo não encontrado",
-  "patcher.install_success": "Pronto! A tradução para o português já está instalada.",
-  "patcher.remove_success": "Pronto! Seu jogo voltou ao idioma original.",
+  "patcher.install_success": "Pronto! Tradução instalada.<br>Abra ou reinicie o jogo para aplicar as alterações.",
+  "patcher.remove_success": "Pronto! Idioma original restaurado.<br>Abra ou reinicie o jogo para aplicar as alterações.",
   "patcher.placeholder": "Selecione a pasta do jogo...",
   "modal.status": "STATUS",
   "modal.error": "ERRO",
@@ -39,7 +41,7 @@
   "error.install_failed.title": "Não foi possível instalar",
   "error.install_failed.msg": "Feche o jogo se estiver aberto e tente novamente.",
   "error.permission_denied.title": "Sem permissão nesta pasta",
-  "error.permission_denied.msg": "Esta instalação está em uma pasta protegida do sistema e não pode ser modificada diretamente.",
+  "error.permission_denied.msg": "Esta instalação está em uma pasta protegida do sistema.<br>Execute o instalador como administrador ou mova o jogo para outra pasta.",
   "error.remove_failed.title": "Não foi possível restaurar",
   "error.remove_failed.msg": "Não encontramos a versão original salva.<br>A tradução pode não estar instalada."
 }

@@ -6,8 +6,19 @@ export interface DetectedInstallation {
   readonly store: string;
 }
 
+export interface PatchStatusReport {
+  readonly installed: boolean;
+  readonly installed_locale: string | null;
+  readonly target_locale: string | null;
+  readonly installed_version: string | null;
+  readonly target_version: string | null;
+  readonly update_available: boolean;
+  readonly has_any_patch: boolean;
+  readonly has_backup: boolean;
+}
+
 export type PatchValidationStatus =
-  'loading' | 'empty' | 'invalid' | 'ready_to_install' | 'installed';
+  'loading' | 'empty' | 'invalid' | 'ready_to_install' | 'update_available' | 'installed';
 
 export type StatusMessageKey = 'patcher.install_success' | 'patcher.remove_success';
 
@@ -24,7 +35,7 @@ export type PatcherModalState =
 export interface PatcherGateway {
   detectAllInstallations(): Promise<readonly DetectedInstallation[]>;
   resolveCanonicalPath(path: string): Promise<string | null>;
-  checkPatchStatus(path: string): Promise<boolean>;
+  checkPatchStatus(path: string): Promise<PatchStatusReport | boolean>;
   installPatch(path: string): Promise<void>;
   removePatch(path: string): Promise<void>;
   pickDirectory(defaultPath?: string): Promise<string | null>;

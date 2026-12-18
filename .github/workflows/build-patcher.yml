@@ -83,10 +83,23 @@ jobs:
           sudo apt-get install -y p7zip-full libgtk-3-dev libwebkit2gtk-4.1-dev librsvg2-dev patchelf
           sudo apt-get install -y libayatana-appindicator3-dev || sudo apt-get install -y libappindicator3-dev
 
+      - name: Resolve normalized patch version
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          TARGET_LOCALE: ${{ matrix.locale }}
+        run: |
+          PATCH_VERSION="$(python -c "import os; from tools.release import version_from_release_tag; from tools.catalog import normalize_patch_version; raw = version_from_release_tag(os.environ['TARGET_LOCALE'], os.environ.get('RELEASE_TAG', '')); print(normalize_patch_version(raw) or '')")"
+          echo "PATCH_VERSION=$PATCH_VERSION" >> "$GITHUB_ENV"
+
       - name: Build pre-encrypted patch bundle
         env:
           SWORCERY_PASSWORD: ${{ secrets.SWORCERY_PASSWORD }}
-        run: python -m tools patch-bundle -l ${{ matrix.locale }} --copy-to patcher/src-tauri/assets
+        run: |
+          VERSION_ARGS=()
+          if [ -n "$PATCH_VERSION" ]; then
+            VERSION_ARGS=(--patch-version "$PATCH_VERSION")
+          fi
+          python -m tools patch-bundle -l ${{ matrix.locale }} --copy-to patcher/src-tauri/assets "${VERSION_ARGS[@]}"
 
       - name: Run Rust backend tests with embedded bundle
         run: cargo test --manifest-path patcher/src-tauri/Cargo.toml
@@ -95,6 +108,8 @@ jobs:
         working-directory: ./patcher
         env:
           VITE_APP_LOCALE: ${{ matrix.locale }}
+          VITE_APP_VERSION: ${{ env.PATCH_VERSION }}
+          SWORCERY_PATCH_VERSION: ${{ env.PATCH_VERSION }}
           NO_STRIP: 'true'
           APPIMAGE_EXTRACT_AND_RUN: '1'
         run: |

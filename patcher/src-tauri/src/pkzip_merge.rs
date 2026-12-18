@@ -28,8 +28,29 @@ pub(crate) const PATCH_COMMENT_PREFIX: &str = "sworcery-l10n:locale=";
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct PkzipTailSummary {
     pub(crate) locale: Option<String>,
+    pub(crate) version: Option<String>,
     /// Sorted `(lowercased_normalized_path, crc32, uncompressed_size)` of all file entries.
     pub(crate) entries: Vec<(String, u32, u32)>,
+}
+
+pub(crate) fn normalize_patch_version(raw: &str) -> Option<String> {
+    let trimmed = raw.trim();
+    if trimmed.is_empty() {
+        return None;
+    }
+    let normalized = trimmed
+        .strip_prefix('v')
+        .or_else(|| trimmed.strip_prefix('V'))
+        .filter(|rest| !rest.is_empty())
+        .unwrap_or(trimmed);
+    if normalized.is_empty()
+        || normalized
+            .chars()
+            .any(|c| c.is_whitespace() || c == ';' || !c.is_ascii())
+    {
+        return None;
+    }
+    Some(normalized.to_string())
 }
 
 #[cfg(test)]
@@ -37,14 +58,46 @@ pub(crate) fn encode_patch_locale_comment(locale: &str) -> Vec<u8> {
     format!("{PATCH_COMMENT_PREFIX}{}", locale.trim().to_lowercase()).into_bytes()
 }
 
-pub(crate) fn parse_patch_locale_comment(comment: &[u8]) -> Option<String> {
-    let decoded = std::str::from_utf8(comment).ok()?.trim();
-    let rest = decoded.strip_prefix(PATCH_COMMENT_PREFIX)?;
-    let code = rest.split(';').next()?.trim().to_lowercase();
-    if code.is_empty() || code.chars().any(|c| c.is_whitespace() || !c.is_ascii()) {
-        return None;
+#[cfg(test)]
+pub(crate) fn encode_patch_metadata_comment(locale: &str, version: Option<&str>) -> Vec<u8> {
+    let norm_locale = locale.trim().to_lowercase();
+    match version.and_then(normalize_patch_version) {
+        Some(ver) => format!("{PATCH_COMMENT_PREFIX}{norm_locale};version={ver}").into_bytes(),
+        None => format!("{PATCH_COMMENT_PREFIX}{norm_locale}").into_bytes(),
     }
-    Some(code)
+}
+
+pub(crate) fn parse_patch_metadata_comment(comment: &[u8]) -> (Option<String>, Option<String>) {
+    let Ok(decoded) = std::str::from_utf8(comment) else {
+        return (None, None);
+    };
+    let Some(rest) = decoded.trim().strip_prefix(PATCH_COMMENT_PREFIX) else {
+        return (None, None);
+    };
+    let mut parts = rest.split(';');
+    let code = parts.next().unwrap_or("").trim().to_lowercase();
+    if code.is_empty() || code.chars().any(|c| c.is_whitespace() || !c.is_ascii()) {
+        return (None, None);
+    }
+
+    let mut version: Option<String> = None;
+    for part in parts {
+        let token = part.trim();
+        if let Some(rest_ver) = token
+            .strip_prefix("version=")
+            .or_else(|| token.strip_prefix("VERSION="))
+        {
+            version = normalize_patch_version(rest_ver);
+            break;
+        }
+    }
+
+    (Some(code), version)
+}
+
+#[cfg(test)]
+pub(crate) fn parse_patch_locale_comment(comment: &[u8]) -> Option<String> {
+    parse_patch_metadata_comment(comment).0
 }
 
 pub(crate) fn extract_archive_comment(bytes: &[u8]) -> Result<&[u8], String> {
@@ -402,9 +455,13 @@ pub(crate) fn summarize_pkzip_bytes(archive: &[u8]) -> Result<PkzipTailSummary, 
         return Err("Invalid PKZIP archive: Central Directory extends past EOCD.".into());
     }
 
-    let locale = parse_patch_locale_comment(&archive[eocd_pos + EOCD_FIXED_SIZE..]);
+    let (locale, version) = parse_patch_metadata_comment(&archive[eocd_pos + EOCD_FIXED_SIZE..]);
     let entries = parse_central_directory_summary_entries(&archive[cd_offset..cd_end], entry_count)?;
-    Ok(PkzipTailSummary { locale, entries })
+    Ok(PkzipTailSummary {
+        locale,
+        version,
+        entries,
+    })
 }
 
 /// Reads only the trailing EOCD and Central Directory (~55 KB) of a PKZIP file on disk without
@@ -457,7 +514,7 @@ pub(crate) fn read_pkzip_tail_summary(path: &Path) -> Result<PkzipTailSummary, S
         return Err("Invalid PKZIP archive: Central Directory extends past EOCD.".into());
     }
 
-    let locale = parse_patch_locale_comment(&tail[rel_eocd + EOCD_FIXED_SIZE..]);
+    let (locale, version) = parse_patch_metadata_comment(&tail[rel_eocd + EOCD_FIXED_SIZE..]);
 
     let entries = if cd_offset >= tail_start {
         let rel_cd_start = usize::try_from(cd_offset - tail_start)
@@ -475,7 +532,11 @@ pub(crate) fn read_pkzip_tail_summary(path: &Path) -> Result<PkzipTailSummary, S
         parse_central_directory_summary_entries(&cd_buf, entry_count)?
     };
 
-    Ok(PkzipTailSummary { locale, entries })
+    Ok(PkzipTailSummary {
+        locale,
+        version,
+        entries,
+    })
 }
 
 /// Generates the exact binary contents of `sworcery.dat.cat` from raw `sworcery.dat` bytes.
