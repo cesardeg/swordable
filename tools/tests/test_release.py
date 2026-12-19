@@ -185,7 +185,7 @@ class ReleasePackagingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             patcher_dir = root / "patcher"
-            app_dir = patcher_dir / "src-tauri/target/release/bundle/macos/Sworcery Español.app/Contents/MacOS"
+            app_dir = patcher_dir / "src-tauri/target/release/bundle/macos/Sworcery-ES.app/Contents/MacOS"
             app_dir.mkdir(parents=True)
             (app_dir / "sworcery-patcher").write_bytes(b"MACHO_BIN")
 
@@ -210,7 +210,7 @@ class ReleasePackagingTests(unittest.TestCase):
             app_dir = (
                 patcher_dir
                 / "src-tauri/target/universal-apple-darwin/release/bundle/macos"
-                / "Sworcery Português.app/Contents/MacOS"
+                / "Sworcery-PT.app/Contents/MacOS"
             )
             app_dir.mkdir(parents=True)
             (app_dir / "sworcery-patcher").write_bytes(b"FAT_UNIVERSAL_BIN")

@@ -33,7 +33,7 @@
   "manual.step3.title": "Instalar",
   "manual.step3.desc": "Pulsa Instalar para aplicar la traducción. Guardamos una copia de seguridad para que puedas volver a la versión original cuando quieras.",
   "manual.step4.title": "Actualizar",
-  "manual.step4.desc": "Si sale una nueva versión de la traducción, pulsa Actualizar para instalarla sin perder tu copia original.",
+  "manual.step4.desc": "Si sale una nueva versión, pulsa Actualizar para instalarla sin perder tu copia original (si ya tienes la misma versión, verás Reinstalar).",
   "manual.step5.title": "Volver al original",
   "manual.step5.desc": "Puedes quitar la traducción en cualquier momento y dejar el juego tal como estaba.",
   "manual.step6.title": "¡A jugar!",

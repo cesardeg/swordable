@@ -33,7 +33,7 @@
   "manual.step3.title": "Install",
   "manual.step3.desc": "Click Install to apply the translation. A backup is saved automatically so you can restore the original version anytime.",
   "manual.step4.title": "Update",
-  "manual.step4.desc": "When a new version of the translation comes out, click Update to install it without losing your original backup.",
+  "manual.step4.desc": "When a new version comes out, click Update to install it without losing your original backup (if the same version is already installed, you will see Reinstall).",
   "manual.step5.title": "Restore original",
   "manual.step5.desc": "You can remove the translation at any time and return the game to its original state.",
   "manual.step6.title": "Time to play!",
